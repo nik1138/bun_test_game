@@ -3,120 +3,240 @@
     "slug": "runtime-apis",
     "label": "Bun Runtime & Global APIs",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/globals"
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "labels": {
+      "en": "Bun Runtime & Global APIs",
+      "fr": "Runtime Bun et APIs globales",
+      "ru": "Рантайм Bun и глобальные API",
+      "zh": "Bun 运行时与全局 API"
+    }
   },
   {
     "slug": "typescript",
     "label": "TypeScript Support",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/typescript"
+    "docUrl": "https://bun.sh/docs/typescript",
+    "labels": {
+      "en": "TypeScript Support",
+      "fr": "Support TypeScript",
+      "ru": "Поддержка TypeScript",
+      "zh": "TypeScript 支持"
+    }
   },
   {
     "slug": "bun-test",
     "label": "Testing with bun:test",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/test/writing-tests"
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "labels": {
+      "en": "Testing with bun:test",
+      "fr": "Tests avec bun:test",
+      "ru": "Тестирование с bun:test",
+      "zh": "使用 bun:test 测试"
+    }
   },
   {
     "slug": "environment",
     "label": "Environment Variables & .env",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/environment-variables"
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "labels": {
+      "en": "Environment Variables & .env",
+      "fr": "Variables d'environnement et .env",
+      "ru": "Переменные окружения и .env",
+      "zh": "环境变量与 .env"
+    }
   },
   {
     "slug": "filesystem",
     "label": "Filesystem (Bun.file / Bun.write)",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/file-io"
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "labels": {
+      "en": "Filesystem (Bun.file / Bun.write)",
+      "fr": "Système de fichiers (Bun.file / Bun.write)",
+      "ru": "Файловая система (Bun.file / Bun.write)",
+      "zh": "文件系统 (Bun.file / Bun.write)"
+    }
   },
   {
     "slug": "process-and-shell",
     "label": "Process & Shell (Bun.spawn, Bun.$)",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/shell"
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "labels": {
+      "en": "Process & Shell (Bun.spawn, Bun.$)",
+      "fr": "Processus et shell (Bun.spawn, Bun.$)",
+      "ru": "Процесс и оболочка (Bun.spawn, Bun.$)",
+      "zh": "进程与 Shell (Bun.spawn, Bun.$)"
+    }
   },
   {
     "slug": "workers-and-streams",
     "label": "Workers, Streams & Utilities",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/workers"
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "labels": {
+      "en": "Workers, Streams & Utilities",
+      "fr": "Workers, flux et utilitaires",
+      "ru": "Воркеры, потоки и утилиты",
+      "zh": "工作线程、流与工具"
+    }
   },
   {
     "slug": "package-manager",
     "label": "Package Manager",
     "group": "Tooling",
-    "docUrl": "https://bun.sh/docs/pm/cli/install"
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "labels": {
+      "en": "Package Manager",
+      "fr": "Gestionnaire de paquets",
+      "ru": "Менеджер пакетов",
+      "zh": "包管理器"
+    }
   },
   {
     "slug": "bundler",
     "label": "Bundler (Bun.build)",
     "group": "Tooling",
-    "docUrl": "https://bun.sh/docs/bundler"
+    "docUrl": "https://bun.sh/docs/bundler",
+    "labels": {
+      "en": "Bundler (Bun.build)",
+      "fr": "Bundler (Bun.build)",
+      "ru": "Сборщик (Bun.build)",
+      "zh": "打包器 (Bun.build)"
+    }
   },
   {
     "slug": "transpiler",
     "label": "Transpiler",
     "group": "Tooling",
-    "docUrl": "https://bun.sh/docs/runtime/transpiler"
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "labels": {
+      "en": "Transpiler",
+      "fr": "Transpileur",
+      "ru": "Транспайлер",
+      "zh": "转译器"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment & Executables",
     "group": "Tooling",
-    "docUrl": "https://bun.sh/docs/bundler"
+    "docUrl": "https://bun.sh/docs/bundler",
+    "labels": {
+      "en": "Deployment & Executables",
+      "fr": "Déploiement et exécutables",
+      "ru": "Деплой и исполняемые файлы",
+      "zh": "部署与可执行文件"
+    }
   },
   {
     "slug": "http-server",
     "label": "HTTP Server (Bun.serve)",
     "group": "Server",
-    "docUrl": "https://bun.sh/docs/runtime/http/server"
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "labels": {
+      "en": "HTTP Server (Bun.serve)",
+      "fr": "Serveur HTTP (Bun.serve)",
+      "ru": "HTTP-сервер (Bun.serve)",
+      "zh": "HTTP 服务器 (Bun.serve)"
+    }
   },
   {
     "slug": "routing",
     "label": "Routing & Request Handling",
     "group": "Server",
-    "docUrl": "https://bun.sh/docs/runtime/http/routing"
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "labels": {
+      "en": "Routing & Request Handling",
+      "fr": "Routage et gestion des requêtes",
+      "ru": "Маршрутизация и обработка запросов",
+      "zh": "路由与请求处理"
+    }
   },
   {
     "slug": "websockets",
     "label": "WebSockets",
     "group": "Server",
-    "docUrl": "https://bun.sh/docs/runtime/http/websockets"
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "labels": {
+      "en": "WebSockets",
+      "fr": "WebSockets",
+      "ru": "WebSockets",
+      "zh": "WebSockets"
+    }
   },
   {
     "slug": "sqlite",
     "label": "SQLite (bun:sqlite)",
     "group": "Data",
-    "docUrl": "https://bun.sh/docs/runtime/sqlite"
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "labels": {
+      "en": "SQLite (bun:sqlite)",
+      "fr": "SQLite (bun:sqlite)",
+      "ru": "SQLite (bun:sqlite)",
+      "zh": "SQLite (bun:sqlite)"
+    }
   },
   {
     "slug": "ffi",
     "label": "Foreign Function Interface (bun:ffi)",
     "group": "Interop",
-    "docUrl": "https://bun.sh/docs/runtime/ffi"
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "labels": {
+      "en": "Foreign Function Interface (bun:ffi)",
+      "fr": "Interface de fonctions étrangères (bun:ffi)",
+      "ru": "Интерфейс внешних функций (bun:ffi)",
+      "zh": "外部函数接口 (bun:ffi)"
+    }
   },
   {
     "slug": "node-compatibility",
     "label": "Node.js Compatibility",
     "group": "Interop",
-    "docUrl": "https://bun.sh/docs/runtime/node-api"
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "labels": {
+      "en": "Node.js Compatibility",
+      "fr": "Compatibilité Node.js",
+      "ru": "Совместимость с Node.js",
+      "zh": "Node.js 兼容性"
+    }
   },
   {
     "slug": "migration-from-node",
     "label": "Migration from Node.js",
     "group": "Interop",
-    "docUrl": "https://bun.sh/docs/installation"
+    "docUrl": "https://bun.sh/docs/installation",
+    "labels": {
+      "en": "Migration from Node.js",
+      "fr": "Migration depuis Node.js",
+      "ru": "Миграция с Node.js",
+      "zh": "从 Node.js 迁移"
+    }
   },
   {
     "slug": "glob-and-hashing",
     "label": "Glob & Hashing Utilities",
     "group": "Utilities",
-    "docUrl": "https://bun.sh/docs/runtime/glob"
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "labels": {
+      "en": "Glob & Hashing Utilities",
+      "fr": "Utilitaires Glob et hachage",
+      "ru": "Утилиты Glob и хеширования",
+      "zh": "Glob 与哈希工具"
+    }
   },
   {
     "slug": "module-resolution",
     "label": "Module Resolution & tsconfig Paths",
     "group": "Core",
-    "docUrl": "https://bun.sh/docs/runtime/module-resolution"
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "labels": {
+      "en": "Module Resolution & tsconfig Paths",
+      "fr": "Résolution de modules et chemins tsconfig",
+      "ru": "Разрешение модулей и пути tsconfig",
+      "zh": "模块解析与 tsconfig 路径"
+    }
   }
 ]

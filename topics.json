@@ -1,17 +1,122 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "runtime-apis",
+    "label": "Bun Runtime & Global APIs",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/globals"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "typescript",
+    "label": "TypeScript Support",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/typescript"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "bun-test",
+    "label": "Testing with bun:test",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/test/writing-tests"
+  },
+  {
+    "slug": "environment",
+    "label": "Environment Variables & .env",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables"
+  },
+  {
+    "slug": "filesystem",
+    "label": "Filesystem (Bun.file / Bun.write)",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/file-io"
+  },
+  {
+    "slug": "process-and-shell",
+    "label": "Process & Shell (Bun.spawn, Bun.$)",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/shell"
+  },
+  {
+    "slug": "workers-and-streams",
+    "label": "Workers, Streams & Utilities",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/workers"
+  },
+  {
+    "slug": "package-manager",
+    "label": "Package Manager",
+    "group": "Tooling",
+    "docUrl": "https://bun.sh/docs/pm/cli/install"
+  },
+  {
+    "slug": "bundler",
+    "label": "Bundler (Bun.build)",
+    "group": "Tooling",
+    "docUrl": "https://bun.sh/docs/bundler"
+  },
+  {
+    "slug": "transpiler",
+    "label": "Transpiler",
+    "group": "Tooling",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment & Executables",
+    "group": "Tooling",
+    "docUrl": "https://bun.sh/docs/bundler"
+  },
+  {
+    "slug": "http-server",
+    "label": "HTTP Server (Bun.serve)",
+    "group": "Server",
+    "docUrl": "https://bun.sh/docs/runtime/http/server"
+  },
+  {
+    "slug": "routing",
+    "label": "Routing & Request Handling",
+    "group": "Server",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing"
+  },
+  {
+    "slug": "websockets",
+    "label": "WebSockets",
+    "group": "Server",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets"
+  },
+  {
+    "slug": "sqlite",
+    "label": "SQLite (bun:sqlite)",
+    "group": "Data",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite"
+  },
+  {
+    "slug": "ffi",
+    "label": "Foreign Function Interface (bun:ffi)",
+    "group": "Interop",
+    "docUrl": "https://bun.sh/docs/runtime/ffi"
+  },
+  {
+    "slug": "node-compatibility",
+    "label": "Node.js Compatibility",
+    "group": "Interop",
+    "docUrl": "https://bun.sh/docs/runtime/node-api"
+  },
+  {
+    "slug": "migration-from-node",
+    "label": "Migration from Node.js",
+    "group": "Interop",
+    "docUrl": "https://bun.sh/docs/installation"
+  },
+  {
+    "slug": "glob-and-hashing",
+    "label": "Glob & Hashing Utilities",
+    "group": "Utilities",
+    "docUrl": "https://bun.sh/docs/runtime/glob"
+  },
+  {
+    "slug": "module-resolution",
+    "label": "Module Resolution & tsconfig Paths",
+    "group": "Core",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution"
   }
 ]

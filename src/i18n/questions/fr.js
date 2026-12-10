@@ -501,7 +501,7 @@ export const questions = [
       "Renvoyer new WebSocket(req.url) depuis fetch",
       "Appeler server.upgrade(req, { data }) dans fetch, et définir un objet de handler websocket dans les options de Bun.serve",
       "Définir l'en-tête Upgrade: websocket sur n'importe quelle Response",
-      "Bun.serve effectue la montée en version automatiquement pour chaque requête"
+      "Bun.serve effectue l'upgrade automatiquement pour chaque requête"
     ],
     "correctIndex": 1,
     "explanation": "server.upgrade(req) effectue le handshake ; les handlers websocket: { open, message, close } reçoivent ensuite la connexion.",
@@ -518,7 +518,7 @@ export const questions = [
       "La dernière trame texte reçue du client",
       "Un magasin global partagé par tous les sockets",
       "Uniquement l'adresse IP du client",
-      "Les données par connexion fournies au moment de la montée en version, attachées à chaque socket"
+      "Les données par connexion fournies au moment de l'upgrade, attachées à chaque socket"
     ],
     "correctIndex": 3,
     "explanation": "Les données passées à server.upgrade(req, { data }) sont disponibles sous ws.data dans les callbacks open/message/close, par ex. l'utilisateur authentifié.",
@@ -839,7 +839,7 @@ export const questions = [
     "question": "Quel est le niveau de maturité global de la compatibilité Node.js de Bun ?",
     "options": [
       "Bun ne fait fonctionner que Hello World ; les API Node ne sont pas prises en charge",
-      "Large : la plupart des modules intégrés de Node (fs, path, http, events, streams, crypto...) et l'écosystème npm fonctionnent, avec quelques API marginales incomplètes",
+      "Vaste : la plupart des modules intégrés de Node (fs, path, http, events, streams, crypto...) et l'écosystème npm fonctionnent, avec quelques API marginales incomplètes",
       "100 % de chaque API de chaque version de Node est implémenté à l'identique",
       "Seules les API navigateur fonctionnent ; les imports node: lèvent une erreur"
     ],
@@ -959,11 +959,11 @@ export const questions = [
     "options": [
       "undefined ; data n'est lisible que dans fetch",
       "Tout l'objet Request",
-      "'Ada' — les données attachées au moment de la montée en version pour ce socket",
+      "'Ada' — les données attachées au moment de l'upgrade pour ce socket",
       "'Ada' uniquement sur le tout premier message"
     ],
     "correctIndex": 2,
-    "explanation": "Les données de montée en version voyagent avec la connexion et sont exposées aux callbacks websocket sous ws.data.",
+    "explanation": "Les données de l'upgrade voyagent avec la connexion et sont exposées aux callbacks websocket sous ws.data.",
     "docUrl": "https://bun.sh/docs/runtime/http/websockets",
     "topics": [
       "websockets"
@@ -2063,8 +2063,8 @@ export const questions = [
     "question": "Que se passe-t-il si server.upgrade(req) est appelé sur une requête HTTP non-WebSocket ?",
     "options": [
       "Il lève toujours une erreur de façon synchrone",
-      "Il renvoie false et la connexion n'est pas montée en version ; votre handler doit retomber sur une Response normale",
-      "Il effectue la montée en version quand même avec un socket vide",
+      "Il renvoie false et la connexion n'est pas upgradée ; votre handler doit retomber sur une Response normale",
+      "Il effectue l'upgrade quand même avec un socket vide",
       "Bun fait planter le worker"
     ],
     "correctIndex": 1,
@@ -2119,7 +2119,7 @@ export const questions = [
       "node:fs n'existe pas dans Bun, donc Bun.write est la seule option"
     ],
     "correctIndex": 2,
-    "explanation": "Bun.write est l'écriveur ergonomique natif de Bun ; node:fs reste disponible pour le code de compatibilité.",
+    "explanation": "Bun.write est l'API d'écriture ergonomique native de Bun ; node:fs reste disponible pour le code de compatibilité.",
     "docUrl": "https://bun.sh/docs/runtime/file-io",
     "topics": [
       "filesystem"

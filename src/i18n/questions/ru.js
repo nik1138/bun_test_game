@@ -602,7 +602,7 @@ export const questions = [
     "options": [
       "file.type",
       "file.mime",
-      "file.contentTypeHeader only",
+      "только file.contentTypeHeader",
       "file.kind"
     ],
     "correctIndex": 0,
@@ -657,7 +657,7 @@ export const questions = [
       "Использовать плейсхолдеры ? (или именованные $params) и передавать значения аргументами"
     ],
     "correctIndex": 3,
-    "explanation": "Привязанные параметры предотвращают SQL-инjection и позволяют SQLite переиспользовать план подготовленного оператора.",
+    "explanation": "Привязанные параметры предотвращают SQL-инъекции и позволяют SQLite переиспользовать план подготовленного оператора.",
     "docUrl": "https://bun.sh/docs/runtime/sqlite",
     "topics": [
       "sqlite"
@@ -1405,7 +1405,7 @@ export const questions = [
       "await server.stop()"
     ],
     "correctIndex": 3,
-    "explanation": "server.stop() прекращает приём новых соединений и (по умолчанию) позволяет завершённым запросам выполняться; stop(true) принудительно закрывает соединения.",
+    "explanation": "server.stop() прекращает приём новых соединений и (по умолчанию) позволяет выполняющимся запросам завершиться; stop(true) принудительно закрывает соединения.",
     "docUrl": "https://bun.sh/docs/runtime/http/server",
     "topics": [
       "http-server"
@@ -2162,7 +2162,7 @@ export const questions = [
   {
     "id": 128,
     "type": "theoretical",
-    "question": "Что делает db.query(sql).all() насчёт SQL-инjection, когда sql содержит плейсхолдеры '?'?",
+    "question": "Что делает db.query(sql).all() для защиты от SQL-инъекций, когда sql содержит плейсхолдеры '?'?",
     "options": [
       "Значения, переданные в .all(...), привязываются как параметры и никогда не вставляются в текст SQL",
       "Значения конкатенируются в строку, а затем Bun их заключает в кавычки",
@@ -3304,7 +3304,7 @@ export const questions = [
     "question": "test.todo('later', () => {...}) в bun test сообщается как:",
     "options": [
       "Ошибка до реализации",
-      "Пройденный молча, как если бы утверждение было",
+      "Пройден молча, как если бы утверждение выполнилось",
       "Полностью вырезается при компиляции до обнаружения",
       "Todo/пропущено — не запускается как жёсткое проходящее утверждение по умолчанию"
     ],
@@ -3853,7 +3853,7 @@ export const questions = [
       ".env, .env.local и .env.test входят в загружаемый набор по правилам загрузки Bun на основе NODE_ENV"
     ],
     "correctIndex": 3,
-    "explanation": "Загрузка слоиста по NODE_ENV, при этом .env.local по документации всегда включён; переопределения, специфичные для test, выигрывают.",
+    "explanation": "Загрузка выполняется слоями по NODE_ENV, при этом .env.local по документации всегда включён; переопределения, специфичные для test, выигрывают.",
     "docUrl": "https://bun.sh/docs/runtime/environment-variables",
     "topics": [
       "environment"

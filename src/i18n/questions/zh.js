@@ -1,4 +1,6 @@
-// Bun questions (zh), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> zh-CN), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -5099,6 +5101,3437 @@ export const questions = [
     "docUrl": "https://bun.sh/docs/runtime/http/server",
     "topics": [
       "http-server"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "哪个 Bun 全局函数返回以纳秒为单位的高分辨率单调时间戳，适合测量经过的时间？",
+    "options": [
+      "Date.now()，它返回自 UTC 午夜以来的纳秒数",
+      "Bun.nanoseconds()，一种单调时钟，其绝对起点是任意的——只有两次读取之差才有意义",
+      "performance.timeOrigin，Bun 会在每次调用时更新它",
+      "Bun.Date.now() 以纳秒为单位，基于墙钟"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.nanoseconds() 是用于测量时长的单调高分辨率计时器；和 performance.now() 一样，其起点是任意的，所以要把两次读取相减。基于日期的时钟在系统时钟被调整时会跳变，因此不适合测量时间间隔。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "当 git 已安装时，Bun.which('git') 做什么？当 git 不在 PATH 中时，它又返回什么？",
+    "options": [
+      "找到时原样返回字符串 'git'，缺失时抛 ENOENT",
+      "运行 git --version 并返回其 stdout，缺失时返回空字符串",
+      "找到时返回 git 可执行文件的绝对路径，当 PATH 中没有名为 git 的可执行文件时返回 null",
+      "返回一个 Promise，解析为该路径，缺失时以错误拒绝"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.which 会搜索 PATH（同步进行，和 shell 的 which 一样），返回解析出的可执行文件路径或 null，这样调用方可以在启动工具之前先检测它是否存在。它从不运行该命令。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "什么时候适合用 Bun.escapeHTML(value)？",
+    "options": [
+      "压缩 HTML 输出、去掉已弃用的标签时",
+      "在 Bun.serve 处理函数里把 HTML 解析为 DOM 树时",
+      "给 Response 设置 Content-Type 为 text/html 请求头时",
+      "把不受信任的字符串插值进 HTML 标记中时，这样 <、>、& 和引号等字符会变成 HTML 实体，而不是标记"
+    ],
+    "correctIndex": 3,
+    "explanation": "escapeHTML 会中和那些能让值跳出其 HTML 上下文的字符；其他选项描述的是压缩、解析（Bun 没有内置 DOM 解析器）和请求头，都不是转义的作用。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "TypeScript 的 'satisfies' 操作符在 Bun 运行时有什么效果？",
+    "options": [
+      "运行时什么都不做：表达式保留其普通的 JavaScript 值，satisfies 只是编译时检查，确保值符合给定类型",
+      "把值包装成运行时类型守卫，不符合类型时抛错",
+      "冻结该对象，使其属性之后不能重新赋值",
+      "把对象字面量转换成具名类型的类实例"
+    ],
+    "correctIndex": 0,
+    "explanation": "satisfies 和其他类型层面的语法一样会被转译器擦除；值不会被动过。运行时检查或冻结需要显式代码，而 satisfies 不会生成这类代码。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "哪种 TypeScript 语法会迫使 Bun 的转译器生成真正的运行时代码，而不是像接口和类型别名那样被简单擦除？",
+    "options": [
+      "type Id = string 这类类型别名，会变成带品牌的运行时对象",
+      "枚举：普通 enum 在运行时会变成一个真实的 JavaScript 对象，把名称映射到值",
+      "接口，会被生成为抽象基类",
+      "as-const 断言，会在运行时冻结该值"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有枚举（以及类参数属性）有运行时 footprint；接口、别名和 as-const 都被完全擦除。这就是为什么转译后可以在普通 JavaScript 中读取枚举值。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "在被 Bun 运行的 .ts 文件中，declare const VERSION: string; 这类 'declare' 环境声明的运行时效果是什么？",
+    "options": [
+      "Bun 会以 undefined 值创建该绑定，并记录一条警告",
+      "Bun 会生成一个 JavaScript const VERSION 声明，初始化为空字符串",
+      "什么也不会生成：declare 只是告诉类型检查器绑定存在于别处，所以运行时读取 VERSION 会失败，除非有真正的代码定义它",
+      "该声明在运行时会被转换成 process.env 的查找"
+    ],
+    "correctIndex": 2,
+    "explanation": "declare 纯粹是类型系统的语句，会被擦除；它不创建任何 JavaScript 绑定。环境声明描述的是由其他代码提供的全局变量，它们本身不提供这些变量。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "在 bun:test 中，afterAll 钩子相对于其所在文件或 describe 块中的测试何时运行？",
+    "options": [
+      "在每个测试之前运行，在测试之间重置共享状态",
+      "仅当该作用域内至少有一个测试失败时运行",
+      "在第一个测试完成后立即运行，之后跳过",
+      "在该作用域内所有测试都结束后运行一次，无论通过还是失败"
+    ],
+    "correctIndex": 3,
+    "explanation": "afterAll 是 beforeAll 的清理对应项：它在该作用域的测试完成后恰好运行一次，即使个别测试失败，作用域内的钩子也会运行。逐测试重置是 beforeEach/afterEach 的工作。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "哪个 bun:test 匹配器断言 mock 函数曾以特定参数被调用？",
+    "options": [
+      "expect(fn).toHaveBeenCalledWith(arg1, arg2)，它比较已记录的调用参数（对象为深比较）",
+      "expect(fn).toHaveBeenCalled(arg1) 只检查参数个数，不检查值",
+      "expect(fn).withArgs(arg1) 为未来的调用登记预期参数",
+      "expect(fn).toBeCalled(arg1) 只要 mock 曾经被调用过就通过，忽略参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "toHaveBeenCalledWith 会检查至少一次已记录调用的参数；其他名字要么不存在于 bun:test，要么检查的是更弱的东西，比如只是被调用过。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "代码在运行时设置 process.env.FEATURE_X = 'on'，然后读取 Bun.env.FEATURE_X。会读到什么值？",
+    "options": [
+      "在从磁盘上的 .env 文件重新加载对象之前都是 undefined",
+      "'on'——通过一个名字写入的值能通过另一个名字看到，因为它们是同一环境存储的视图",
+      "最初从 .env 加载的值，因为 Bun.env 是冻结的快照",
+      "只有 shell 的值，因为运行时写入的是私有副本"
+    ],
+    "correctIndex": 1,
+    "explanation": "在 Bun 中，Bun.env 和 process.env 共享同一个底层存储，所以通过任一方进行的修改都能立即在两者中看到。两者都不是在启动时拍的快照。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": ".env 文件包含一行 EMPTY=，等号之后什么都没有。在 Bun 下 process.env.EMPTY 保存什么？",
+    "options": [
+      "undefined，完全等同于变量不存在",
+      "null，表示该变量被显式清除了",
+      "空字符串 ''——该变量已设置，值为空",
+      "字面文本 '=' 作为其值"
+    ],
+    "correctIndex": 2,
+    "explanation": "空赋值仍会把变量定义为值 ''。区分 '' 和 undefined 很重要：'EMPTY' in process.env 为 true，而缺失的变量读取起来是 undefined。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "为什么把 .env 一并 COPY 进构建上下文包含本地 .env 文件的 Docker 镜像是危险的，即使应用从运行时环境读取密钥？",
+    "options": [
+      "Docker 会把 .env 合并进镜像元数据，并通过容器的 HTTP 端口对外提供",
+      "当 Bun 发现镜像中存在 .env 文件时，会拒绝在容器内启动",
+      "构建会失败，因为 bun install 会校验不存在 .env 文件",
+      ".env 文件被烘焙进镜像层，任何拿到镜像的人都能提取出来，从而永久泄漏这些密钥，包括之后被覆盖的层中的密钥"
+    ],
+    "correctIndex": 3,
+    "explanation": "被复制进某层的文件即使之后被下一层删除，也能从镜像历史/归档中恢复出来。密钥应该放在运行时注入的环境变量里，上下文中的 .env 应通过 .dockerignore 排除。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment",
+      "deployment"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "BunFile.slice(start, end) 会产生什么，遵循它所扩展的 Web Blob？",
+    "options": [
+      "一个新的惰性 Blob/BunFile 视图，只覆盖字节范围 [start, end)，而不把整个文件读入内存",
+      "磁盘上一个被截断到给定字节范围的文件副本",
+      "一个 ReadableStream，只产出该范围内的完整行",
+      "一个 ArrayBuffer，包含切片的字节，是急切读取的"
+    ],
+    "correctIndex": 0,
+    "explanation": "slice() 遵循 Blob 语义：它创建一个子范围视图，被消费时仍从底层文件惰性读取。它不会写新文件，也不会急切地读进 ArrayBuffer。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "对于大二进制文件，哪种 BunFile 读取方法会逐块流式输出内容，而不是一次性全部加载进内存？",
+    "options": [
+      "带 streaming: true 选项的 file.arrayBuffer()",
+      "file.stream()，它返回一个 Uint8Array 块组成的 ReadableStream，你可以用 reader 泵送它或把它管道到别处",
+      "在文件大小上循环 await 的 file.bytes()",
+      "带块大小参数反复调用的 file.text()"
+    ],
+    "correctIndex": 1,
+    "explanation": "stream() 是流式读取路径；arrayBuffer() 和 text() 会把全部内容实例化，两者都不接受所列的流式选项。大载荷时用 stream()（或把 BunFile 直接传给 Response/fetch）。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "await Bun.write('logs/app.log', data, { append: true }) 与默认的 Bun.write 行为有什么不同？",
+    "options": [
+      "它会写两次数据：一次写文件，一次写 stdout",
+      "它会把写入推迟到进程退出时，与之后的写入合并",
+      "它把数据追加到现有文件末尾，而不是截断并替换其内容",
+      "它把文件创建为只读，之后的写入会快速失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "append 选项把 Bun.write 从截断替换切换为末尾追加语义，这是日志文件的通常选择。父目录仍会按需创建，和普通写入一样。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "对同一命令，Bun.spawnSync 与 Bun.spawn 有何不同？",
+    "options": [
+      "spawnSync 在 Worker 线程中运行命令，所以事件循环保持空闲",
+      "spawnSync 只支持 shell 内置命令，而 spawn 支持真正的可执行文件",
+      "spawnSync 返回一个 Promise，因为跳过了进程创建而解析得更快",
+      "spawnSync 会阻塞事件循环直到子进程结束，并直接返回其输出；而 spawn 是异步的，并流式传输事件"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sync 后缀表示同步：适用于启动时的小型一次性查询，但在服务器里有害，因为其间什么都跑不了。spawn 会立即返回子进程句柄供你 await 或流式读取。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "在 Bun.spawn 和 Bun.$ 中，cwd 选项控制什么？",
+    "options": [
+      "子进程启动时的工作目录，不改变父进程自身的工作目录",
+      "Bun 为父进程从中加载 .env 文件的目录",
+      "当子进程 stdout 被重定向到文件时，Bun 写入该文件的文件夹",
+      "一个必须已包含该可执行文件的目录，可执行文件会相对于它解析"
+    ],
+    "correctIndex": 0,
+    "explanation": "cwd 设置子进程的初始目录（默认为父进程的目录）；在父进程里用 process.chdir 会是影响一切的全局副作用。可执行文件查找仍按惯例使用 PATH。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "主线程如何恰当地停止不再需要的 Bun Worker？",
+    "options": [
+      "调用 worker.close()，它会先优雅地处理完当前的消息队列",
+      "调用 worker.terminate()，它停止该 Worker 线程；之后其 onmessage 处理函数不会再为该 Worker 触发",
+      "发送一条特殊 'terminate' 消息，并等待 Worker 回复",
+      "删除对该 Worker 的所有引用，让垃圾回收停掉它"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() 是标准 Web Worker 的关闭方式：它立即杀掉线程。Worker 上没有 close()，也没有基于消息的协议——仅仅不再收到消息的 Worker 会继续运行。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "用转移列表给 Worker 发消息，例如 worker.postMessage(buffer, [buffer])，发送端的那块 ArrayBuffer 会怎样？",
+    "options": [
+      "该缓冲区会被复制到 Worker，发送端同时被标为只读",
+      "该缓冲区会被序列化为 JSON，并在 Worker 里重新解析",
+      "所有权转移到 Worker：缓冲区在发送端被分离（byteLength 变为 0），Worker 完整接收它，避免了一次拷贝",
+      "在 Worker 回复之前什么都不会变，回复后两边共享同一内存"
+    ],
+    "correctIndex": 2,
+    "explanation": "转移会让发送端的缓冲区失效，这样同一块内存可以不经拷贝直接交给对方——这就是经典的零拷贝大块数据路径。不带转移列表的普通 postMessage 则会克隆（拷贝）数据。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "bun remove <package> 对 package.json、锁文件和 node_modules 做了什么？",
+    "options": [
+      "它只删除 node_modules 里的文件夹，package.json 不动",
+      "它把该包归档进全局缓存，以便离线恢复",
+      "它只从 node_modules 移除该包，并在 package.json 中把它标为可选",
+      "它从 package.json 的 dependencies 中移除该包，更新 bun.lock，并在没有其他需要时从 node_modules 中删除它"
+    ],
+    "correctIndex": 3,
+    "explanation": "remove 是 add 的逆操作：清单、锁文件和已安装的树都会被一致地更新。手动删除 node_modules 会留下过期的清单条目，之后安装又会把它们恢复出来。",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "为什么 Bun 要求在运行带生命周期（postinstall）脚本的包之前先信任它们，那种信任通常如何记录？",
+    "options": [
+      "未受信任的包其生命周期脚本在安装时被阻止；运行 bun pm trust <pkg>（或在 package.json 的 trustedDependencies 里列出它）可显式批准它们",
+      "生命周期脚本总是会运行，但 Bun 会给未受信任的包显示警告横幅",
+      "只有某个日期之前发布的包需要信任，新包会自动受信任",
+      "信任某个包会让 bun install 跳过下载，改用本地缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun 不会默默执行任意包的安装脚本；批准是显式选择的，这样被攻陷或抢注的依赖就不能在未经理你同意时在安装期运行代码。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "与普通的 bun add 相比，bun add --exact <package> 在 package.json 中记录什么？",
+    "options": [
+      "一个 git URL，固定到安装时当前的那个提交",
+      "已安装的精确版本，不带 ^ 或 ~ 前缀，这样未来的安装就不会漂移到更新的兼容版本",
+      "同一包同时放在 dependencies 和 devDependencies 中，以保证可用",
+      "用完整性哈希代替该包的 semver 范围"
+    ],
+    "correctIndex": 1,
+    "explanation": "--exact（简写 -E）写入裸版本字符串；普通 bun add 写入 caret 范围，允许安装在大版本内移动。它不改变包的获取位置，也不绕过锁文件。",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Bun.build 的 naming 选项中，[name]、[ext] 和 [hash] 这几个标记在输出文件名里展开成什么？",
+    "options": [
+      "对应 bundle 输出目标格式（esm、cjs、iife）的占位桶",
+      "在构建时被替换为同名 process.env 变量的值的标记",
+      "每个输出各自的占位符：入口文件的基本名、它的扩展名，以及输出文件的内容哈希，例如 naming: '[name]-[hash].[ext]'",
+      "Bun 自动插在 outdir 与输出文件名之间的固定段"
+    ],
+    "correctIndex": 2,
+    "explanation": "naming 用入口名、扩展名和内容哈希的标记来控制输出文件名（对缓存刷新很有用）。环境变量是通过 define 替换的，不是用 naming。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Bun.build 的 format 选项（'esm'、'cjs' 或 'iife'）选择什么？",
+    "options": [
+      "输出目录在磁盘上的布局（扁平文件还是嵌套文件夹）",
+      "source map 是内联输出，还是作为单独的 .map 文件",
+      "应用到标识符、空白和语法的压缩预设",
+      "输出 bundle 的模块系统：ES 模块语法、CommonJS 的 require/exports，或没有模块导出的单个立即调用脚本"
+    ],
+    "correctIndex": 3,
+    "explanation": "format 选择输出的外层包装/语法，使其能在目标环境中加载；代码分割只在 esm 输出时才有效。压缩和 source map 由各自的选项控制。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "为什么 Bun.build 中的 splitting: true 需要 format: 'esm'（默认值）才能生效？",
+    "options": [
+      "代码分割会生成多个互相 import 的块，只有 ES 模块输出能表达这一点；cjs/iife 输出都是单个自包含文件",
+      "因为 browser 目标会强制 ESM，分割只对浏览器 bundle 生效",
+      "cjs/iife 格式下禁用分割纯粹是打包器的许可限制",
+      "块只能在同时开启 minify 时惰性加载，而 minify 默认是 esm"
+    ],
+    "correctIndex": 0,
+    "explanation": "共享块是被 import 语句引用的独立文件，所以 cjs 或 iife 这样的单文件格式无法表示它们。这是格式的能力限制，不是目标或压缩的限制。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "transpiler.scanImports(code) 返回什么，为什么用它代替 transformSync？",
+    "options": [
+      "一个转换后的 bundle，所有 import 都被内联为单独的输出块",
+      "在源码中找到的 import 说明符列表（不转换它），例如为了低成本构建依赖图",
+      "代码若被执行会导出的模块命名空间对象的 Promise",
+      "描述哪些 import 不安全或已弃用的诊断信息"
+    ],
+    "correctIndex": 1,
+    "explanation": "scanImports 只解析到足以报告 import 为止——不产生转译输出。当你需要图/说明符而不是转换后的代码时，它是快速路径。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "new Bun.Transpiler({ target: 'bun' | 'node' | 'browser' }) 的 target 选项影响什么？",
+    "options": [
+      "转译器在其下返回结果字符串的文件名扩展名",
+      "transformSync 是同步运行，还是返回 Promise",
+      "转译器可以假设哪些平台全局/内置存在，以及它解析哪些 import 条件，与输出将运行的环境相匹配",
+      "附到转换后代码上的 source map 格式"
+    ],
+    "correctIndex": 2,
+    "explanation": "target 告诉转译器哪些运行时功能可以安全生成，以及裸说明符如何解析（例如 bun 条件）。它不改变 API 形态：transformSync 对每个 target 都保持同步。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "除了选择 loader 'tsx' 之外，如何通过 Bun.Transpiler 给 JSX 文件传选项？",
+    "options": [
+      "通过源码字符串第一行上的指令注释，由转译器扫描找到",
+      "只能通过磁盘上的 tsconfig.json；Transpiler 构造函数不接受 JSX 设置",
+      "通过 define 选项，用键 'jsx.runtime' 选择转换方式",
+      "通过 jsx 选项，如 { runtime: 'automatic', importSource: 'preact' }，控制 JSX 是变成从该运行时导入的 jsx()/jsxs() 调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.Transpiler 接受与 tsconfig 的 jsx/importSource 字段对应的 jsx 设置，所以字符串转换可以在没有 tsconfig 文件的情况下使用自动或经典运行时。loader 'tsx' 只是启用 JSX 解析。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "哪些额外标志可以和 bun build --compile 组合，以缩小并调试单文件可执行程序？",
+    "options": [
+      "例如 --minify 让输出更小，--sourcemap 随二进制一同提供 source map；结果仍然是一个自包含的可执行文件",
+      "只有 --outfile 可以组合；任何其他标志都会让 --compile 失败",
+      "--target 与 --compile 不兼容，所以永远无法交叉编译",
+      "必须有 --splitting 标志，否则编译器会拒绝共享块"
+    ],
+    "correctIndex": 0,
+    "explanation": "--compile 把 bundle 变成独立可执行文件，并可与通常的构建标志组合，如 --minify、--sourcemap 和用于交叉编译的 --target。在单个二进制里，分割没有意义。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Bun 编译可执行程序中的 'baseline' 目标（如 --target=bun-linux-x64-baseline）做什么用？",
+    "options": [
+      "为 32 位 x86 编译，让二进制能在非常老的硬件上运行",
+      "面向没有 AVX2 指令的 x86-64 CPU，用一点性能换取与老旧/虚拟化机器的兼容，否则那些机器会崩溃",
+      "剥离 JavaScriptCore 引擎，把二进制大小压到固定上限以下",
+      "强制二进制以解释方式运行（无 JIT），以求最大可移植性"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认 x64 目标可能会用 AVX2；在缺少它的 CPU 上进程会以 SIGILL 死掉。baseline 构建避开了那些指令，所以同一二进制能在较老的机器上运行，代价是一些速度。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "const server = Bun.serve({ port: 8080, fetch }) 启动后，哪些属性能说明它在哪里监听？",
+    "options": [
+      "只有 server.listenAddress，因为 port 已从选项对象中被消费",
+      "仿 node:http 的 server.address()，返回 { port, family } 对象",
+      "server.port（8080）和 server.hostname，还有表示完整源的 server.url",
+      "什么都没有：Bun.serve 的返回值不携带任何监听信息"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.serve 返回一个 Server 对象，暴露 port、hostname、url 和 pendingRequests；不存在 node:http 风格的 address() 方法。server.url 把主机名和端口组合成可用的 URL。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Bun.serve 的 maxRequestBodySize 选项控制什么？",
+    "options": [
+      "Bun 向客户端流式传输 Response 时使用的内部缓冲区大小",
+      "当 fetch 处理函数繁忙时排队的请求最大数量",
+      "响应体超过多大时 Bun 自动启用 gzip 压缩",
+      "服务器接受的最大请求体（以字节计）；更大的请求体会被拒绝，而不是无上限地缓冲"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxRequestBodySize 限制传入请求体的缓冲，作为对滥用上传的防护（默认很宽松，128 MB）。向外流式传输和连接排队由其他机制控制。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "怎么做才能让 Bun.serve 自己终结 TLS，而不是用普通 HTTP？",
+    "options": [
+      "传 tls 选项，如 Bun.serve({ tls: { key: <私钥>, cert: <证书> }, fetch })，客户端就能用 https:// 连接同一服务器",
+      "在调用 Bun.serve 之前设置 process.env.HTTPS = '1'，Bun 会配一张证书",
+      "用 Bun.tls(response) 包装 fetch 处理函数的 Response，以升级每条连接",
+      "Bun.serve 不能终结 TLS；TLS 必须总是由它前面的反向代理处理"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.serve 接受类似 node:https 选项的 tls: { key, cert, ca, passphrase ... }，所以 Bun 服务器可以直接提供 HTTPS。反向代理仍然常见，但不是必需的。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "server.reload({ fetch: newFetch }) 对正在运行的 Bun.serve 服务器做了什么？",
+    "options": [
+      "重启整个进程，并从磁盘重新读取入口文件",
+      "在同一个监听 socket 上换上新的 fetch 处理函数（及其他选项），新请求会用 newFetch，且不丢端口或在途连接",
+      "重新加载所有 .env 文件，并在新的随机端口上重启监听",
+      "重放旧处理函数繁忙时到达的待处理请求"
+    ],
+    "correctIndex": 1,
+    "explanation": "reload 在进程内热替换处理逻辑——socket、端口和现存的 WebSocket 连接都保留。它不是进程重启，也不会重读 env 文件或磁盘上的文件。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "在 Bun.serve 的 routes 对象中，一个请求同时匹配 '/users/new' 和 '/users/:id'，哪个处理函数运行？",
+    "options": [
+      "以你写的对象字面量中哪个键先出现为准",
+      "参数路由，因为 :id 处理函数先于静态的被检查",
+      "精确的静态路由 '/users/new'——Bun 更偏好具体的静态段而非参数匹配",
+      "Bun 在启动时抛出歧义错误，列出两个冲突的路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由优先级按具体程度，而不是声明顺序：静态段胜过 :params，后者胜过通配符。所以可以安全地把 /users/new 与 /users/:id 并排注册。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Bun.serve 的 routes 对象中哪个路由模式是兜底的 catch-all，它的优先级在哪里？",
+    "options": [
+      "''（空字符串键）匹配其他路由漏掉的每一个请求",
+      "名为 'default' 的 routes 条目接收没有任何模式匹配的请求",
+      "不存在 catch-all 的概念；没有 fetch 处理函数时未匹配的路径会挂起",
+      "'/*'（裸通配符）匹配任何没被更具体路由匹配的路径，在没有 fetch 处理函数处理它时充当兜底"
+    ],
+    "correctIndex": 3,
+    "explanation": "诸如 '/*' 的通配路由是优先级最低的匹配，因此是惯用的兜底（常与静态处理函数搭配）。定义 '' 或 'default' 这类键没有特殊含义。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "ws.close(code, reason) 除了无参数默认外还能接受哪些参数，它们传达什么？",
+    "options": [
+      "可选的数值型 WebSocket 关闭码（如 1008 策略违规）和一段简短 UTF-8 原因字符串，会递送到对端的 close 事件",
+      "一条消息载荷，作为最后一个文本帧在连接关闭前发送",
+      "该 socket 关闭时取消订阅的主题名",
+      "一个选项对象 { drain: boolean }，控制是否刷出缓冲的数据"
+    ],
+    "correctIndex": 0,
+    "explanation": "close(code, reason) 用该码/原因执行 WebSocket 关闭握手（默认值 1000 和 ''）。它不发送应用消息；取消订阅是单独的操作。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "在 Bun.serve 的 websocket 选项中设置 perMessageDeflate: true 有什么取舍？",
+    "options": [
+      "完全禁用压缩，所有帧都无压缩发送",
+      "对 WebSocket 帧逐条 DEFLATE 压缩：大/重复消息带宽更省，代价是每条消息的 CPU 和一点延迟",
+      "先把消息攒一个固定间隔再刷新，减少小包开销",
+      "用 zlib 派生的密钥加密帧，对端必须协商"
+    ],
+    "correctIndex": 1,
+    "explanation": "perMessageDeflate 启用标准的 permessage-deflate 扩展：适合大文本载荷，对频繁的小消息则是浪费。它是压缩，不是加密或批处理。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "在 bun:sqlite 中，db.exec(sql) 做了 db.query(sql) 做不到的事是什么？",
+    "options": [
+      "预编译 SQL，并返回一个 .all() 异步流式返回行的语句",
+      "在事务内运行 SQL，仅当回调解析时才提交",
+      "执行一条或多条原始 SQL 语句（包括多语句 schema 脚本和 PRAGMA），不预编译可复用语句，也不返回行",
+      "对照当前 schema 校验 SQL，急切地抛 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "exec 是用于 DDL/PRAGMA/多语句字符串的发后不管路径；query() 预编译一条可参数化的语句，供重复的 .get/.all/.run 调用使用。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "用默认选项 new Database('app.db') 打开还不存在的 bun:sqlite 数据库文件时会发生什么？",
+    "options": [
+      "在调用 db.exec('CREATE DATABASE app.db') 之前会抛错",
+      "Bun 在第一次写入时惰性创建文件，读取则表现为一个空表集",
+      "除非显式传入 { create: true }，构造函数会抛 ENOENT",
+      "SQLite 会创建该文件（连接立即可用）；创建空数据库是默认行为"
+    ],
+    "correctIndex": 3,
+    "explanation": "SQLite 默认以可创建方式打开：缺失的文件会被创建为空，待 CREATE TABLE 就绪。若希望缺失文件报错，应传入 { create: false }（或只读）。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "如果 db.transaction(fn) 的回调在外层事务运行时又调用另一个事务，在 bun:sqlite 中会发生什么？",
+    "options": [
+      "内层事务作为外层事务内的 SAVEPOINT 运行，所以外层的提交/回滚仍然管辖两者",
+      "Bun 抛出 'transaction already active'，内层写入被丢弃",
+      "内层调用默默变成空操作，其 fn 从不执行",
+      "SQLite 会提前提交外层事务，破坏剩余语句的原子性"
+    ],
+    "correctIndex": 0,
+    "explanation": "嵌套事务辅助函数映射到 savepoint：内层失败会回滚到其 savepoint，只有最外层的提交才会让一切持久化。这使得多步辅助函数可以组合。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "在 bun:ffi 中，签名带 returns: 'u64'（或 'i64'）会产生什么 JavaScript 类型？",
+    "options": [
+      "普通 number，静默四舍五入到最接近的可表示双精度数",
+      "BigInt，因为 64 位整数超出了 JavaScript number 能精确表示的安全范围",
+      "一串十进制数字，需要你自己解析",
+      "一个二元数组 [high, low]，元素是 32 位整数"
+    ],
+    "correctIndex": 1,
+    "explanation": "64 位 FFI 结果会被转成 BigInt，保证不丢精度；传回去时也用 BigInt 值。i32 这类 32 位类型返回普通 number。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "bun:ffi 的 CString 辅助函数对指向以 NUL 结尾的 C 字符串的数值指针做了什么？",
+    "options": [
+      "把一个 JavaScript 字符串写进新分配的内存，并返回它的指针",
+      "把指针值本身转成十进制字符串",
+      "读取该指针处一直到终止 NUL 的字节，并以 JavaScript 字符串返回（空指针时返回空字符串）",
+      "登记该指针，让 Bun 在垃圾回收运行时释放这段 C 字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "CString(ptr) 是读取 char* 数据的便捷写法；写入字符串时用 TextEncoder.encodeInto/toArrayBuffer 的缓冲区，由你自己管理。它从不为你分配或释放 C 内存。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "用 node: 前缀导入内置模块（如 import { join } from 'node:path'）在 Bun 下保证什么？",
+    "options": [
+      "模块首次使用时从 Node.js 注册表下载并缓存",
+      "Bun 通过翻译层把代码转成纯浏览器 JavaScript 来运行",
+      "运行时会替换上一个仅供 TypeScript 的类型存根",
+      "一定会加载 Node 的内置模块（Bun 的兼容实现），绝不会是碰巧同名的 npm 包"
+    ],
+    "correctIndex": 3,
+    "explanation": "node: 方案强制内置模块解析，这也是它在可移植代码里受推荐的原因。Bun 原生实现这些内置模块；不会下载任何东西，也不会转译掉它们。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "在 Bun 下，process.version 为什么可能报告类似 'v24.x.x'，而 Bun.version 报告真实的 Bun 版本？",
+    "options": [
+      "package.json/依赖的功能检查常以 process.version 为门闩，指望它是 Node 版本，所以 Bun 在那里报告兼容的 Node 版本字符串，而把自己的版本放在 Bun.version 中",
+      "Bun 内嵌了一个真正的 Node.js 运行时，只用于响应 process.version 查询",
+      "process.version 是从机器上最后一次 Node.js 调用缓存来的",
+      "Bun.version 取自上一次 bun add -g 安装的包版本"
+    ],
+    "correctIndex": 0,
+    "explanation": "process.version 是兼容垫片，让为 Node 写好的用户层能力检查继续工作；Bun.version 是要针对 Bun 特定行为分支的真实运行时版本。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility",
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "一个 Node 项目的脚本如 { \"start\": \"node dist/index.js\", \"dev\": \"node --watch src/index.ts\" }。迁移到 Bun 时那些脚本的最小改动是什么？",
+    "options": [
+      "把每个脚本改名成 Bun 专用的名字，并删掉 package.json 的 scripts 一节",
+      "把 node 换成 bun：\"start\": \"bun dist/index.js\" 或干脆 \"bun run start\"，以及 \"dev\": \"bun --watch src/index.ts\"——同样的脚本名通过 bun run 继续工作",
+      "脚本里保留 node，但加一个 \"bun\" 字段覆盖每条命令",
+      "Bun 会忽略 package.json 脚本，所以 start/dev 必须移到 bunfig.toml 的 tasks 一节"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 是直接替换的命令运行器：bun run <script> 像 npm run 一样执行 package.json 脚本，而 bun 本身会运行 Node 运行过的那些文件。常见情形不需要改脚本名或加额外配置。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "把 TypeScript CLI 从 Node 迁移到 Bun 后，哪些 devDependencies 通常就不需要了？",
+    "options": [
+      "全部 devDependencies，因为 Bun 自带了测试框架的副本",
+      "TypeScript 本身，因为 bun run 会做完整类型检查而非 tsc",
+      "ts-node/tsx/esbuild-register 这类加载器（以及往往单独的转译一步），因为 bun run 直接执行 .ts/.tsx",
+      "专门是 nodemon，因为 bun run 没有对等功能，watch 模式不受支持"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 内置转译器去掉了运行时 TS 加载器的必要；类型检查在 CI 中仍然属于 tsc。watch 模式由 bun --watch 覆盖，所以其他说法不成立。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "typescript"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "在 Bun.Glob 模式中，'*' 与 '**' 作为路径段有什么区别？",
+    "options": [
+      "'*' 也能跨目录匹配；'**' 只是为兼容保留的别名",
+      "'**' 恰好匹配两个路径段，而 '*' 匹配一个",
+      "'*' 在 Glob 模式中是字面星号；只有 '**' 是通配符",
+      "'*' 匹配单个路径段内的任意字符（不跨越 '/'），而 '**' 段匹配零个或多个完整的路径段"
+    ],
+    "correctIndex": 3,
+    "explanation": "Glob 遵循通常的 minimatch 语义：* 不出一个段，** 跨段（所以 'src/**/*.ts' 也匹配 src/ 直下的文件）。字面星号和固定段数之说都不对。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Bun.hash(value, seed) 的第二个（种子）参数对结果改变了什么？",
+    "options": [
+      "它给哈希算法播种，所以同一输入在不同种子下哈希到不同数值——可用来避免针对已知默认值的哈希洪泛碰撞",
+      "它在哈希前把种子追加到输入字符串，种子为 0 时禁用哈希",
+      "当 seed 是字符串时，它选择 sha256 这类密码学算法",
+      "非零种子让 Bun.hash 返回十六进制字符串而不是数值"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.hash 可接受可选的数值型种子，用来扰动（仍为非密码学、仍为 32 位的）哈希。它不是算法选择器，也从不让哈希能安全用于密码。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "在依赖的 package.json 中，其 \"exports\" 映射里的 \"bun\" 条件在 Bun 解析 import 时做什么？",
+    "options": [
+      "把该包标记为 Bun 专属，让其他运行时拒绝安装它",
+      "Bun 的解析器会选中 \"bun\" 条件下的导出目标（优先于通用/default 条件），让包可以提供 Bun 专用入口点",
+      "它指示 Bun 用 Bun.build 打包该包，即使别处标为 external",
+      "它把该包限制在仅构建时 target: 'bun' 的浏览器 bundle"
+    ],
+    "correctIndex": 1,
+    "explanation": "导出条件在解析时按当前活跃的目标/运行时匹配：在 Bun 下 bun 条件胜出，浏览器 bundle 中 browser/default 条件胜出。安装时并不隐含任何限制。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Bun 解析相对目录 import，如 import x from './lib' 时，在精确文件之后会尝试哪些回退？",
+    "options": [
+      "它会立即抛 ERR_MODULE_NOT_FOUND，因为不支持目录 import",
+      "它会转到 node_modules 查找，把 './lib' 当包名看待",
+      "它探测文件扩展名（如 .ts/.tsx/.js/.jsx/.mjs/.cjs 和 .json），然后试目录入口如 ./lib/index.* 和 package.json 入口字段",
+      "它只试 './lib/index.js'，和 Node 旧式 CommonJS 解析完全一样"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 的解析器能识别扩展名和索引文件（是 Node ESM 规则的超集），这就是为什么无扩展名和目录 import 在 bun run 下可用。相对说明符不会落到 node_modules。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "输出什么？const out = await $`printf 'a\\nb\\n'`.text(); console.log(JSON.stringify(out))",
+    "options": [
+      "\"a\\nb\\n\"——.text() 精确保留 stdout，包括结尾换行",
+      "\"a b\"——.text() 会把 stdout 里的换行压成空格",
+      "undefined——printf 的输出进的是 shell 的 stderr，不是 stdout",
+      "\"a\\nb\"——.text() 返回修剪后的 stdout，所以结尾换行没了，但里面那条还在"
+    ],
+    "correctIndex": 3,
+    "explanation": ".text() 收集 stdout 并修剪周围空白，这解释了结尾换行消失的原因；内部换行是数据，不是修剪。printf 和 echo 一样写入 stdout。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "const p = Bun.spawn(['sleep', '5']); p.kill(); await p.exited; —— p.exited 解析成什么，多快？",
+    "options": [
+      "它很快解析（不必等满 5 秒）为终止信号，如字符串 'SIGTERM'，因为子进程被终止了",
+      "它在满 5 秒后以退出码 0 解析，因为 kill() 只在退出时请求终止",
+      "它以 Error 拒绝，因为杀进程会让 exited 拒绝",
+      "它永不解析；被杀的进程必须改用 spawnSync 收尸"
+    ],
+    "correctIndex": 0,
+    "explanation": "kill() 终止子进程，所以 exited 立即以终结它的信号（默认 SIGTERM）落定，而不是退出码。sleep 永远不会跑完。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "export const add = (a: number, b: number) => a + b; console.log(add(2, 3)); —— 在 bun run 下打印：",
+    "options": [
+      "undefined——带类型参数的箭头函数被擦除了",
+      "5——批注被剥掉，箭头函数作为普通 JavaScript 执行",
+      "ReferenceError，因为 Bun 找不到导出的绑定",
+      "启动时的 TypeError，因为数值批注需要运行时 schema"
+    ],
+    "correctIndex": 1,
+    "explanation": "转译会去掉 : number 批注并正常运行函数；2 + 3 是 5。擦除只影响类型，从不影响运行时值。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "const s = 'x' satisfies string; console.log(typeof s); 在 bun run 下打印：",
+    "options": [
+      "\"object\"——satisfies 把值包装成了类型描述对象",
+      "undefined——s 像仅类型声明一样被擦除了",
+      "\"string\"——satisfies 不动该值，所以 s 仍是字符串 'x'",
+      "启动时抛错，因为 satisfies 要求 tsconfig strict 模式"
+    ],
+    "correctIndex": 2,
+    "explanation": "satisfies 不做任何运行时变换：绑定持有原始字符串。只有编译器会对照类型检查它；运行时不会包装、擦除，也不会受 strict 模式门控。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "在 log.push('start'); log.push('done'); 之后，test('cleanup', () => { expect(log).toEqual(['start', 'done']); }) —— 结果？",
+    "options": [
+      "失败——toEqual 只对普通对象有效，不能用于数组",
+      "失败——数组必须改用 toContainEqual 逐元素比较",
+      "只有 log 被冻结时才通过，否则 toEqual 按引用比较",
+      "通过——toEqual 深比较数组内容，两边都是 ['start', 'done']"
+    ],
+    "correctIndex": 3,
+    "explanation": "toEqual 做递归结构相等，数组也包括在内；引用同一性是 toBe 的活。这里没有冻结要求。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "const f = mock((x: number) => x * 2); f(21); expect(f).toHaveBeenCalledWith(42); —— 会发生什么？",
+    "options": [
+      "断言失败——mock 是用 21（它的参数）被调用的，不是被返回值 42 调用",
+      "断言通过——toHaveBeenCalledWith 对照返回值比较",
+      "因为 mock 不能带类型参数，断言在解析期就失败",
+      "只有 await f 之后断言才通过，因为 mock 调用是异步记录的"
+    ],
+    "correctIndex": 0,
+    "explanation": "toHaveBeenCalledWith 检查已记录的调用参数：f 是用 21 调用的。带类型的参数在 mock 记录任何东西之前就被擦除，且记录是同步的。",
+    "docUrl": "https://bun.sh/docs/test/mocks",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "afterAll(() => { cleaned = true; }); test('a', () => {}); test('b', () => { expect(cleaned).toBe(false); }); —— 会发生什么？",
+    "options": [
+      "测试 b 失败，因为 afterAll 默认在文件里每个测试之前运行",
+      "两个测试都通过：测试 b 执行时 afterAll 还没运行，所以那里 cleaned 仍是 false",
+      "测试 b 通过，但套件之后会再检查 cleaned 并让整个文件失败",
+      "因 afterAll 必须在 describe 块内，文件在收集时就报错"
+    ],
+    "correctIndex": 1,
+    "explanation": "afterAll 在其作用域内所有测试完成后运行一次，所以测试 b 时它还没运行。它可以登记在文件作用域；不需要 describe 包装。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "给定 .env 含 A=1 和 B=$A，在 bun run 下 process.env.B 是什么？",
+    "options": [
+      "字面字符串 '$A'——.env 的值从不展开",
+      "undefined——B 因为引用了另一变量被丢弃了",
+      "\"1\"——Bun 用已加载的变量在 .env 值里展开 $A 引用",
+      "启动时报错：.env 里的变量展开不受支持，会让 Bun 崩溃"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 的 dotenv 加载器按 dotenv 传统，在值里对照已建起来的环境展开 $VAR 引用。所以 B 最终是 '1'，而不是原始的 $A 文本。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "`EMPTY= bun run app.ts`（EMPTY 在 shell 里被设为空字符串），而 .env 含 EMPTY=from-file——process.env.EMPTY 是：",
+    "options": [
+      "\"from-file\"——.env 总是覆盖 shell 环境",
+      "undefined——Bun 加载 .env 之前会删掉空的 shell 变量",
+      "仅当 NODE_ENV=development 时才是 \"from-file\"，否则为空",
+      "\"\"——已存在于真实环境中的变量（哪怕为空）胜过 .env 文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "决定优先级的是否在，而非是否非空：导出的空变量仍然算已设置，所以 .env 的值不会覆盖它。非空值时同样是 shell 胜出规则。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "await Bun.write('dir/sub/out.txt', 'x'); await Bun.file('dir/sub/out.txt').text(); —— 第二个 await 解析为：",
+    "options": [
+      "\"x\"——Bun.write 创建了父目录、写入了文件，惰性的 BunFile 再把它读回来",
+      "它以 ENOENT 拒绝，因为 Bun.write 不创建中间目录",
+      "只有在 Bun.sleep(0) 后才是 \"x\"，因为写入是在定时器上异步刷盘的",
+      "BunFile 句柄本身，因为对刚写入文件的 .text() 会短路"
+    ],
+    "correctIndex": 0,
+    "explanation": ".text() 是对 Bun.write 已创建的文件（自动创建父目录）做一次真正的读取。同一进程里写入者和读取者之间没有人为延迟。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "const f = Bun.file('data.bin'); console.log(f.size); 在 data.bin 是 4 字节文件时运行——打印：",
+    "options": [
+      "undefined——size 只有在 await .arrayBuffer() 之后才可用",
+      "4——BunFile.size 从文件系统元数据报告字节长度，不读内容",
+      "一个 size 的 Promise，因为 BunFile 的所有读取都是异步的",
+      "字符串 '4 bytes'，已格式化好供展示"
+    ],
+    "correctIndex": 1,
+    "explanation": "size 是惰性 BunFile 的同步元数据属性（类似 stat），所以打印数字 4。读取内容才是异步部分，元数据不是。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "const r = await $`echo out; exit 3`.nothrow(); console.log(r.exitCode, r.stdout.toString()); ——打印：",
+    "options": [
+      "这行仍会抛，因为 nothrow() 只压制 stderr 输出",
+      "0 和 'out\\n'——nothrow() 把真实退出码掩成成功",
+      "3，后跟 'out\\n'——nothrow() 在非零退出时返回 ShellOutput，而不是抛错",
+      "3，后跟 undefined——只有命令成功时 stdout 才可用"
+    ],
+    "correctIndex": 2,
+    "explanation": "nothrow() 把非零退出变成可检查的结果：exitCode 3 和捕获的 stdout 'out\\n' 都有。没有 nothrow() 时 Bun.$ 会改为抛 ShellError。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "新建 Worker('./job.ts')，job.ts 含 self.onmessage = (e) => { /* 重 CPU 工作 */ }；主线程调用 w.postMessage('go') 并立即打印 'main free'——事件顺序？",
+    "options": [
+      "那行日志要等 Worker 做完才打出，因为 postMessage 会阻塞到被处理为止",
+      "会抛错，因为 Worker 不能运行 TypeScript 入口文件",
+      "主线程也跑这份工作，两条线程各跑一份",
+      "'main free' 立即打出；重工作在 Worker 线程上跑，不阻塞主线程事件循环"
+    ],
+    "correctIndex": 3,
+    "explanation": "postMessage 是异步的发后不管：主线程立即继续，Worker 并发执行它的 onmessage。Worker 直接接受 .ts 源。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "主线程：const buf = new ArrayBuffer(8); w.postMessage(buf, [buf]); console.log(buf.byteLength); ——打印：",
+    "options": [
+      "0——转移缓冲区使发送端这边把它分离了，尽管 Worker 收到的是完整的 8 字节",
+      "8——postMessage 总是克隆，Bun 会忽略转移列表",
+      "8，但缓冲区被冻结，对它任何写入都会抛错",
+      "抛出 TypeError，因为 ArrayBuffer 转移需要 SharedArrayBuffer"
+    ],
+    "correctIndex": 0,
+    "explanation": "转移列表移动所有权：发送端的缓冲区被失效（byteLength 0），Worker 拥有全部数据。SharedArrayBuffer 是非转移共享机制，不需要 postMessage 转移。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "const stream = Bun.file('big.log').stream(); const reader = stream.getReader(); const { value } = await reader.read(); —— value 是：",
+    "options": [
+      "整个文件解码成一个字符串，因为 stream() 内部缓冲",
+      "文件的一块，Uint8Array 形式，大小由实现决定（不一定是整文件，也不是字符串）",
+      "一个只表示那一块的 BunFile，你还要再对它 .text()",
+      "文件大时第一次读为 undefined；块要在 reader.ready 之后才开始"
+    ],
+    "correctIndex": 1,
+    "explanation": ".stream() 产出二进制块（Uint8Array），大小由运行时决定；拼成文本或完整缓冲区是你的工作（通过 reader 或落到某个接收端）。不存在 .ready 这道门。",
+    "docUrl": "https://bun.sh/docs/runtime/streams",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "for await (const chunk of Bun.file('big.log').stream()) { total += chunk.byteLength; } —— total 最终等于：",
+    "options": [
+      "块的数量，因为文件流里 chunk.byteLength 总是 1",
+      "只有第一块的大小，因为循环只走一次就停",
+      "big.log 的确切字节大小，不管运行时把它们怎么切分都对所有块求和",
+      "undefined，因为对文件流异步迭代不受支持"
+    ],
+    "correctIndex": 2,
+    "explanation": "各块字节长度之和等于文件大小，与分块边界无关，后者只是实现细节。byteLength 是每块的真实长度，不是常量。",
+    "docUrl": "https://bun.sh/docs/runtime/streams",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "const w = new Worker('./w.ts'); w.onmessage = (e) => console.log('got', e.data); w.postMessage({ n: 7 }); Worker 回帖 'pong'——主线程打印：",
+    "options": [
+      "'got' 后跟原始 { n: 7 } 对象被自动回显回来",
+      "什么都不打——主线程 onmessage 只为错误触发，回复需要 addEventListener('message')",
+      "报错，因为只能发字符串，不能发对象",
+      "'got pong'——处理函数收到一个事件，其 data 就是 Worker 回帖的任何东西，这里是字符串 'pong'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker 消息是对称的、基于事件的结构化克隆：任何可克隆的东西（包括对象）都可以双向发送。onmessage 正是回复通道。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "在 cowsay 列在 dependencies 里且已安装的项目中运行 bun remove cowsay——之后：",
+    "options": [
+      "cowsay 已经从 package.json 的 dependencies、从 bun.lock 中消失，它的文件夹也从 node_modules 中删掉了",
+      "cowsay 在下一次 bun install 之前还留在 node_modules 中，但 package.json 会立即更新",
+      "只有 bun.lock 变；package.json 从不被 remove 编辑",
+      "Bun 拒绝，因为全局安装的包不能从项目里移除"
+    ],
+    "correctIndex": 0,
+    "explanation": "remove 一次操作更新清单、锁文件和已装树，像 npm uninstall。不会为当前会话把文件夹留着。",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "package.json 有 \"trustedDependencies\": [\"esbuild\"]，你运行 bun install—— esbuild 的 postinstall 脚本会怎样？",
+    "options": [
+      "Bun 仍然跳过它；trustedDependencies 只影响 bun pm trust 的输出",
+      "Bun 在安装期间运行 esbuild 的生命周期脚本，因为该包在清单中被显式信任",
+      "因为有一条受信条目全局启用了脚本，Bun 运行每个包的脚本",
+      "脚本只在全局安装时运行，不在项目安装时"
+    ],
+    "correctIndex": 1,
+    "explanation": "把包列入 trustedDependencies 是批准其生命周期脚本的声明式、可提交的方式；未列出的包脚本仍被阻止。信任是逐包的，不是全局的。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./a.ts', './b.ts'], outdir: './out' })，其中 a.ts import shared.ts、b.ts 不 import——不开 splitting 时，out/ 包含：",
+    "options": [
+      "一个合并文件，把两个入口合成为单个 bundle",
+      "a.js 加一个单独的 shared 块文件，b.js 运行时也会 import 它",
+      "两个入口输出（a.js 和 b.js），各自自包含，shared 代码只内联进 a.js",
+      "什么都没有，因为多个入口要求 splitting: true"
+    ],
+    "correctIndex": 2,
+    "explanation": "不开 splitting 时每个入口独立打包（内联它 import 的东西）；多入口是常事，不需要额外标志。splitting 增加的正是共享块。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./i.ts'], outdir: './out', format: 'cjs' }) —— out/i.js 以基于什么的模块包装开头：",
+    "options": [
+      "带 .js 扩展的 ESM import/export 语法，和默认输出相同",
+      "把一切赋给 window 或 globalThis 的 iife 包装",
+      "对每个模块随 JavaScript 一起生成的 TypeScript 声明",
+      "CommonJS 的 exports/require：bundle 里的模块用 require() 和 module.exports，而不是 import/export 语句"
+    ],
+    "correctIndex": 3,
+    "explanation": "format: 'cjs' 生成 CommonJS，这样普通的 node/bun require() 无需 type: module 就能加载 bundle。声明不是 Bun.build 输出的一部分。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "import msg from './msg.txt'，.txt 的 loader 设为 'text'（bundle 里默认），msg.txt 内容为 'hi'——打包后的代码看到的 msg 是：",
+    "options": [
+      "'hi' 字符串，在构建时内联",
+      "一个 BunFile 句柄，运行时必须对它 await .text()",
+      "文件名 './msg.txt' 作为供 fetch 的 URL 字符串",
+      "对象 { default: 'hi' }，任何情况下都需要解构"
+    ],
+    "correctIndex": 0,
+    "explanation": "text loader 把文件内容内联成字符串常量（用 default 导出，可直接当值 import）。BunFile 句柄是运行时 API，不是打包后文本 import 的产物。",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'ts' }).transformSync(\"import x from './x'; export const y: number = 1;\").code 包含：",
+    "options": [
+      "改写成 CommonJS 的 require('./x')，因为转译器默认面向 CJS",
+      "\"export const y = 1;\"（剥掉类型），import 语句保留为 import，因为它本身就是合法 JavaScript",
+      "只有导出的值，import 作为死代码被删掉",
+      "原封不动的 TypeScript，因为 transformSync 只压缩空白"
+    ],
+    "correctIndex": 1,
+    "explanation": "转译器剥掉类型、保留模块语法不变（bun/node 目标都能处理 ESM）；它不会下转成 require()，也不会丢弃带副作用的 import。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'tsx', jsx: { runtime: 'automatic', importSource: 'react' } }).transformSync('<div/>;').code 使用：",
+    "options": [
+      "React.createElement，因为 automatic 运行时只在磁盘上的 .tsx 文件里生效",
+      "不管 importSource 如何都用 'preact' 的 h() 调用",
+      "从 'react/jsx-runtime' 导入的 jsx() 调用，因为 automatic 运行时产生工厂调用，而不是 React.createElement",
+      "输出里留着原始 JSX，等浏览器去转换"
+    ],
+    "correctIndex": 2,
+    "explanation": "jsx 选项完全决定字符串转换的产出：automatic 运行时 + react importSource 意味着 react/jsx-runtime 的 jsx()/jsxs() 调用，内存里或来自文件都一样。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "FROM oven/bun:1 AS base ... 最终镜像 COPY --from=base /app/node_modules ./node_modules——为什么要把 node_modules 单独一层复制进来？",
+    "options": [
+      "因为 Bun 不能装进最终镜像；node_modules 只能在 base 阶段里构建",
+      "在运行时对应用隐藏 node_modules，把它只读挂载",
+      "好让最终镜像完全跳过 bun install，哪怕依赖加过了也不装",
+      "依赖层很少变，所以除非 package.json/bun.lock 变了，Docker 会复用缓存的安装层，没有依赖变化的重建和部署因此变快"
+    ],
+    "correctIndex": 3,
+    "explanation": "分层缓存是关键：先拷清单、单独装出一个层，意味着只有源码变化时重建的是便宜的顶层。新增依赖会失效那一层并照常重装。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "bun build --compile ./main.ts --outfile app && ./app 在没有装 Bun 的机器上打印程序输出并以 0 退出——二进制里包含：",
+    "options": [
+      "打包的 JavaScript 加上嵌入的 Bun/JavaScriptCore 运行时，所以它能在没有 bun 二进制的情况下独立执行",
+      "只有字节码，运行时仍要从 PATH 解析出一个 bun 可执行文件来执行",
+      "通过 C++ 编译器工具链把 TypeScript 编译成的原生翻译",
+      "带 #!/usr/bin/env bun shebang 的原始 main.ts，靠操作系统去找 Bun"
+    ],
+    "correctIndex": 0,
+    "explanation": "--compile 产出一个嵌入运行时和 bundle 的单个可执行文件；它是自包含的（这也是这类二进制相对大的原因）。不需要 PATH 上有 bun。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Bun.serve({ port: 3000, fetch(req) { return new Response('port:' + req.url.includes(':3000')); } }) 被 http://localhost:3000/x 访问时返回正文：",
+    "options": [
+      "'port:false'——req.url 从不含端口，只有路径和查询",
+      "'port:true'——请求 URL 字符串包含它被发往的 :3000 权限部分",
+      "因为 req.url 是没有 includes() 的 URL 对象，所以抛错",
+      "正文是 'port:' 加 undefined，因为 includes() 对缺失文本返回 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.url 是完整的请求 URL 字符串（协议、主机、端口、路径），所以对 3000 端口的请求 includes(':3000') 为真。URL 对象需要 .href/.toString()，但在 Fetch API 里 Request.url 是字符串。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "routes: { '/files/:name.:ext': (req) => new Response(req.params.name + '|' + req.params.ext) } —— GET /files/report.pdf 返回：",
+    "options": [
+      "'report.pdf|'——段里只捕获第一个 :param，:ext 留空",
+      "'undefined|undefined'——params 要求段恰好是一个参数",
+      "'report|pdf'——模式在一个段内捕获两个参数，在 dot 处切分",
+      "404，因为 Bun 的路由器把路由模式里的 dot 当作文件扩展名"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 路由模式支持一段内多个 :params，中间用字面文本隔开（这里是 dot）；两次捕获都会填入 req.params。routes 里 dot 没有特殊后缀含义。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "Bun.serve({ routes: { '/a': new Response('A') }, fetch: () => new Response('fallback') }) —— GET /b 返回：",
+    "options": [
+      "'A'——第一条静态路由对每条未匹配路径都胜出",
+      "空正文的 404，因为 routes 禁用了 fetch 兜底",
+      "'A' 只对 GET，未匹配路径的其他方法会挂起",
+      "'fallback'——未匹配路径会落穿到 fetch 处理函数（如果提供了的话）"
+    ],
+    "correctIndex": 3,
+    "explanation": "先检查静态路由；漏掉的任意请求若定义了 fetch 就走 fetch（否则 Bun 回答 404）。routes 和 fetch 是互补的，不是互斥的。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "const u = new URL(req.url); 在 GET /s?q=bun+test 时 u.searchParams.get('q') 返回：",
+    "options": [
+      "'bun test'——URLSearchParams 在查询串里把 '+' 解码为空格",
+      "'bun+test'——searchParams 返回原始的编码后查询值",
+      "null——'+' 在查询值里非法，get() 会拒绝这一对",
+      "只有手动对结果用 decodeURIComponent 后才是 'bun test'"
+    ],
+    "correctIndex": 0,
+    "explanation": "searchParams.get 已做 URL 解码（按 application/x-www-form-urlencoded，含 '+' → 空格）。再用 decodeURIComponent 会二次解码，例如把 '%2520' 错误地转掉。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "在 message(ws, message) 处理函数里，message 以文本到达时用 ws.send(message) 回显——客户端 onmessage 看到什么？",
+    "options": [
+      "广播到每个已订阅 socket，包括发送者自身",
+      "一条文本消息，内容相同字符串，只递送到发送者那个 ws",
+      "一个 Blob，因为服务器回显总是以二进制到达",
+      "什么都不看到——回显需要 ws.publish('direct', message)"
+    ],
+    "correctIndex": 1,
+    "explanation": "ws.send 只对准那个 socket，并保留载荷的文本/二进制性质（字符串以文本发送）。广播是发布/订阅的地盘。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "服务器执行 ws.send(new TextEncoder().encode('héllo'))——浏览器客户端收到：",
+    "options": [
+      "文本消息 'héllo'，因为 Bun 会检测 Uint8Array 载荷里的 UTF-8",
+      "错误：Bun 里 ws.send 只接受字符串",
+      "二进制数据（onmessage 里是 ArrayBuffer/Blob），解码后是 'héllo' 的 UTF-8 字节，不是文本消息",
+      "数组的字面字符串表示，如 '[104,195,169]'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uint8Array 载荷按设计以二进制帧发送；接收方自己解码。ws.send 同样接受字符串、ArrayBuffer 和类型化数组。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "客户端 socket 在 Bun 里调用 ws.close(4001, 'going away')——服务器的 close 处理函数观察到什么？",
+    "options": [
+      "只有码 1000，因为自定义码被 Bun.serve 归一化了",
+      "close 处理函数对客户端发起的关闭永不触发，只对服务器停机触发",
+      "close 以最后一条消息文本而非码/原因触发",
+      "和 ws.close(ws, code, reason) 语义一致：close 回调为那条连接收到码 4001 和原因 'going away'"
+    ],
+    "correctIndex": 3,
+    "explanation": "close(ws, code, reason) 回调暴露对端的码和原因（4001 在应用范围 4000-4999 内）。客户端发起的关闭是正常情形。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "db.query('SELECT ? AS v').get('x')——返回的行对象是：",
+    "options": [
+      "{ v: 'x' }——绑定的参数按其 SELECT 别名成为列值",
+      "{ '?': 'x' }——没有别名时列保留占位符名",
+      "['x']——.get() 返回位置数组，除非设了 .asObject（不存在这回事）",
+      "null，因为 bun:sqlite 中没有 FROM 的 SELECT 不能返回行"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQLite 对只有参数的 SELECT 求值没问题，行是按列名/别名做键的普通对象，像 bun:sqlite 的每一行。解构 { v } 得到 'x'。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "const insert = db.query('INSERT INTO t VALUES (?)'); insert.run(1); insert.run(2); SELECT id FROM t——重用语句意味着：",
+    "options": [
+      "只有第二行，因为重运行预编译语句会替换第一行",
+      "一次预编译插入两行（1 和 2）：SQLite 只解析/规划一次，每次 .run() 绑新值",
+      "第二次 .run() 报错：bun:sqlite 中预编译语句只能用一次",
+      "两次运行都插入值 1，因为绑定从第一次调用起就粘住了"
+    ],
+    "correctIndex": 1,
+    "explanation": "预编译语句就是为了每次调用换新绑定而重用的，重用正是它的性能所在。第一次的绑定什么都不会带到第二次 .run()。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "dlopen('./libm.so', { hypot: { args: ['f64', 'f64'], returns: 'f64' } }) 后以 lib.symbols.hypot(3, 4) 调用 C 的 hypot——结果：",
+    "options": [
+      "抛错，因为 f64 返回值需要 FFIType.f64() 构造函数调用",
+      "在你用 FFIType.fun 先声明该符号之前都是 undefined",
+      "5，JavaScript 数值——f64 双向都映射到 JS number 类型",
+      "BigInt 5n，因为所有浮点 FFI 结果都拓宽到 BigInt"
+    ],
+    "correctIndex": 2,
+    "explanation": "双精度浮点直接映射到 JS number；签名里的字符串类型名就足够了，普通函数不需要 FFIType.fun 包装。BigInt 是给 64 位整数用的。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "把 JS 回调传进 bun:ffi 给一个取 void (*cb)(int) 的 C 函数：args 里把该参数声明为回调类型时，JS 函数收到：",
+    "options": [
+      "一个指针句柄，必须先用 toArrayBuffer 解引用才能读出 int",
+      "一个 Promise，因为回调会自动跨越异步边界",
+      "C 函数的返回地址字符串，而不是 int 值",
+      "int 参数的普通 JavaScript 数值，由原生调用同步调用，例如 cb(41) 调用你的 (n) => ... 且 n === 41"
+    ],
+    "correctIndex": 3,
+    "explanation": "FFI 回调按声明类型同步编组参数；int 以 JS number 到达。只有声明类型是指针型时才会出现数字形式的指针。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "const lib = dlopen('./x.so', { f: { args: [], returns: 'void' } }); lib.close(); 再调用 lib.symbols.f()——行为：",
+    "options": [
+      "抛错，因为库已被关闭（dlclose），它的符号不再可调用",
+      "继续可用——close() 只禁用符号枚举，不禁调用",
+      "静默地返回 undefined，因为已关的库被当作存根",
+      "让进程以无法捕获的段错误崩溃"
+    ],
+    "correctIndex": 0,
+    "explanation": "close() 卸载共享库，所以通过过期符号调用是 Bun 抛出的错误，而不是未定义行为。这些防护存在的正是为了让它不段错误。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "import { Readable } from 'node:stream'; Readable.from(['a', 'b']) 在 Bun 下用 for await 消费，产出：",
+    "options": [
+      "什么都不产——node:stream 在 Bun 下未实现，import 时就抛错",
+      "'a' 然后 'b'——Node 流互操作可用，异步迭代产出块字符串",
+      "单个拼接的 'ab' 块，因为 Bun 缓冲流读取",
+      "无限循环的空字符串，直到迭代器被手动关闭"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 实现了常用代码用到的 Node 流接口，包括 Readable.from 和异步迭代。块按生成时的条目到达。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "const e = new EventEmitter(); e.on('x', (v) => console.log(v)); e.emit('x', 9); 在 Bun 下打印：",
+    "options": [
+      "什么都不打——Bun 检测到没有附加的 I/O 句柄时 emit() 是空操作",
+      "为 'x' 事件名抛 ERR_EVENT_EMITTER_NOT_IMPLEMENTED",
+      "9——node:events EventEmitter 语义已实现，监听器同步以发出参数触发",
+      "9，但要等一个 await 跳板之后，因为 emit 是异步调度的"
+    ],
+    "correctIndex": 2,
+    "explanation": "在 Node 和 Bun 里 EventEmitter 的 emit 都是同步的，监听器在 emit() 调用期间运行。光秃秃的 emitter 不需要 I/O 句柄。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "import fs from 'node:fs'; fs.readFileSync('./cfg.json', 'utf8') 在 Bun 下：",
+    "options": [
+      "抛错，因为 Bun 只实现了异步的 fs/promises API",
+      "返回一个 Promise，哪怕后缀是 Sync 也必须 await",
+      "返回 BunFile 而不是字符串，因为 node:fs 被垫片到 Bun.file 上",
+      "同步工作并以字符串返回文件内容——node:fs 属于已实现的内置模块"
+    ],
+    "correctIndex": 3,
+    "explanation": "同步的 node:fs API 已实现（BunFile API 是顺手的快速路径，不是强加给 node: 调用方的垫片）。readFileSync 直接返回解码后的字符串。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "package.json 脚本 \"dev\": \"nodemon --exec ts-node src/index.ts\" 迁移到 Bun 后通常只变成：",
+    "options": [
+      "\"dev\": \"bun --watch src/index.ts\"——Bun 直接运行 TS 入口并在文件变化时重启，同时替换 nodemon 和 ts-node",
+      "\"dev\": \"bunx nodemon --exec bun src/index.ts\"——仍需要 nodemon 作监视器",
+      "\"dev\": \"node --watch src/index.ts\"——Bun 迁移从不改脚本内容",
+      "\"dev\": \"bun run --transpile-only src/index.ts\"——Bun 为兼容保留的 ts-node 标志"
+    ],
+    "correctIndex": 0,
+    "explanation": "bun --watch 是内置的 watch 模式运行器，Bun 即时转译 .ts，所以两个外部工具都可去掉。也不需要 --transpile-only 的 ts-node 仿真。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "带 ts-jest transform 的 jest.config.js 迁到 bun test——transform 设置怎样了？",
+    "options": [
+      "必须保留 ts-jest 并通过 bunfig.toml 的 [test] transform 一节注册它",
+      "变得不再需要：bun test 原生转译 TS 测试文件，而你的测试用的 Jest 式全局/匹配器通过 bun:test 兼容继续工作",
+      "除非把 ts-jest transform 条目改名为 bun-transform，并有 Bun test 拒绝 .ts 测试",
+      "整个配置必须转成 vitest.config.ts，Bun 才能跑这个套件"
+    ],
+    "correctIndex": 1,
+    "explanation": "因为转译是运行时固有的，不需要 transform 管道；Jest 配置里重要的概念（全局、匹配器、mocks）由 bun:test 提供。写一份 vitest 配置是换框架，不是迁移。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "bun-test"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "最小迁移到 Bun 的 Express 应用保留它自己的路由；服务器入口的最小改动通常是：",
+    "options": [
+      "把每个路由处理函数重写到 Fetch API，因为 Express 在 Bun 下根本 import 不进来",
+      "用 Bun.serve() 替代 express()，并完全删掉 Express 依赖",
+      "用 bun 运行同一入口（bun run index.js / bun index.ts）或把监听调用换成 Bun.serve——Express 在 Bun 的 Node 兼容层下本身可用",
+      "什么都留不了：Bun 根本没有 HTTP 服务器兼容层"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 实现的 node:http 等足够让 Express 照常运行；团队会增量地对新端点采用 Bun.serve。宣称 Express 连 import 都不行，与它的 Node 兼容层相矛盾。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "http-server"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "在有 a.js、b.ts、c.json、sub/d.ts 的文件夹中，[...new Bun.Glob('*.{js,ts}').scanSync({ cwd: '.' })]（顺序除外）结果：",
+    "options": [
+      "['a.js', 'b.ts', 'sub/d.ts']——'*' 默认跨进子目录",
+      "['a.js', 'b.ts', 'c.json']——花括号组匹配文件夹里任意扩展名",
+      "[]——scanSync 只对 '**' 模式有效",
+      "['a.js', 'b.ts']——花括号展开匹配两种扩展名，且 '*' 不进入 sub/"
+    ],
+    "correctIndex": 3,
+    "explanation": "花括号在一个段内展开为备选项（js 或 ts）；进入子目录需要 '**/'，而 c.json 两种备选都不匹配。scanSync 是同步扫描变体。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "Bun.hash('a') === Bun.hash('a') 且 Bun.hash('a') !== Bun.hash('b')（除非真实的 32 位碰撞）——这种确定性使 Bun.hash 适合：",
+    "options": [
+      "缓存键、分片和运行内变更检测——快的、稳定的、非密码学的指纹，从不用于密钥存储或密码",
+      "密码验证，因为确定性哈希可被比较后登录",
+      "数字签名，因为任何人都能重算哈希来验证作者",
+      "加盐，因为哈希输出本身就是每次运行的应用随机密钥"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认哈希是快的 32 位指纹：相同输入、相同输出，极易伪造且易碰撞。这种画像适合缓存/映射，只有对抗性环境才要求真正的 KDF/哈希。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "new Bun.Glob('SRC/*.ts').match('src/app.ts') 默认返回 false 因为：",
+    "options": [
+      "match() 把模式小写化而路径保留大小写，所以混合大小写的路径永不匹配",
+      "Glob 匹配区分大小写，除非传 caseSensitive: false 选项——'SRC' 不匹配 'src'",
+      "Glob 模式必须是绝对路径；相对模式只能配 scan() 使用",
+      "match() 要求模式以 '**/' 开头才会尝试任何比较"
+    ],
+    "correctIndex": 1,
+    "explanation": "Glob 选项包括 caseSensitive（默认真语义）：SRC/*.ts 匹配 SRC/app.ts，不是 src/app.ts。match() 完全能处理相对模式。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "tsconfig \"paths\": { \"@lib/*\": [\"./src/lib/*\"] } 时，bun run 下 import { x } from '@lib/util' 导入的是：",
+    "options": [
+      "node_modules 里一个字面命名为 @lib 的包，因为 node_modules 胜过 tsconfig paths",
+      "错误：Bun 运行时不支持 tsconfig paths，只有 tsc 能懂",
+      "./src/lib/util（相对 tsconfig 位置用 paths 映射解析），并应用 Bun 的普通扩展名探测",
+      "项目根下的 util.ts，因为路径不管 tsconfig 位置都按 process.cwd() 解析"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 读取 tsconfig paths（和 baseUrl），以 tsconfig 所在目录为锚在运行时模块解析里应用它们，然后照常探测扩展名。没有 paths 命中的裸说明符才用 Node 式包查找。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "import data from './big.json' assert { type: 'json' }（旧语法）或在 Bun 运行的模块里用 { type: 'json' }——data 是：",
+    "options": [
+      "原始文件文本，必须自己 JSON.parse",
+      "指向 big.json 的 BunFile，对它 await .json()",
+      "undefined——JSON import 需要 Bun 还不支持的 import 属性",
+      "解析出的 JSON 对象（文件顶层值），在 Bun 的 JSON 处理下作为模块加载"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun 原生支持 JSON 模块导入：default 导出就是解析好的值。原始文本是 'text' loader 或 Bun.file().text() 给的，那是另一回事的工具。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "导入一个 package.json 有 \"main\": \"cjs.js\" 和 \"module\": \"esm.js\" 的包——bun run 下 \"module\" 条目：",
+    "options": [
+      "被优先选择：Bun（和现代解析器/打包器一样）对 import 语句偏好 ESM 的 'module' 而非遗留的 CommonJS 'main'",
+      "被忽略：main 在每种运行时总是胜出，module 只是给 webpack 的打包器提示",
+      "只有当导入文件带 .ts 扩展名时才被选",
+      "在 Bun 下从不用，Bun 把裸说明符直接解析到 main"
+    ],
+    "correctIndex": 0,
+    "explanation": "对 ESM 优先解析，Bun 尊重 module 字段（及 exports 条件），它优先于 main；require() 时 main 仍是兜底。导入者扩展名不门控字段选择。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "Bun.password.verify(password, hash) 怎么知道已存的哈希是用 argon2id 还是 bcrypt 做的？",
+    "options": [
+      "必须把算法名作为第三个参数传入，否则 verify 总失败",
+      "Bun 用每种支持的算法重新哈希密码，任一匹配就接受",
+      "verify 只支持 bcrypt，argon2id 哈希必须用 argon2 自己的包验证",
+      "算法编码在哈希字符串本身里（argon2 用 PHC 格式，bcrypt 用模块化密码格式），verify 从哈希里检测它"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.password.hash 把所选算法及其参数嵌到输出哈希里（默认 argon2id）。verify 解析那些元数据，分派到匹配的验证器，返回布尔值。在 bcrypt 之前，Bun 还会先用 SHA-512 对长于 72 字节的密码做预哈希，而不静默截断。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "用 Bun.CryptoHasher 做增量哈希，比 Bun.hash 哈希能得到什么？",
+    "options": [
+      "不可能碰撞，因为 CryptoHasher 把每次 update 分到单独线程去摊",
+      "Bun.hash 只能处理整字符串，而 CryptoHasher 接受密钥并算 HMAC",
+      "CryptoHasher 把运行状态存在磁盘上，崩溃的进程之后能恢复接着算",
+      "new Bun.CryptoHasher('sha256') 接受连续的 update() 调用，digest() 随后返回迄今喂进去的一切的哈希（默认 Uint8Array，或如 'hex' 的字符串），所以数据可随流随哈希"
+    ],
+    "correctIndex": 3,
+    "explanation": "CryptoHasher 是 Bun 的增量密码学哈希器：update() 可反复以字符串或二进制数据调用，digest() 定稿结果，可选为 'hex' 或 'base64'。这种流式形态是 Bun.hash（快的非密码学指纹）不提供的，给构造函数传密钥则把它变成 HMAC。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Bun.semver.satisfies(version, range) 检查什么？",
+    "options": [
+      "版本字符串本身是否为合法 semver，不管 range 参数",
+      "正在运行的 Bun 版本是否新于给定版本",
+      "普通字符串比较是否说 version 按字母排在 range 后面",
+      "具体版本（如 '1.2.3'）是否满足 semver 范围（如 '^1.0.0'），返回布尔值——'^' 允许不改动最左非零分量的变更"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.semver 实现 npm 式范围检查：satisfies('1.2.3', '^1.0.0') 为真，而 '2.0.0' 不满足 '^1.0.0'。它是解析简单版本之外的范围匹配对应物，适合在不引入 semver 包的情况下对依赖或运行时版本做功能检测。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "TypeScript 参数属性如 constructor(private name: string) {} 和普通类型批注在 Bun 下为何不同？",
+    "options": [
+      "它们生成真正的运行时代码：转译器在构造函数里生成 this.name = name，创建实际实例属性",
+      "它们和类型一起被擦除，属性在运行时静默不存在",
+      "它们让属性成为私有的 #name 字段，JavaScript 摸不到",
+      "它们要求先生成装饰器辅助函数，文件才可运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "参数属性是带运行时副作用的语法，所以 Bun 的转译器不能简单擦除它：会生成创建该属性的赋值。普通批注、接口和类型别名没有运行时 footprint，这正是参数属性（和枚举）在转译后表现不同的原因。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "TypeScript 中声明为 abstract 的类，在被 Bun 运行的 .ts 文件里用 new Shape() 实例化。运行时会怎样？",
+    "options": [
+      "Bun 抛 TypeError，因为抽象类不能实例化",
+      "abstract 关键字像其他仅类型语法一样被擦除，所以普通 JavaScript 类被创建，new Shape() 成功——Bun 从不对文件做类型检查",
+      "Bun 把它转成接口，new Shape() 返回代理对象",
+      "只有该类从 .d.ts 文件导出时实例化才成功"
+    ],
+    "correctIndex": 1,
+    "explanation": "abstract 是仅编译期的修饰符，所以转译器去掉它，留下普通类。tsc 会拒绝该实例化，但 Bun 只转译，因此运行时乐于构造对象。这同理于其他静态错误（参数类型错、缺方法）不会阻止 bun run。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "bun:test 中 test.skip('name', fn) 做什么？",
+    "options": [
+      "运行一次 fn 检查它能编译，然后报告该测试被跳过",
+      "运行 fn，但其断言不计入通过或失败",
+      "报告为跳过且从不执行 fn，所以它的主体（和其中任何副作用）都不运行",
+      "把 fn 推迟到下次 bun test --watch 重跑时"
+    ],
+    "correctIndex": 2,
+    "explanation": "skip 把测试标为故意不跑：运行器在跳过计数里报告它，回调压根不会被调用。这使它适合停放一个前置条件不可用的测试，区别于 test.todo（记录还未写出的用例）。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "如何在 CLI 上只运行名称匹配某种模式的 bun:test 测试？",
+    "options": [
+      "bun test --only='checkout' 对名字没有效果；只能按文件路径过滤",
+      "没有名字过滤器：必须把匹配的测试挪到单独文件",
+      "bun test --grep='checkout' 按包含该子串的名字匹配测试名",
+      "bun test --test-name-pattern='checkout' 只运行全名匹配该模式的测试，其余跳过"
+    ],
+    "correctIndex": 3,
+    "explanation": "--test-name-pattern 标志在运行时过滤：（可能嵌于 describe 的）名字匹配模式的测试执行，其余跳过。它与给 bun test 的文件路径参数互补，后者选的是文件而非文件里的单个测试。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "NODE_ENV=production，项目有 .env、.env.local、.env.production 和 .env.production.local，都定义了 MODE。shell 里没有 MODE。Bun 下哪个文件赢？",
+    "options": [
+      ".env.production.local——最具体的文件（.env.<NODE_ENV>.local）在 .env 文件中优先级最高",
+      ".env——基础文件总覆盖其他",
+      ".env.local——本地文件胜过环境专用文件",
+      "按字母序解析，所以 .env.production 胜出"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun 从最不具体到最具体加载 .env 文件，.env.<NODE_ENV>.local 压过 .env.<NODE_ENV>、.env.local 和 .env——但每个文件都输给真实环境里已存在的变量。所以生产构建也必须在平台上保持 NODE_ENV 已设、无预先存在的 MODE，该优先级才适用。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": ".env 的一行是：export GREETING=\"hi there\"  # a comment。Bun 放进 process.env.GREETING 的是：",
+    "options": [
+      "右手边整段，包括 export 关键字：'export GREETING=\"hi there\"  # a comment'",
+      "hi there——接受 export 前缀，周围双引号被剥掉，结尾注释被忽略",
+      "hi there\"  # a comment——引号只在行尾才剥",
+      "undefined，因为 Bun 的 dotenv 解析器视以 'export' 开头的行为无效"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 的 dotenv 加载器接受惯常的 export 前缀，并剥掉值周围成对的单引号或双引号，所以空格原样保留；值之后的注释不是值的一部分。结果是纯字符串 hi there，和写 GREETING=hi there 相同。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "await Bun.write(Bun.stdout, Bun.file('input.txt')) 做什么？",
+    "options": [
+      "把 BunFile 的路径字符串 'input.txt' 写到 stdout",
+      "拒绝，因为 Bun.write 只接受磁盘上的目标",
+      "把文件内容流式输出到进程 stdout（快的 cat 式路径），并以写入字节数解析",
+      "把 input.txt 拷贝到工作目录里一个字面名为 'stdout' 的文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 把 stdin、stdout、stderr 暴露为 BunFile 实例，Bun.write 接受它们作目标：把文件写到 Bun.stdout 正是 Bun 实现高效 cat 的方法，尽可能用 sendfile 而不先把文件读进内存。Promise 以写入字节数解析。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Bun.file(path).writer() 返回的 FileSink 是做何用的？",
+    "options": [
+      "从文件末尾按块倒着读文件",
+      "把写入数据用 zlib 压缩后再落盘",
+      "把文件分块渐进删除，避免漫长的阻塞删除",
+      "增量写入：write() 缓冲块，flush() 把缓冲字节推到磁盘，end() 刷盘关流——忘了 end() 会让进程活着，除非调用了 unref()"
+    ],
+    "correctIndex": 3,
+    "explanation": "BunFile.writer() 给出 FileSink，可追加许多块而不必每次写入重开文件：块在内存里缓冲（到高水位自动刷），flush() 强行出盘，end() 定稿。因为打开的 sink 默认让事件循环活着，忘了 end() 是'进程不退出'的典型原因；unref() 退出此行为。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "在 Bun.$ 里，对一个 shell 命令调用 .quiet() 改变什么？",
+    "options": [
+      "它压制该命令默认向终端 stdout/stderr 的输出，而被 await 的结果仍带捕获的输出",
+      "它阻止命令运行，只做解析",
+      "它把命令 stderr 从结果对象里去掉，只留 stdout",
+      "它让命令在后台跑，不等它"
+    ],
+    "correctIndex": 0,
+    "explanation": "被 await 的 $ 命令默认会打印输出；.quiet() 把那回显关掉。捕获的 stdout/stderr 仍在结果上可用（.text()、.json()、.lines() 都隐含 quiet），所以 quiet 关乎终端噪音，不是丢数据。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Bun.$ 会把你的命令经 /bin/sh（Windows 上是 cmd.exe）运行吗？",
+    "options": [
+      "会，它启动平台 shell，并把被引号包裹的命令字符串交给它",
+      "只对简单命令；管道回落到内置解释器",
+      "不会——Bun Shell 是同进程运行的内置 bash 式解释器，带 cd、ls、rm、echo 等内置，正因如此跨平台",
+      "它在每种平台上都经 PowerShell 运行命令"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun Shell 不唤起系统 shell：它在进程内用自己的 Rust 解释器解析并执行模板，把插值的值转义成单个字面参数（防命令注入），并原生实现常用命令，让脚本在 Windows、macOS、Linux 上行为一致。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Bun Worker 在其 onmessage 处理函数里抛未捕获异常。主线程默认观察到什么？",
+    "options": [
+      "主线程带着相同堆栈崩了",
+      "什么都不看：Worker 错误被静默吞掉，除非你去轮询 errorCount",
+      "主线程在 Worker 对象上收到 'error' 事件（带 error/message），主线程继续跑——Worker 本身处于出错状态",
+      "Bun 在主线程下一微任务里重抛该错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "Worker 遵循 Web 模型：Worker 代码里的未捕获错误变为主线程 Worker 句柄上的 error 事件，而不是带垮宿主进程。不听那个事件的代码等于无视 Worker 故障，所以长寿 Worker 应登记错误处理函数。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "你把一个函数值 postMessage 给 Bun Worker。会发生什么？",
+    "options": [
+      "函数被克隆进 Worker，在那里可被调用",
+      "函数用 toString() 序列化，在 Worker 里重求值",
+      "消息排队到 Worker 定义出匹配的全局函数为止",
+      "抛 DataCloneError：函数（和 DOM 节点一样）不可结构克隆，只有数据能过 postMessage"
+    ],
+    "correctIndex": 3,
+    "explanation": "postMessage 用结构化克隆，拷贝普通数据（对象、数组、类型化数组、Map、Date 等），但拷不了行为：函数、符号、带方法的类实例过不了这一趟，发函数就抛 DataCloneError。所以 Worker 代码必须定义在 Worker 自己的文件里。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "在 Bun workspaces 单仓里，自家包之间的依赖（根按名字依赖 packages/a）——packages/a 如何装入 node_modules？",
+    "options": [
+      "node_modules 里一个指向 packages/a 的符号链接，所以对 a 的编辑立刻见效，不必重装",
+      "用 tarball 从 npm 注册表下载，版本是 a 已发布的版本",
+      "packages/a 文件的全拷贝，只在每次 bun install 时刷新",
+      "不装；你必须手动加 file: 依赖"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun 把本地工作区包以符号链接方式链接进 node_modules，指向它们的源目录，所以根项目 import 的是 packages/a 的工作副本，而不是过期快照。只有非工作区包才用注册表副本。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "根 package.json 的 \"overrides\" 字段在 bun install 期间做什么？",
+    "options": [
+      "它用这里列出的版本覆盖你的 devDependencies 版本",
+      "它在整个树上强制某（通常是传递）依赖的特定版本，哪怕父包的范围要求别的版本",
+      "它用固定版本替换该单个包的锁文件条目",
+      "它让 bun install 跳过 overrides 下列出的包"
+    ],
+    "correctIndex": 1,
+    "explanation": "overrides 让根项目决定某依赖的版本——通常是不能直接编辑的传递依赖——Bun 的安装器对树里每个消费者解析这个强制版本。这是支持的逃生口，例如把某有漏洞的传递包固定到已修复版本。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Bun.build 的 root 选项控制什么？",
+    "options": [
+      "计算输出路径/命名时当作项目根的目录，而不是入口的公共祖先",
+      "往 bundle 里绝对 import 前面加的 URL 前缀",
+      "Bun.build 读取其 'main' 入口所用的 package.json",
+      "一个沙箱目录，超出它 Bun.build 拒绝读文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认 Bun.build 由入口的公共祖先推导输出相对路径；root 让你显式设置那基底，决定嵌套入口如何映射进 outdir（例如 src/deep/index.ts 可输出为 deep/index.js 而非 src/deep/index.js）。它不改变模块解析或 import。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Bun.build 的 loader 选项与用 onLoad 写插件有什么不同？",
+    "options": [
+      "loader 只改名输出文件；转换任何文件内容必须用插件",
+      "loader 丢弃文件内容并用存根替代",
+      "loader 把文件扩展映射到内置 loader（例如 { '.md': 'text' }），匹配的 import 用该 loader，而插件的 onLoad 收到文件路径并可逐文件返回任意内容/loader",
+      "loader 必须配合插件：单靠 onLoad 不能返回 loader 名"
+    ],
+    "correctIndex": 2,
+    "explanation": "loader 选项是声明式、按扩展的：把 Bun 内置 loaders（text、file、json、toml 等）赋给扩展。插件是可编程逃生口——它的 onLoad 处理函数看到每个匹配路径，能从任何东西合成内容，静态扩展映射做不到。",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Bun 宏是什么？用 { type: 'macro' } 从 './build-info.ts' import { getHash }。",
+    "options": [
+      "getHash 在打包时于单独线程运行，其（被 await 的）返回值内联进 bundle 顶替那次调用——该函数本身从不交付",
+      "getHash 是压缩器宏，只有 Bun.build 的 minify 环节才展开，且仅生产构建",
+      "getHash 每次调用时都运行时执行，但 Bun 在首次调用后缓存它",
+      "getHash 必须是其参数的纯函数；做 I/O 的宏会被拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "宏 import 把函数标记为打包时代码：Bun 的转译器构建时调用它（宏可异步，可读文件、跑 git 或发请求），把 JSON 兼容结果序列化，拼到调用出现处的 AST 里。node_modules 里的代码不可调用宏，但你自己的代码可从包里导入宏。",
+    "docUrl": "https://bun.sh/docs/bundler/macros",
+    "topics": [
+      "transpiler",
+      "bundler"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "在 macOS 上用 bun build --compile --target=bun-linux-x64 ./main.ts 交叉编译。你得到了什么？",
+    "options": [
+      "一个 macOS 二进制，能通过兼容层在 Linux 上跑",
+      "一个独立的 Linux x86-64 可执行文件，能在没装 Bun 的 Linux 机器上跑——而在你的 Mac 上跑不了",
+      "一个 shell 脚本，任何 OS 上首次运行时下载 Bun",
+      "一个 fat 二进制，含 macOS 和 Linux 两个构建，启动时选择"
+    ],
+    "correctIndex": 1,
+    "explanation": "--target 配 --compile 选择单文件可执行文件所为之构建的 OS/架构：bun-linux-x64 产出一个嵌入 Bun 运行时、可在无 Bun 安装的 Linux 主机上运行的 Linux 二进制。交叉编译正是关于造一个你的构建机可能根本无法执行的工件。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Bun.serve 的 fetch 处理函数跑到末尾返回 undefined（从不返回 Response）时，客户端收到什么？",
+    "options": [
+      "空的 200 响应，无正文",
+      "请求挂到 idleTimeout 关闭连接为止",
+      "500 错误响应——Bun.serve 指望 fetch 返回 Response（或其 Promise），返回空是处理函数的错误",
+      "Bun 从工作目录提供 index.html 作兜底"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.serve 的 fetch 契约是进 Request、出 Response：返回 undefined 违反契约，Bun 响应 500 错误而不是挂着 socket。落穿行为属于 routes 对象（fetch 在那里是兜底），不属于返回空的 fetch。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Bun.serve 有 routes: { '/search': ... }。来一个 /search?q=bun 的请求。路由匹配吗？",
+    "options": [
+      "不匹配——整个 URL 包括查询串必须等于路由键",
+      "只有 fetch 也对该请求返回 undefined 时才匹配",
+      "只有带尾通配的路由 '/search*' 才行",
+      "匹配——路由匹配用路径名，所以查询串在匹配时被忽略（用 new URL(req.url).searchParams 读它）"
+    ],
+    "correctIndex": 3,
+    "explanation": "路由只按请求路径分量匹配；查询串从不参与匹配，这就是为何 '/search' 匹配 '/search?q=bun'，处理函数从 URL 对象读 q。诸如 :params 的模式段同样从路径名提取。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing",
+      "http-server"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Bun.serve 的 websocket idleTimeout 选项（websocket: { idleTimeout: ... }）做什么？",
+    "options": [
+      "关闭长于所设时长（秒）还静默（无帧）的 WebSocket 连接（0 禁用该超时）",
+      "把 WebSocket 握手延迟到第一条消息到达才进行",
+      "暂停服务器与客户端间的 ping/pong 心跳",
+      "限制单次 ws.send() 调用在丢弃消息前最多阻塞多久"
+    ],
+    "correctIndex": 0,
+    "explanation": "idleTimeout 限制升级后的 WebSocket 可沉默多久才被 Bun 收掉，对应普通请求的 HTTP idleTimeout。长寿但活跃的连接不受影响；安静超过上限的连接会以通常的 close 事件关闭。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "你需要在 bun:sqlite 里启用 SQLite 外键强制。PRAGMA foreign_keys 的真实情形是什么？",
+    "options": [
+      "只要任何表声明了 REFERENCES 它就默认开",
+      "它是逐连接设置，默认关闭，所以每个 Database 用 db.exec('PRAGMA foreign_keys = ON') 开一次",
+      "必须由 sqlite3 CLI 写进数据库文件头，Bun 才能使用",
+      "以 { strict: true } 打开的数据库 Bun 会自动启用它"
+    ],
+    "correctIndex": 1,
+    "explanation": "出于历史兼容，SQLite 默认关着外键强制，该项是逐连接状态，不是文件里存的属性。靠 REFERENCES 保完整性的 bun:sqlite 应用必须在其连接上跑 PRAGMA foreign_keys = ON（事务/db.exec 调用），或在代码里强制检查。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "在 bun:sqlite 里，INTEGER、REAL 和 NULL 列回来的是什么 JavaScript 值？",
+    "options": [
+      "INTEGER 是字符串、REAL 是字符串、NULL 是 undefined",
+      "INTEGER 和 REAL 是字符串、NULL 是 null，所以调用方要自己解析数值",
+      "INTEGER 和 REAL 是 JavaScript 数值，SQL NULL 是 null（不是 undefined）——BLOB 是例外，以 Uint8Array 到达",
+      "INTEGER 是数值，REAL 只在不超 2^53 时是数值，超过是字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "bun:sqlite 把 SQLite 存储类映射到自然的 JS 类型：整数和实数变数值，文本变字符串，NULL 变 null，BLOB 变 Uint8Array。因为这里 null 与 undefined 有别，在返回行上 'v === null' 是可靠的 SQL-NULL 判别。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "你把 FFI 参数声明为 'cstring' 并传一个 JavaScript 字符串。bun:ffi 对它做什么？",
+    "options": [
+      "它传 JS 字符串内部 UTF-16 存储的指针，C 函数返回后可能还留着",
+      "它拒绝字符串，要求 ASCII 字节的 Uint8Array",
+      "它像 C 字符串字面量那样驻留该字符串，发出永久共享的指针",
+      "它把字符串编成 UTF-8 写进临时以 NUL 结尾的缓冲区，活在本次调用期间，之后释放——C 侧不可保留该指针"
+    ],
+    "correctIndex": 3,
+    "explanation": "给 cstring 参数传 JS 字符串会让 Bun 为这次调用编组一份临时的以 NUL 结尾的 UTF-8 拷贝，调用返回时释放。因此把那个 char* 为后用存起来的 C 代码读的是已释放内存；持久字符串必须显式分配和管理（例如用一个你可控的可写 ArrayBuffer）。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "bun:ffi 里 dlopen('./missing.so', { f: {...} })，missing.so 不存在。失败何时冒出来？",
+    "options": [
+      "立即：dlopen 在加载时就因打不开库而抛错——根本走不到符号访问",
+      "惰性地，在经 lib.symbols.f 的第一次调用时",
+      "只有调 lib.close() 时才",
+      "从不：Bun 给缺失的库替换空存根函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "dlopen 真的打开共享库，所以缺失或不可加载的路径当场以错误失败。这种快速失败行为正是路径解析（相对于工作目录、或绝对路径）在启动时而不是首次原生调用时重要原因。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "在 Bun 下，从 'fs'（不带 node: 前缀）import { readFileSync } 可行吗？",
+    "options": [
+      "不可行——Bun 只认 node: 前缀，把裸 'fs' 当作名为 fs 的 npm 包",
+      "可行——'fs'、'path'、'events' 等裸内置名与带前缀形式解析到同一内置模块（前缀仅让意图明确并绕过 node_modules 遮蔽）",
+      "只能在用 require('fs') 的 CommonJS 文件里",
+      "只能在打包输出里；bun run 拒绝不带前缀的内置模块"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 带不带 node: 前缀都能解析 Node 内置模块，与 Node 对核心模块名的行为一致。前缀仍是好实践，因为它明确选择内置模块而非碰巧同名的用户层包。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "在 Bun 下 awaiting node:events 的 once(emitter, 'event') 给你什么？",
+    "options": [
+      "一个 promise，下次有人添加监听时以 emitter 的 'newListener' 注册信息解析",
+      "一个数组含自进程启动以来该事件曾发出过的每个值，排上队",
+      "一个 promise，解析为下次 'event' 发出的参数数组——emitter.once 的基于 promise 等价物，若 emitter 先报错则拒绝",
+      "emitter 本身，同步返回供链式调用"
+    ],
+    "correctIndex": 2,
+    "explanation": "node:events 的 once() 把 EventEmitter 回调 API 包装成 promise：以下次发出的参数数组解析，在 'error' 发出时拒绝，这样异步代码无需手写 Promise 构造器就能 await 事件。Bun 实现同一 Node 语义。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "迁移用 fileURLToPath(import.meta.url) 取 __dirname 的 ESM Node 应用：Bun 下有什么变化？",
+    "options": [
+      "ESM 里 __dirname 仍是 undefined，这个变通办法必须原样保留",
+      "Bun 完全去掉 __dirname，只存在 import.meta.dir",
+      "__dirname 只在 CommonJS 文件里可用；ESM 文件必须用 import.meta.dirname（Node 21+ 写法）",
+      "Bun 在包括 ESM 的模块里把 __dirname（和 __filename）作为全局提供，所以迁移的代码可直接用它们——不过 import.meta.dir 仍是可移植写法"
+    ],
+    "correctIndex": 3,
+    "explanation": "与 Node 的 ESM 不同，Bun 把熟悉的 __dirname/__filename 全局注入模块，这就是为何大量 CJS 时代的代码能不改就跑。import.meta.dir 是标准化等价物、长久更好的习惯，但迁移不要求重写每一处 __dirname 用法。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "migration-from-node",
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "作为 node 的迁移目标，无参运行普通的 `bun`（且无 TTY 脚本）给你什么？",
+    "options": [
+      "一个交互式 REPL，求值 JavaScript/TypeScript 且 Bun 全局可用——开 node REPL 的直接对应物",
+      "一个列子命令的用法错误，因为 bun 需要文件参数",
+      "一个空进程，以 0 立即退出",
+      "Bun.bundler 监视界面"
+    ],
+    "correctIndex": 0,
+    "explanation": "裸 `bun` 打开 Bun 的 REPL，镜像裸 `node`：可求值表达式、交互式试 Bun.file/Bun.$、导入模块。迁移时碰任何项目文件之前，它是最快的冒烟检查。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Bun.Glob 的 scan 选项有 onlyFiles。它的默认值是什么，设 onlyFiles: false 后改变什么？",
+    "options": [
+      "默认 false；除非你选择只取文件结果，目录也包括",
+      "默认 true；scan() 只返回文件，onlyFiles: false 另外把匹配目录作为条目返回",
+      "默认 true，但 onlyFiles: false 让 scan() 改返回绝对路径",
+      "onlyFiles 控制是否扫隐藏 dotfile，与目录无关"
+    ],
+    "correctIndex": 1,
+    "explanation": "onlyFiles 默认 true，所以扫描只产文件——匹配的目录名被遍历但不发出。置 false 把目录本身包括进结果，当模式意在枚举一棵树而非只是叶子时你就要它。Dotfile 另由 dot 选项管。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Bun.Glob 扩展模式中，'@(a|b)'、'+(a|b)'、'?(a|b)' 与 '!(a|b)' 的前缀意味着什么？",
+    "options": [
+      "它们是字面的：模式里的括号总是字面字符",
+      "只在 scan() 里有效，永不在 match() 里",
+      "@(a|b) 匹配 a/b 中恰好一个，+(a|b) 一个或多个，?(a|b) 零或一个，!(a|b) 匹配该段中除 a/b 外的任何东西",
+      "它们是正则捕获组，match() 返回捕获文本"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.Glob 支持 extglob 式量词：?、*、+、@ 或 ! 紧接括号择一组合之前，说备选项可出现几次——@ 恰一个，+ 一或多，? 零或一，! 取否定。没有这类前缀的裸括号是字面的，且 match() 仍返回布尔值，从不返回捕获。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "package.json 含 \"imports\": { \"#util\": \"./src/util.ts\" }。Bun 下 import x from '#util' 做什么？",
+    "options": [
+      "失败：#-前缀说明符仅供 TypeScript paths，不是 package.json imports",
+      "从 node_modules 以作用域名 #util 导入 util.ts",
+      "相对含 imports 字段的 package.json 解析该私有子路径映射，加载 ./src/util.ts",
+      "把 '#util' 当 URL 片段，返回空模块"
+    ],
+    "correctIndex": 2,
+    "explanation": "imports 字段定义私有子路径映射（以 # 开头的说明符），作用域限声明它的包。Bun 经该映射把 '#util' 解析到 ./src/util.ts，给出包内内部的别名，外部消费者不可导入——这是给包内 import 的裸 tsconfig paths 的标准化答案。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "与拒绝它的 Node ESM 不同，Bun 下 import { x } from './util.ts' 做什么？",
+    "options": [
+      "直接加载 ./util.ts：Bun 接受显式 .ts/.tsx 扩展名、转译该文件，该说明符无需扩展名探测",
+      "以 ERR_UNKNOWN_FILE_EXTENSION 报错，因为 Bun 要求无扩展名 import",
+      "只有导入文件同样是 TypeScript 时才加载 util.ts",
+      "若 util.ts 和 util.js 都在，则重定向到 util.js"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun 直接运行源码时允许（它文档惯常使用）import 说明符里的显式 TypeScript 扩展名——无探测、无编译器环。纯 Node ESM 会直接拒绝 .ts 扩展名，所以为 `bun run` 写的代码不一定能无 loader 在普通 node 下跑。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution",
+      "typescript"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "Bun 的 import.meta.main 是什么，哪里为真？",
+    "options": [
+      "模块是正运行的入口点（bun run entry.ts）时为真，在该入口导入的模块里为假",
+      "任一文件名含 'main' 的模块里为真",
+      "描述主线程事件循环的对象",
+      "仅 NODE_ENV 不是 production 时为真"
+    ],
+    "correctIndex": 0,
+    "explanation": "import.meta.main 是 Bun 的入口测试：只在 bun 进程起始的顶层模块为真，它导入的一切里为假。这让惯用的'当脚本跑 vs 当库导入'保护——if (import.meta.main) { /* CLI 代码 */ }——无需手比 import.meta.path 与 Bun.main。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "含值的 TypeScript namespace，namespace NS { export const x = 1; }，被 Bun 运行。运行时存在什么？",
+    "options": [
+      "什么都没有：namespace 像接口一样被全擦除",
+      "只有环境声明，仅经 NS.x 类型可访问",
+      "一个真的 JavaScript 对象 NS，x === 1：含值的 namespace 生成运行时代码，是枚举的 namespace 对应物",
+      "一个名叫 NS 的类，要实例化后才能读 x"
+    ],
+    "correctIndex": 2,
+    "explanation": "含值的 namespace 不是仅类型语法，所以转译器生成持有导出值的对象（经典输出里经 IIFE 合并）——和枚举一模一样，和消失的接口/别名不同。仅类型的 namespace 则什么也不留。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "beforeEach 钩子声明在 bun:test 的 describe('A', ...) 里。包裹哪些测试？",
+    "options": [
+      "文件里每个测试，不管 describe",
+      "该 describe 里声明在它之后的第一个测试",
+      "之后同文件被标为 concurrent 的测试",
+      "只包裹 describe('A') 内的测试（包括嵌套 describe）——兄弟 describe 里的测试不受影响"
+    ],
+    "correctIndex": 3,
+    "explanation": "在 describe 块内登记的钩子作用域限那块子树：围着 'A' 及嵌套 describe 里每个测试跑，但同文件其它 describe 的测试不围。在文件顶层声明钩子才让它全文件生效。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "在 Bun.$ 里，$.env({ FOO: 'bar' })（对 $ 函数本身，而不是单条命令调用）做什么？",
+    "options": [
+      "改所有后续 $ 命令的默认环境（单条命令上的 .env({...}) 仍可为那条覆盖），不改 process.env",
+      "为整个 Bun 进程永久在 process.env 里设 FOO",
+      "只影响紧接着的那条命令，然后还原到 process.env",
+      "把 FOO 作为命令行参数传给下一个 shell 内置命令"
+    ],
+    "correctIndex": 0,
+    "explanation": "$.env() 设 Bun Shell 的环境基底：命令默认继承它（而不是 process.env 的拷贝），单条命令链上的 .env() 可本地覆盖它，无参 $.env() 复位它。它不写入 process.env 本身。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Bun.file('data.json', { type: 'application/json' })——第二个参数改变什么？",
+    "options": [
+      "迫使 Bun.file 立即把文件解析为 JSON",
+      "文件若不存在则什么都不做；type 对缺失文件被忽略",
+      "它覆盖按扩展名猜的 MIME 类型，所以不管实际文件名如何，f.type 都会报告 application/json（适用时附 charset）",
+      "它设定 Bun.write 写回文件时使用的 Content-Type"
+    ],
+    "correctIndex": 2,
+    "explanation": "file.type 通常按路径扩展名猜（回落到 text/plain;charset=utf-8），而 { type } 选项覆盖该猜测——对无扩展名的临时文件、或已知真实类型的载荷这是标准窍门。它影响 BunFile 报告的类型（从而由它构建的 Response 请求头），不影响字节如何被读取。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "在 Bun.$ 模板里你想要命令替换：把一条命令的输出插进另一条。哪种语法可行？",
+    "options": [
+      "bash 式反引号替换：$`echo `echo hi``（嵌套反引号）",
+      "$(...) 语法，例如 $`echo $(printf hi)`——Bun 用原始模板字符串，所以嵌套反引号是字面文本，不是替换",
+      "${$`echo hi`.text()} 是唯一的替换机制",
+      "两种都一样工作；Bun 把嵌套反引号解析为替换"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun Shell 遵循 bash 的 $(...) 命令替换，把内部命令的输出以文本插入（所以 REV=$(git rev-parse HEAD) 在多行 $ 脚本里可用）。嵌套反引号不可能工作，因为 $ 收到的是模板的原始字符串——替换所需的定界符会终结外层模板。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Bun Worker 和主线程都声明了 let counter = 0。主线程把自己那份加一时，Worker 的 counter 看到什么？",
+    "options": [
+      "更新后的值：Worker 默认共享主线程的堆",
+      "更新后的值，但仅在下一次 postMessage 往返同步内存之后",
+      "0，未变：每个 Worker 运行在自己 realm/堆里，值只经（结构克隆的）消息过界——没有共享可变状态",
+      "Worker 自己在文件里最后声明的无论什么值，经 process.env 共享"
+    ],
+    "correctIndex": 2,
+    "explanation": "Worker 是带自己全局和堆的隔离上下文；唯一的桥梁是 postMessage 的结构克隆，它拷贝数据（或转移缓冲区）。因此在主线程加同名变量对 Worker 内毫无影响——状态必须随每条消息显式发送。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "根 package.json 声明了 \"workspaces\": [\"packages/*\"]。这告诉 Bun 的安装器什么？",
+    "options": [
+      "匹配 packages/* 的每个目录都是工作区包：其依赖从根安装，包按名字链接进 node_modules",
+      "只有 packages/a 是工作区；该 glob 无效，安装把其余当作生产依赖",
+      "Bun 在安装时会把每个匹配的包发布到注册表",
+      "Bun 忽略该 glob；workspaces 必须逐一列出"
+    ],
+    "correctIndex": 0,
+    "explanation": "workspaces 数组（允许 glob）把每个匹配目录登记为成员包：根处 bun install 把所有成员依赖的并集装进提升后的根 node_modules，并按名符号链接成员。成员也共用根处一个锁文件。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Bun.build 给了 format: 'iife'（带 globalName）时，输出 bundle 是什么形态？",
+    "options": [
+      "赋值 module.exports 的 CommonJS bundle",
+      "按入口分割、带 import/export 语句的 ESM bundle",
+      "一个文件包在立即调用函数表达式里，把导出暴露为具名全局的属性（如经典 <script> 标签的 window 连续性），顶层名字保持私有",
+      "一个没有 loader 就跑不了的 bundle，像 .wasm 模块那样"
+    ],
+    "correctIndex": 2,
+    "explanation": "IIFE 格式是给没有模块系统的环境：Bun 把整个 bundle 包进 (function(){ ... })()，内部声明不会与页面撞名，globalName 则命名入口导出所挂的对象。这是 esm、cjs 格式的遗留浏览器脚本对应物。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "经典 JSX 运行时（jsx: { runtime: 'classic' }）下，Bun 的转译器为 <div>hi</div> 生成什么？",
+    "options": [
+      "原生 DOM 调用，如 document.createElement('div')",
+      "所配工厂/片段的调用，默认 React.createElement('div', null, 'hi')，要求 React（或你的工厂）在作用域中",
+      "构建时拼接的静态 HTML 字符串",
+      "从 react/jsx-runtime 导入的 automatic 运行时 jsx() 辅助函数的调用"
+    ],
+    "correctIndex": 1,
+    "explanation": "经典运行时就是经典语义：JSX 编译成工厂调用——默认 React.createElement 和 React.Fragment，或 jsx.factory/jsx.fragment 配置的任何东西——该标识符须在运行时存在。automatic 运行时则生成从 jsx-runtime 模块导入的 jsx() 调用，446 的兄弟选项描述的正是它。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "bun build --compile 把 server.ts 做成一个可执行文件。应用在运行时经 Bun.file('./data.txt') 读的 data.txt，你还要做什么？",
+    "options": [
+      "什么都不必做：--compile 把整个项目目录（含 data.txt）都嵌进二进制",
+      "什么都不必做，若 data.txt 在 bundle 任何地方被 import；否则让它被打包——仅在运行时按路径从磁盘读的文件不会被自动嵌入",
+      "什么都不必做：编译后的可执行文件会从原始构建机的路径读旁文件",
+      "除非每个运行时读的文件都列入 package.json 的 files，否则 --compile 失败"
+    ],
+    "correctIndex": 1,
+    "explanation": "编译后的可执行文件嵌入打包的 JavaScript（和经模块图拉入的资产，如导入的文件/文本），但运行时按路径打开的文件则期望在目标机二进制旁存在。因此只部署二进制只在那类文件被 import 进 bundle 或随之交付时才成立。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "filesystem"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Bun.serve 的 fetch 处理函数返回带随时间 enqueue 块的流的 new Response(readableStream) 时，客户端经历什么？",
+    "options": [
+      "块在 enqueue 后渐进流式送出（分块传输），Bun 不先把整正文缓冲",
+      "Bun 以 500 拒绝非字符串/非 BunFile 的 Response 正文",
+      "Bun 先收全整流再发任何东西，否定流式",
+      "只发第一块；处理函数返回时其余被丢弃"
+    ],
+    "correctIndex": 0,
+    "explanation": "ReadableStream 是 Bun.serve 里有效的 Response 正文：运行时把流 enqueue 的任何东西直接泵到 socket，所以长寿或生成器产出的正文递增到达客户端。那——而非返回预建字符串——是 Bun 的 Web 标准 API 上流式响应的路径。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server",
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "routes: { '/greet/:name': ... } 收到 GET /greet/Jane%20Doe。req.params.name 是什么？",
+    "options": [
+      "'Jane%20Doe'——params 是路径名的原始切片",
+      "'Jane Doe'——Bun 提取的路由参数在你读之前已 URL 解码",
+      "'Jane+Doe'——%20 被转成加号",
+      "undefined：编码字符让路由匹配失败，落穿到 fetch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 填 req.params 时解码路径参数，所以 %20 以真空格到达，%2F 会在那单个段值里以斜杠到达。需要原始形态时可从 new URL(req.url).pathname 读回，但文档记录的参数值是解码后的。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "在普通 HTTP（非 WebSocket）Bun.serve fetch 处理函数里，如何向所有订阅 'news' 主题的 socket 广播？",
+    "options": [
+      "ws.publish('news', msg)——任何处理函数（包括 fetch）里都可调用",
+      "Bun.serve 服务器对象上的 server.publish('news', msg)；ws.publish 是 WebSocket 处理函数内单 socket 上下文的等价物",
+      "Bun 全局上的 Bun.publish('news', msg)",
+      "没有服务器端广播；每个 socket 必须被跟踪并逐一发送"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.publish(topic, data) 从 socket 处理函数外向该主题所有订阅者发送——是 HTTP 处理函数（或普通代码）里对应 WebSocket 回调内 ws.publish 的说法。两者都经 Bun 的发布/订阅订阅扇出，无需你跟踪单个 socket 对象。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets",
+      "http-server"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "bun run app.ts alpha beta，而 app.ts 是 console.log(JSON.stringify(Bun.argv.slice(2)))。打印什么？",
+    "options": [
+      "\"bun run app.ts alpha beta\"——slice(2) 保留完整命令行",
+      "\"alpha\"——slice(2) 只保留第一个用户参数",
+      "\"app.ts alpha beta\"——slice(2) 只去掉 node/bun 和 run",
+      "[\"alpha\",\"beta\"]——Bun.argv 是 [bunPath, scriptPath, ...userArgs]，所以 slice(2) 正是用户给的参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.argv[0] 是 bun 可执行文件，Bun.argv[1] 是入口脚本路径，用户自带参数跟在后面——这正是 argv.slice(2) 作为 CLI 标志和位置参数的标准惯用法的原因。该切片 JSON.stringify 后打印 [\"alpha\",\"beta\"]，别的没有。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "app.ts: import './lib.ts'; console.log('app', import.meta.main);  lib.ts: console.log('lib', import.meta.main); —— bun run app.ts 打印：",
+    "options": [
+      "先 lib false，后 app true——导入在入口模块本身之前求值，且 import.meta.main 只在入口模块为真",
+      "先 app true，后 lib false",
+      "先 lib true，后 app true——main 传播到导入",
+      "app false，后 lib false——import.meta.main 在 bun run 下总是假"
+    ],
+    "correctIndex": 0,
+    "explanation": "模块求值先跑 lib.ts，那里 import.meta.main 为假，因为 lib.ts 是被导入的、不是被启动的；然后入口模块 app.ts 以 import.meta.main === true 跑其主体。那不对称正是 'if (import.meta.main) run CLI' 模式所依赖的。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "class P { constructor(private x: number) {} } const p = new P(5); console.log(p.x); —— bun run 打印：",
+    "options": [
+      "undefined，因为 private 参数属性和其他类型语法一样被擦除",
+      "5——该参数属性在运行时生成 this.x = x，而 TypeScript 的 private 仅编译期限制，Bun 不强制",
+      "TypeError：x 在类外不可访问",
+      "加了 getter 后才 5，因为 Bun 生成 #x 私有字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "参数属性是擦除的例外：Bun 生成真的 this.x = x 赋值，所以属性存在且持 5。但 private 关键字纯是 tsc 层面的访问规则，所以在普通 JavaScript 味道的执行里读 p.x 可行——不创建 #field。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "const arr = [1, 2] as const; arr.push(3); console.log(arr.join(',')); —— bun run 打印：",
+    "options": [
+      "1,2——as const 冻住了数组，所以 push 静默做不了什么",
+      "启动时报错：Bun 做类型检查并拒绝 readonly 元组的 push",
+      "1,2,3——as const 在运行时被擦除（数组是普通可变数组），Bun 不对 push 做类型检查",
+      "1,2,3,undefined——push 追加了但 join 露出了空洞"
+    ],
+    "correctIndex": 2,
+    "explanation": "as const 只把类型窄化成 readonly 元组；运行时什么都不生成，留下普通数组，push 可以改它。tsc 会标记那次 push，但 Bun 只转译，所以程序运行并打印 1,2,3。什么都没冻——那需要 Object.freeze。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "let ran = false; test.skip('later', () => { ran = true; }); —— bun test 后，ran 是，测试报告为：",
+    "options": [
+      "true 且失败，因为被跳过的测试仍执行其主体",
+      "true 且通过——skip 只是从摘要里隐藏该测试",
+      "断言点 undefined，因为整文件都被跳过了",
+      "false 且报告为 skipped——回调从不被调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "test.skip 登记该用例而不运行它：bun test 把它数作 skipped，主体——包括 ran = true 赋值——从不执行。这和一个先跑再被忽略的测试、以及从没写过的 test.todo 用例都不同。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "在含 test('add works', ...)（通过）和 test('delete works', () => { throw ... }) 的文件上 bun test --test-name-pattern='add' —— 会怎样？",
+    "options": [
+      "只有 'add works' 运行并通过；'delete works' 被名字过滤跳过，所以本次以 0 退出",
+      "都运行；过滤只改输出命名，会抛的那测试让本次失败",
+      "都无运行，因为 --test-name-pattern 还需要文件参数",
+      "不管模式如何，'delete works' 按字母序先跑"
+    ],
+    "correctIndex": 0,
+    "explanation": "名字模式在执行前选测试：'add works' 匹配且通过，'delete works' 不匹配而报告为跳过，所以它的抛错从不发生，退出码只反映被选的测试。文件路径选择和名字模式选择组合：路径选文件，模式在内选测试。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": ".env 含一行：export GREETING=\"hi there\"——app.ts 在 bun run 下打印 process.env.GREETING。打印：",
+    "options": [
+      "export GREETING=\"hi there\"——该行被字面取用",
+      "hi there——接受 export，剥掉引号，内部空格保留",
+      "包含引号字符的 \"hi there\"",
+      "undefined——以 export 开头的行被 Bun 的解析器跳过"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 的 dotenv 解析器接受惯常的 export 前缀，剥掉值周围一层成对的引号，所以空格存活、引号消失。结果是裸字符串 hi there，正如该行写 GREETING=hi there 一样。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "const out = await $`echo $FOO`.env({ ...process.env, FOO: 'bar' }).text(); console.log(out); ——当 FOO 在 shell 未设时打印：",
+    "options": [
+      "bar——这条命令上的 .env({...}) 给它环境供上 FOO=bar，覆盖那命令继承的 process.env",
+      "(空行)——$ 模板里的 shell 变量总来自模板字面文本，不来于 .env()",
+      "报错：.env() 只可对 $ 函数本身调用，不可逐条命令",
+      "$FOO——shell 回显那个未展开的变量名"
+    ],
+    "correctIndex": 0,
+    "explanation": "逐命令 .env({...}) 替换那条命令起跑的环境，所以 echo 看到 FOO=bar，哪怕父进程没有 FOO。先展开 process.env 是想要继承加覆盖时的通常模式；父 process.env 本身不被动。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "hi.txt 恰含 hi（2 字节）。const n = await Bun.write(Bun.stdout, Bun.file('hi.txt')); console.log('bytes:', n); —— 输出是：",
+    "options": [
+      "stdout 上除了运行时打印的返回值 'bytes: 2' 什么都没有",
+      "同步抛错，因为 Bun.stdout 作为目标只读",
+      "hi.txt 打印到 stdout，并记下 bytes: 2",
+      "hi 被 Bun.write 写到 stdout，随后跑 bytes: 2 日志行——n 解析为写出的 2 字节"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.write 接受 Bun.stdout 作目标，把 BunFile 流到那里（sendfile 支持的 cat 路径），以写出的字节数解析。所以终端显示写入本身的 hi，其后是报告 2 的 console.log 行。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "const w = Bun.file('out.txt').writer(); w.write('a'); w.write('b'); w.end(); ——之后 out.txt 包含：",
+    "options": [
+      "ab——FileSink 缓冲两次写入，end() 按序刷出并关闭文件，两块都有",
+      "只有 b——每次 write() 替换缓冲内容",
+      "a——只刷出第一块；end() 丢弃其余",
+      "空文件——write() 除非 await 否则什么都不缓冲"
+    ],
+    "correctIndex": 0,
+    "explanation": "FileSink.write() 把块追加到内部缓冲（高水位自动刷），end() 刷出余下并关文件。所以两次 write 后接 end() 产生拼接 ab，块之间不重开文件。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "console.log(Bun.file('blob', { type: 'application/json' }).type); ——打印：",
+    "options": [
+      "text/plain;charset=utf-8——{ type } 选项对无扩展名路径被忽略",
+      "application/json;charset=utf-8——显式 type 选项覆盖按扩展的猜测（其兜底会是 text/plain）",
+      "application/json——恰好如此，永不附 charset",
+      "undefined——type 只有文件被读之后才可用"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.file 的第二个参数覆盖按扩展名猜的 MIME 类型；Bun 报告所给类型带其 charset 后缀，正如其文档示例（\"application/json;charset=utf-8\"）。没有该选项时，无扩展名路径回落到 text/plain;charset=utf-8。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "const r = await $`echo hi`.quiet(); console.log(JSON.stringify(r.stdout.toString())); ——终端显示：",
+    "options": [
+      "shell 命令印出 hi，随后 JSON 那行——quiet() 被 await 时是空操作",
+      "什么都不打：quiet() 也丢弃结果上捕获的 stdout",
+      "只打出 \"hi\\n\"——命令自身的回显被 quiet() 压掉，但 r.stdout 仍持有 hi 加换行",
+      "报错：quiet() 不可与解构 stdout 组合"
+    ],
+    "correctIndex": 2,
+    "explanation": "quiet() 只阻止 Bun Shell 把命令输出回显到你的终端；被 await 的结果仍以 Buffer 带 stdout。所以唯一输出是 JSON.stringify 那行，显示 \"hi\\n\"——注意结尾换行在原始缓冲里是有的（只有 .text() 修剪它）。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "const data = await $`echo '{\"n\": 5}'`.json(); console.log(data.n); ——打印：",
+    "options": [
+      "{\"n\": 5}——.json() 返回原始 stdout 字符串，要你自己解析",
+      "undefined——.json() 读的是最后一个 package.json 而不是 stdout",
+      "报错：带引号的 shell 输出不能被 Bun 解析为 JSON",
+      "5——.json() 把 stdout 解析为 JSON，.text() 式修剪不适用"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun Shell 的 .json() 读命令 stdout 并解析为 JSON，返回结果对象，所以 data.n 是数值 5。它是 .text()（字符串）和 .blob()（Blob）的 shell 对应物，像它们一样隐含 quiet 输出。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "w1.ts 与 w2.ts 各含：let n = 0; self.onmessage = () => { n++; self.postMessage(n); }; 主线程给两个 Worker 都发消息，然后再给第一个发一次。回复是：",
+    "options": [
+      "w1 来 1、w2 来 1、再 w1 来 2——每个 Worker 的 n 自有，从 0 起",
+      "1、2、3——Worker 们经主线程的堆共享一个 counter",
+      "1、1、1——postMessage 按值拷 n，所以自增从不积累",
+      "w2 从不回复：只有最先创建的 Worker 收到消息"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个 Worker 是带自己 n 副本的隔离 realm。第一发把每个 Worker 私有 counter 升到 1；给 w1 的第二发只把 w1 的 counter 升到 2，w2 保持 1。共享这种 counter 需要在消息里来回发该值。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "单仓：packages/a/package.json 是 { \"name\": \"a\", \"version\": \"1.0.0\", \"main\": \"index.js\" }，根依赖 \"a\": \"*\"，你跑 bun install 后 import x from 'a'。加载的是什么？",
+    "options": [
+      "从注册表下载的已发布 a@1.0.0 tarball",
+      "经 Bun 为本地工作区包创建的 node_modules/a 符号链接的 packages/a/index.js",
+      "在 a 发布之前报错，因为 workspaces 不能满足注册表范围",
+      "node_modules/a/index.js，安装时刷新的硬拷贝"
+    ],
+    "correctIndex": 1,
+    "explanation": "因为 a 是工作区成员（由根 workspaces 声明/顶层布局匹配），Bun 把它装为从 node_modules/a 到 packages/a 的符号链接，而不是取注册表副本。因此 packages/a 内的编辑在根项目里立刻见效，不必重装。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "根 package.json 有 \"overrides\": { \"lodash\": \"4.17.21\" }，某依赖要求 lodash ^3.0.0。bun install 后 node_modules 里的 lodash 是：",
+    "options": [
+      "3.x——overrides 只对不一致警告，父范围仍胜出",
+      "根本不装——overrides 移除冲突的传递依赖",
+      "4.17.21——根覆盖对树里每个消费者强制该精确版本，压过父的 ^3.0.0 范围",
+      "两份并排：嵌套的 3.x 和提升的 4.17.21"
+    ],
+    "correctIndex": 2,
+    "explanation": "overrides 是给解析器的指令：依赖图里 lodash 出现之处，都用版本 4.17.21，尽管父包声明了 ^3.0.0。这正是其用途——修补你不控制的传递依赖，代价是父包实际跑在没要过的大版本上。",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./main.ts'], outdir: './out', format: 'iife', globalName: 'MyApp' })，main.ts 有 export const answer = 42。生成 bundle：",
+    "options": [
+      "是 ESM 文件，导入者必须用 import 语句",
+      "含顶层 export const answer，经典 <script> 标签可直接读",
+      "失败，因为 iife 格式压根不能暴露导出",
+      "把一切包进 IIFE，把导出赋到 MyApp 全局上，所以 window.MyApp.answer 是 42，文件没有顶层导出"
+    ],
+    "correctIndex": 3,
+    "explanation": "IIFE 输出是单个自包含脚本：Bun 把 bundle 包进立即调用的函数（内部保持私有），并把入口导出挂到 globalName 命名的全局上。普通 <script src> 包含因此收到的 MyApp.answer 没有任何模块语法。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./i.ts'], outdir: './out', loader: { '.md': 'text' } })，i.ts 有 import md from './note.md'，note.md 内容为 '# Title'。打包代码看到的 md 是：",
+    "options": [
+      "字符串 '# Title'——loader 选项把 .md 扩展映射到 Bun 的 text loader，所以该 import 把文件内容以内联字符串带入",
+      "对象 { default: '# Title', loader: 'text' }，必须解构",
+      "markdown 转 HTML 转换的解析结果",
+      "运行时 Bun.file('note.md')，bundle 运行时读磁盘"
+    ],
+    "correctIndex": 0,
+    "explanation": "loader: { '.md': 'text' } 为本次构建把内置 text loader 赋给 .md 文件，所以 import note.md 在 bundle 里以字符串常量得到其原始内容。不需要插件，因为已有 loader 就能做；插件在内容须合成或转换时才值得。",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'jsx', jsx: { runtime: 'classic' } }).transformSync('const el = <div>hi</div>;').code 包含：",
+    "options": [
+      "经典运行时生成的 document.createElement('div') 调用",
+      "React.createElement(\"div\", null, \"hi\")（默认经典工厂/片段）——运行时标识符 React 必须在作用域中",
+      "从 react/jsx-runtime 导入的 jsx() 调用",
+      "字面字符串 '<div>hi</div>' 原样透过"
+    ],
+    "correctIndex": 1,
+    "explanation": "经典运行时把 JSX 编译成工厂调用，默认 React.createElement/React.Fragment，除非 jsx.factory/jsx.fragment 另有说法。automatic 运行时则生成由导入的运行时模块支撑的 jsx() 调用——混淆两者正是用 classic 转译的代码在无作用域模块里因 'React is not defined' 失败的原因。",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "build-info.ts: export function answer() { return 42; }  main.ts: import { answer } from './build-info.ts' with { type: 'macro' }; console.log(answer()); —— bun build ./main.ts 后，bundle 包含：",
+    "options": [
+      "保留的 import { answer }，运行时解析",
+      "宏函数体在调用旁拷一份",
+      "console.log(42)，宏被其返回值 42 内联替换——函数本身不出现在 bundle 里",
+      "对 answer() 的运行时调用，Bun 运行时永远满足不了，启动时失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "宏在打包期间运行：Bun 在其宏线程上调用 answer()，序列化返回的 42，把它拼到调用位置的 AST 里。因此打包输出已含字面 42——在构建时做函数的工作（读文件、git、fetch）正是要点。",
+    "docUrl": "https://bun.sh/docs/bundler/macros",
+    "topics": [
+      "transpiler",
+      "bundler"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "在 Mac 上跑：bun build --compile --target=bun-linux-x64 ./main.ts --outfile app——然后在 Mac 上 ./app 和在 Linux 机上 ./app。结果：",
+    "options": [
+      "./app 两处都跑；--target 只影响优化标志",
+      "./app 在 Mac 上能跑；在 Linux 上因需要装 Bun 而失败",
+      "两处都失败：交叉编译出的二进制是坏掉的占位符",
+      "./app 在 Mac 上无法执行（它是 Linux x86-64 ELF），但在没装 Bun 的 Linux 机器上可跑"
+    ],
+    "correctIndex": 3,
+    "explanation": "--target=bun-linux-x64 配 --compile 产出为该平台嵌入 Bun 运行时的独立 Linux 可执行文件。你的 Mac 执行不了 Linux ELF，而 Linux 主机直接跑它——交叉编译用本地可运行性换交付到部署 OS 的工件。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "处理函数：fetch() { const s = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('a')); c.enqueue(new TextEncoder().encode('b')); c.close(); } }); return new Response(s); } ——客户端正文是：",
+    "options": [
+      "ab——两个 enqueue 的块都流式送到客户端，被 HTTP 客户端拼在一起",
+      "a——处理函数返回前只有第一个块被送出",
+      "空正文，因为来自流的 Response 需要 Bun.serve 的 streaming:false 选项",
+      "字面文本 [object ReadableStream]"
+    ],
+    "correctIndex": 0,
+    "explanation": "new Response(stream) 是流式正文：Bun 随块到达就把它泵到 socket，在 close() 时终结正文，所以客户端把 'a' + 'b' 重组成 ab。返回流不会等它跑完才响应——那正是流式响应的意义。",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server",
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "routes: { '/greet/:name': req => new Response(req.params.name) }——GET /greet/Jane%20Doe 返回正文：",
+    "options": [
+      "Jane%20Doe——params 带的是原始编码段",
+      "Jane Doe——提取的参数在到达 req.params.name 前已 URL 解码",
+      "Jane+Doe——%20 被解成加号",
+      "兜底处理函数的 404，因为 %20 不匹配 :name"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由参数提取会 URL 解码段值，所以 %20 在 req.params.name 里变成真空格，响应正文是 'Jane Doe'。原始编码形态若处理函数需要，仍在请求 URL 里可用。",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "两个 WebSocket 客户端订阅了 'news'。HTTP fetch 处理函数跑了 server.publish('news', 'hello')。客户端观察到什么？",
+    "options": [
+      "什么都不看：server.publish 只在 websocket message 处理函数里可用",
+      "只有最近一次升级请求调过 server.publish 的那个客户端",
+      "两个客户端都收到数据 'hello' 的消息，哪怕 publish 是从没有 ws 在作用域的 HTTP 处理函数里调的",
+      "报错：publish 至少需要一个 ws 参数"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.serve 服务器对象上的 server.publish(topic, data) 向订阅该主题的每个 socket 扇出，凡持有服务器引用者都可——HTTP 处理函数也不例外。在 websocket 处理函数里同一扇出可作为 ws.publish(topic, data) 用。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets",
+      "http-server"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "db.exec('PRAGMA foreign_keys = ON'); CREATE TABLE child(parent_id INTEGER REFERENCES parent(id)); 然后在无 parent 999 时 INSERT INTO child VALUES (999)——该插入：",
+    "options": [
+      "静默成功，因为 bun:sqlite 只对 { strict: true } 建的表强制 REFERENCES",
+      "成功，但记警告——bun:sqlite 从不抛约束错误",
+      "把 parent_id 里存 NULL 而非 999",
+      "抛约束错误（FOREIGN KEY constraint failed），什么都不插入，因为此连接上已经启用强制"
+    ],
+    "correctIndex": 3,
+    "explanation": "连接上执行了 PRAGMA foreign_keys = ON 后，SQLite 在每次写入都检查 REFERENCES 子句，所以插一行指向不存在父的行会抛错，而不是持久化悬空引用。没有该项时同一插入会乐于成功——这行正是用来躲的经典 SQLite 坑。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "bun:sqlite 里 db.query('SELECT NULL AS v').get() 返回：",
+    "options": [
+      "{ v: null }——SQL NULL 在返回行上映射为 JavaScript null",
+      "{ v: undefined }——bun:sqlite 对 NULL 列用 undefined",
+      "{ v: '' }——NULL 变成空字符串",
+      "{}——NULL 列完全从行对象中省略"
+    ],
+    "correctIndex": 0,
+    "explanation": "bun:sqlite 把 NULL 实例化为 null（INTEGER/REAL 为数值、TEXT 为字符串、BLOB 为 Uint8Array、NULL 为 null），所以行是 { v: null }，且 'v' in row 为真。代码区分缺列与列在但为 NULL 时应测 null，而非 undefined。",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "dlopen('./libx.so', { len: { args: ['cstring'], returns: 'i32' } }) 对一个 C 的类 size_t 的 int len(const char*)，随后 lib.symbols.len('hello')——结果：",
+    "options": [
+      "抛错：cstring 参数必须是 Uint8Array，JS 字符串被拒绝",
+      "5——Bun 为这次调用把 'hello' 编组进临时以 NUL 结尾的 UTF-8 缓冲，C 函数返回其长度",
+      "临时缓冲的指针值，数值形式",
+      "9——JS 字符串的 UTF-16 码元连 NUL 一起透传"
+    ],
+    "correctIndex": 1,
+    "explanation": "'cstring' 参数把 JavaScript 字符串编组进临时以 NUL 结尾的 UTF-8 缓冲，调用期间有效；C 的 len 因此看到 hello 返回 5。该缓冲返回时释放，所以 C 代码须自拷需要留的东西。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "const lib = dlopen('./does-not-exist.so', { f: { args: [], returns: 'void' } }); console.log('loaded'); ——会怎样？",
+    "options": [
+      "'loaded' 打出，错误只有在 lib.symbols.f 第一次被调用时才现形",
+      "'loaded' 打出，缺失符号变成空操作存根",
+      "dlopen 立即抛错（打不开库），所以 'loaded' 从不打出",
+      "进程在日志行之前以 0 静默退出"
+    ],
+    "correctIndex": 2,
+    "explanation": "dlopen 急切打开共享库：不存在的路径在 dlopen 调用处抛错，早于任何符号访问。想容忍可选原生库的代码必须自把 dlopen 包进 try/catch，回落到纯 JS 实现。",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "import { readFileSync } from 'fs'; console.log(readFileSync('./cfg.json', 'utf8')); 在 bun run 下（cfg.json 存在）——结果：",
+    "options": [
+      "Error: 模块未找到 'fs'——Bun 下 node: 前缀是强制的",
+      "改读 node_modules/fs，没有装则失败",
+      "undefined——裸 'fs' 能解析但是空存根",
+      "文件内容字符串——裸内置名解析到与 node:fs 相同的实现"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun 对核心内置既解析裸名（'fs'、'path'）也解析带 node: 的，同一实现，所以 readFileSync 返回文件文本正如 node:fs 写法。前缀是清晰/防遮蔽的守卫，不是 import 可用的要求。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "const e = new EventEmitter(); const p = once(e, 'x'); e.emit('x', 9); console.log(JSON.stringify(await p)); ——打印：",
+    "options": [
+      "[9]——once() 以接下来一次发出的参数数组解析",
+      "9——once() 以未拆包的单一参数解析",
+      "undefined——once() 只在先经 e.once 挂监听时才解析",
+      "[\"x\",9]——once() 在载荷里包含事件名"
+    ],
+    "correctIndex": 0,
+    "explanation": "node:events 的 once() 返回下次发出的 promise，以参数数组（这里 [9]）而不是裸值解析。那数组形态镜像 rest 参数，所以 `const [value] = await once(emitter, 'x')` 是惯用解构。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "在被 Bun 运行的 ESM .ts 文件里：console.log(typeof __dirname); ——打印：",
+    "options": [
+      "'undefined'——和 Node ESM 一样，Bun 在模块里不设 __dirname",
+      "'string'——Bun 即使在 ESM 模块里也提供 __dirname（__filename）全局，字符串是所在目录",
+      "'object'——Bun 下 __dirname 是 URL 对象",
+      "以 ReferenceError 抛错：ESM 作用域里没有 __dirname"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 把 CommonJS 时代的 __dirname/__filename 全局注入每个模块，ESM 也包括，所以 typeof __dirname 为 'string'，值是源文件所在目录。Node ESM 这里会是 undefined，并逼出 fileURLToPath(import.meta.url) 那套舞蹈，Bun 代码可跳过。",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "server.ts 打印 'started v1'。你启动 bun --watch run server.ts，然后把日志行改成 'started v2' 并保存。会怎样？",
+    "options": [
+      "什么都不做：--watch 只监视测试文件，不监视运行目标",
+      "首次文件变化时打印错误并退出进程",
+      "Bun 检测到变化、终止旧进程并重跑 server.ts，打出 'started v2'——内置的 nodemon 替代品",
+      "编辑被载入正在运行的进程而不重启，所以旧处理函数继续服务 v1 代码"
+    ],
+    "correctIndex": 2,
+    "explanation": "bun --watch run <entry> 监视入口的模块图，变化时重启进程并从头重跑——所以保存的编辑产生一次全新的 'started v2' 执行。它直接替代开发时用 nodemon/ts-node 包服务器的做法。",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "文件夹含 a.txt 和目录 sub/。[...new Bun.Glob('*').scanSync({ cwd: '.', onlyFiles: false })] 包括：",
+    "options": [
+      "只有 a.txt——scanSync 不管 onlyFiles 总过滤目录",
+      "只有 sub——'*' 优先匹配目录名",
+      "什么都没有：'*' 配 onlyFiles:false 是无效组合",
+      "'a.txt' 和 'sub' 都包括——关掉 onlyFiles 后，匹配目录与文件一同作为条目返回"
+    ],
+    "correctIndex": 3,
+    "explanation": "onlyFiles 默认 true，会藏起 sub；置 false 让 scanSync 也发出匹配目录，所以对文件夹的 '*' 扫描产出文件 a.txt 和目录 sub。匹配模式和选项是组合的：'*' 选名字，onlyFiles 决定哪种条目存活。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "const g = new Bun.Glob('@(a|b).ts'); console.log(g.match('b.ts'), g.match('c.ts')); ——打印：",
+    "options": [
+      "true false——@(a|b) 是 extglob 的'恰好一个'，所以 b.ts 匹配、c.ts 不匹配",
+      "true true——@(...) 是匹配任意单字符的捕获组",
+      "false false——Bun glob 模式里括号是字面的",
+      "true false，但 match() 返回捕获的 'b' 和 undefined 而非布尔值"
+    ],
+    "correctIndex": 0,
+    "explanation": "@ 前缀把择一量词化为恰好一个：'b.ts' 满足后接 .ts 的 @(a|b)，'c.ts' 不满足。match() 返回布尔值（true/false），从不返回捕获文本——模式语法（含 extglob）只影响哪些字符串匹配。",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "package.json: \"imports\": { \"#util\": \"./src/util.ts\" }。src/util.ts 导出 const x = 1。在 bun run 下，兄弟模块里 import { x } from '#util'——x 是：",
+    "options": [
+      "错误：#-说明符在 Bun 下需要打包器插件",
+      "1——私有 imports 映射把 '#util' 相对那个 package.json 解析到 ./src/util.ts",
+      "undefined——imports 字段只被 TypeScript 尊重，运行时不认",
+      "node_modules/#util 里若存在则其内容，否则 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun 实现标准 imports 字段子路径映射：在最近 package.json 的 imports 映射里查 '#util'，解析到 ./src/util.ts，所以 x === 1。该映射是那包私有的——外部消费者不可从其外 import '#util'。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "util.ts 含 export const x = 7。entry.ts: import { x } from './util.ts'; console.log(x); —— bun run 打印：",
+    "options": [
+      "报错：显式 .ts 扩展名被拒绝，import 必须无扩展名",
+      "undefined——.ts 说明符解析到仅类型存根",
+      "7——Bun 直接加载显式命名的 .ts 文件并转译，不需扩展名探测",
+      "只有 util.js 也存在作真实运行时文件时才 7"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun 接受相对 import 里的显式 .ts（及 .tsx/.js/.jsx）扩展名，加载那个确切文件，即时转译。无扩展名写法经探测也能工作，但显式形式无歧义——且是合法 Bun 代码，哪怕普通 Node ESM 会拒绝 .ts 扩展名。",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution",
+      "typescript"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "const h = new Bun.CryptoHasher('sha256'); h.update('hello'); console.log(h.digest('hex').slice(0, 8)); ——打印：",
+    "options": [
+      "b94d27b9——那是 'hello world' 的 SHA-256，所以 update() 附了隐藏后缀",
+      "对象倾泻如 Uint8Array(32) [...]——digest('hex') 被忽略",
+      "空字符串——digest() 必须先 await",
+      "2cf24dba——SHA-256('hello') 的前 8 个十六进制字符，digest('hex') 把哈希器定稿为十六进制字符串返回"
+    ],
+    "correctIndex": 3,
+    "explanation": "CryptoHasher.update() 把 'hello' 喂进 SHA-256，digest('hex') 返回完整小写十六进制摘要，其开头是 'hello' 熟知的 2cf24dba。b94d27b9 前缀属于 'hello world'——若 update() 喂的恰是那词边界不同，它也会如实哈希。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "const hash = await Bun.password.hash('pw'); console.log(await Bun.password.verify('pw', hash)); ——打印：",
+    "options": [
+      "true——hash() 默认 argon2id，随机盐编码进哈希字符串，verify() 从哈希检测算法并确认匹配",
+      "false——verify 需要原 params 对象再传第二次",
+      "哈希字符串本身——verify 成功时返回所存哈希",
+      "报错：Bun.password 只有同步 API"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.password.hash 生成带盐的 argon2id 哈希（算法和成本参数嵌进 PHC 字符串），verify() 解析那元数据、重算、对正确密码解析为 true。verify 时不需算法参数，因为哈希自带它。",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "namespace NS { export const x = 1; } console.log(NS.x); —— bun run 打印：",
+    "options": [
+      "undefined——namespace 被擦除，所以 NS 在运行时不存在",
+      "1——含值的 namespace 生成持有其导出值的真实运行时对象 NS",
+      "TypeError：NS 未导出到全局作用域",
+      "启动时报错：Bun 不支持 namespace"
+    ],
+    "correctIndex": 1,
+    "explanation": "因为 namespace 声明了值，转译器生成实际的 NS 对象（经典 IIFE 合并模式），x = 1，所以运行时 NS.x 读作 1。只有纯类型层的 namespace 在转译时消失；含值的 namespace 在此点像枚举一样行事。",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "let n = 0; describe('A', () => { beforeEach(() => { n++; }); test('a1', () => console.log('a1', n)); test('a2', () => console.log('a2', n)); }); describe('B', () => { test('b1', () => console.log('b1', n)); }); —— bun test 按序打印：",
+    "options": [
+      "a1 1, a2 1, b1 1——作用域钩子对整文件只跑一次",
+      "a1 0, a2 0, b1 0——describe 内登记的钩子从不跑",
+      "a1 1, a2 2, b1 2——该 describe 作用域的 beforeEach 只在 A 的每个测试前把 n 加一；B 的测试不跑钩子（n 保持 2，不复位）",
+      "a1 1, a2 2, b1 3——该钩子是文件全局的，也包 B 的测试"
+    ],
+    "correctIndex": 2,
+    "explanation": "beforeEach 活在 describe('A') 里，所以在 a1 前跑（n 变 1）、在 a2 前再跑（n 变 2）。B 的 b1 在那作用域外：不为它跑钩子，但 n 是没人复位的外层共享变量，所以仍读 2。钩子作用域控制的是哪些测试触发钩子，不是外层状态按 describe 复制。",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "const fn = mock(() => 7); fn(); fn.mockClear(); expect(fn).toHaveBeenCalledTimes(0); console.log(fn()); ——会怎样？",
+    "options": [
+      "expect 失败：mockClear() 也去掉实现，所以调用次数断言对照的是抛错存根",
+      "fn() 返回 undefined，调用次数是 2——mockClear() 在 bun:test 里是空操作",
+      "报错：mockClear 不是 bun:test API，该行抛 TypeError",
+      "expect 通过（调用史复零），随后 fn() 返回 7（实现保留），打印 7"
+    ],
+    "correctIndex": 3,
+    "explanation": "mockClear() 清空 mock 记录的调用/结果，实现原样不动：零调用期望通过，随后调用 fn() 仍返回 7（记一次新调用）。连实现一起去掉是 Jest 兼容 API 里 mockReset 的活。",
+    "docUrl": "https://bun.sh/docs/test/mocks",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "$.env({ FOO: 'global' }); const out = await $`echo $FOO`.text(); console.log(out); const out2 = await $`echo $FOO`.env({ FOO: 'local' }).text(); console.log(out2); ——打印：",
+    "options": [
+      "global，然后 local——$.env() 设 shell 的环境基底默认，逐命令 .env() 仅为那条覆盖它",
+      "(空)，然后 local——环境基底 $.env 只适用于没有自带 .env() 的命令",
+      "global，然后 global——一旦调过 $.env()，逐命令 .env() 被忽略",
+      "报错：$.env 每进程只可调一次"
+    ],
+    "correctIndex": 0,
+    "explanation": "对 $ 函数本身调 .env() 建立 Bun Shell 的默认环境（这里 'global'）；对单条命令链上 .env() 把 'local' 叠在那默认之上只为那条。两次调用都不写入 process.env，无参 $.env() 复位该 shell 默认。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "await Bun.write('tmp.txt', 'x'); await Bun.file('tmp.txt').delete(); console.log(await Bun.file('tmp.txt').exists()); ——打印：",
+    "options": [
+      "true——delete() 只去掉 BunFile 引用，不去文件",
+      "false——delete() 卸载该文件，exists() 对同路径随后解析为 false",
+      "抛错：对已存在文件 delete() 在 Bun 里是错误",
+      "0——delete 后 exists() 返回文件大小"
+    ],
+    "correctIndex": 1,
+    "explanation": "BunFile.delete() 移除底层文件；之后新建的 Bun.file('tmp.txt') 报告 exists() === false（且 size 0），因为每个 BunFile 只是惰性路径引用。删除是这个其它以读为主的 BunFile 上唯一一次变异操作。",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "const out = await $`echo $(printf hi)`.text(); console.log(out); ——打印：",
+    "options": [
+      "`echo hi`——反引号和 $(...) 在 Bun Shell 模板里都是字面",
+      "$(printf hi)——命令替换在 Bun.$ 里不受支持",
+      "hi——$(...) 跑 printf，把其输出 hi 插进外层 echo 命令，.text() 返回其修剪后的 stdout",
+      "报错：$ 模板内不允许嵌套命令"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun Shell 实现 bash 式 $(...) 替换：内部 printf hi 运行，其 stdout（'hi'）拼进外层命令行，echo 打印它，.text() 返回修剪结果 'hi'。嵌套反引号行不通——原始模板在内层反引号处终结——这就是 $(...) 作为替换形式的原因。",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "const w = new Worker('./w.ts'); w.onmessage = (e) => console.log('got', e.data); w.terminate(); w.postMessage('go'); ——控制台显示：",
+    "options": [
+      "got go——terminate() 只暂停 Worker 直到下一条消息",
+      "got go，然后进程因被终止的 Worker 无法退出而挂起",
+      "postMessage 那行本身同步抛错",
+      "onmessage 什么都不打——terminate() 立即停掉 Worker 线程，所以后续 postMessage 永不被应答"
+    ],
+    "correctIndex": 3,
+    "explanation": "worker.terminate() 直接杀掉 Worker 线程：之后消息都不再处理，它的 onmessage/postMessage 对静默，所以 'got' 行从不打出。优雅关闭需要 Worker 在终止前先回复一条停机消息。",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "console.log(Bun.semver.satisfies('1.2.3', '^1.0.0'), Bun.semver.satisfies('2.0.0', '^1.0.0')); ——打印：",
+    "options": [
+      "true false——1.2.3 在 ^1.0.0 内（>=1.0.0 <2.0.0），而 2.0.0 越过 caret 范围禁止的大版本界",
+      "true true——^1.0.0 意为 '1.x 或更新' 无上限",
+      "false false——satisfies() 期望 (range, version) 参数序",
+      "1.2.3 2.0.0——satisfies 返回匹配的版本字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "caret 范围 ^1.0.0 容纳 1.0.0 起到（不含）2.0.0 的任意版本，所以 1.2.3 满足它、2.0.0 不满足，Bun.semver.satisfies 以 (version, range) 序返回纯布尔值。它是包管理器用于依赖解析的同一范围逻辑。",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./src/deep/index.ts'], root: './src', outdir: './out' }) 把 bundle 生成在：",
+    "options": [
+      "./out/index.js——root 让 Bun.build 把入口压扁到文件名",
+      "./out/deep/index.js——输出路径相对 root（'./src'）计算，所以 src/ 被剥掉、deep/ 留下",
+      "./out/src/deep/index.js——root 被前加到输出路径",
+      "./src/deep/index.js——root 替掉 outdir 作目标"
+    ],
+    "correctIndex": 1,
+    "explanation": "root 设输出路径相对化的基目录：root 为 './src' 时，入口 ./src/deep/index.ts 落到 out/deep/index.js。没有它 Bun 会用入口的公共祖先——这里恰是同一 './src'，但多入口散布各目录时 root 给你对该映射的显式控制。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "shell 里 NODE_ENV=production（MODE 在那里未设）。 .env 有 MODE=base，.env.production 有 MODE=prod，.env.production.local 有 MODE=prod-local。bun run 下 process.env.MODE 是：",
+    "options": [
+      "base——.env 总最后加载，胜过环境专用文件",
+      "prod——.env.<NODE_ENV> 压过 .env.<NODE_ENV>.local",
+      "prod-local——.env.production.local 是最具体文件，在 .env 文件中以最高优先级加载",
+      "undefined——MODE 必须在 shell 导出才可被读"
+    ],
+    "correctIndex": 2,
+    "explanation": "文件从最不具体到最具体加载，后值替换先值，所以 NODE_ENV=production 且 shell 无 MODE 时，.env.production.local 以 'prod-local' 胜出。真实环境里已有任何 MODE 会胜过四个文件，但这里 shell 留空了它。",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "main.ts 在启动时 await Bun.file('./data.txt').text()。你 bun build --compile ./main.ts --outfile app，只把 app 拷到新机器上运行。启动时：",
+    "options": [
+      "打印 data.txt 的内容——--compile 自动把项目目录每个文件嵌进去",
+      "打印空字符串并正常继续，因为缺失 BunFile 的 text() 解析为 '' 而非抛错",
+      "构建时失败：--compile 拒绝按磁盘路径读文件的入口",
+      "被 await 的 .text() 在启动时拒绝（缺失路径的 ENOENT）——文件从未被嵌入，只有打包代码被嵌入"
+    ],
+    "correctIndex": 3,
+    "explanation": "编译后的可执行文件嵌入 JS bundle（加经模块图导入的资产），不嵌入程序运行时按路径打开的任意文件。只拷二进制到没有 data.txt 的机器，会让那 BunFile 指着不存在的路径，由于 BunFile 创建是惰性的，失败在被 await 的 .text() 读到 ENOENT 时冒出来。预期修法是把资产 import 进 bundle 或随二进制交付该文件。",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "filesystem"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "服务器 websocket 处理函数调 ws.close(1000, 'bye')。浏览器客户端的 close 事件观察到：",
+    "options": [
+      "码 1000 原因 'bye'——close(code, reason) 正好把那些值递送到对端的 close 事件",
+      "码 1006（异常关闭）原因空——自定义码被 Bun 剥掉",
+      "没有 close 事件：客户端 socket 保持打开直到自家 idle 超时",
+      "码 1000 原因 'bye'，但仅当客户端先发 ping 时"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws.close(code, reason) 发起带给定码和原因的 WebSocket 关闭握手；浏览器对端的 close 事件显出码 1000 与原因 'bye'。无参 close() 把码默认设为 1000、原因空。",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
     ]
   }
 ];

@@ -1,4 +1,5 @@
-// Bun questions (en), from the standalone question bank.
+// Text sourced verbatim from this bank's question chunks.
+// type, topics and docUrl metadata are identical across locales.
 export const questions = [
   {
     "id": 1,
@@ -5099,6 +5100,3437 @@ export const questions = [
     "docUrl": "https://bun.sh/docs/runtime/http/server",
     "topics": [
       "http-server"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Which Bun global returns a high-resolution monotonic timestamp in nanoseconds, suitable for measuring elapsed time?",
+    "options": [
+      "Date.now(), which returns nanoseconds since midnight UTC",
+      "Bun.nanoseconds(), a monotonic clock whose absolute origin is arbitrary — only differences between two readings are meaningful",
+      "performance.timeOrigin, which Bun updates on every call",
+      "Bun.Date.now() in nanoseconds, wall-clock based"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.nanoseconds() is a monotonic high-resolution timer for measuring durations; like performance.now() its origin is arbitrary, so you subtract two readings. Date-based clocks can jump when the system clock is adjusted, which is why they are wrong for timing intervals.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "What does Bun.which('git') do when git is installed, and what does it return when it is not on PATH?",
+    "options": [
+      "Returns the string 'git' unchanged when found, and throws ENOENT when missing",
+      "Spawns git --version and returns its stdout, or an empty string when missing",
+      "Returns the absolute path to the git executable when found, and null when no executable named git is on PATH",
+      "Returns a Promise resolving to the path, rejecting with an error when missing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.which searches PATH (synchronously, like the shell's which) and returns the resolved executable path or null, so callers can feature-detect a tool before spawning it. It never runs the command.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "When is Bun.escapeHTML(value) the right tool?",
+    "options": [
+      "When minifying HTML output to remove deprecated tags",
+      "When parsing HTML into a DOM tree inside a Bun.serve handler",
+      "When setting a Content-Type header to text/html on a Response",
+      "When interpolating an untrusted string into HTML markup, so characters such as <, >, &, and quotes become HTML entities instead of markup"
+    ],
+    "correctIndex": 3,
+    "explanation": "escapeHTML neutralises the characters that would let a value break out of its HTML context; the other options describe minification, parsing (for which Bun has no built-in DOM parser), and headers, none of which escaping does.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "What does the TypeScript 'satisfies' operator do at runtime under Bun?",
+    "options": [
+      "Nothing at runtime: the expression keeps its plain JavaScript value, and satisfies is only a compile-time check that the value matches the given type",
+      "Wraps the value in a runtime type guard that throws if it does not match the type",
+      "Freezes the object so its properties cannot be reassigned later",
+      "Converts the object literal into a class instance of the named type"
+    ],
+    "correctIndex": 0,
+    "explanation": "satisfies is erased by the transpiler like any other type-level syntax; the value is untouched. Runtime checking or freezing would need explicit code, which satisfies does not emit.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Which TypeScript syntax forces Bun's transpiler to generate real runtime code, unlike interfaces and type aliases which are simply erased?",
+    "options": [
+      "Type aliases such as type Id = string, which become branded runtime objects",
+      "Enums: a regular enum becomes a real JavaScript object mapping names to values at runtime",
+      "Interfaces, which are emitted as abstract base classes",
+      "As-const assertions, which freeze the value at runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only enums (and class parameter properties) have a runtime footprint; interfaces, aliases and as-const are erased entirely. That is why enum values can be read in plain JavaScript after transpilation.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "What is the runtime effect of a 'declare' ambient declaration such as declare const VERSION: string; in a .ts file run by Bun?",
+    "options": [
+      "Bun creates the binding with the value undefined and logs a warning",
+      "Bun emits a JavaScript const VERSION declaration initialised to the empty string",
+      "Nothing is emitted for it: declare only tells the type checker a binding exists elsewhere, so reading VERSION at runtime fails unless real code defines it",
+      "The declaration is converted into a process.env lookup at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "declare is purely a type-system statement and is erased; it creates no JavaScript binding. Ambient declarations describe globals provided by other scripts, they do not provide them.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "In bun:test, when does an afterAll hook run relative to the tests in its file or describe block?",
+    "options": [
+      "Before every test, resetting shared state between tests",
+      "Only when at least one test in the scope failed",
+      "Immediately after the first test completes, then it is skipped",
+      "Once, after all tests in that scope have finished, whether they passed or failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "afterAll is the teardown counterpart of beforeAll: it runs exactly once when the scope's tests are done, and hooks in a scope run even if individual tests failed. Per-test reset is the job of beforeEach/afterEach.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Which bun:test matcher asserts that a mock function was called with particular arguments?",
+    "options": [
+      "expect(fn).toHaveBeenCalledWith(arg1, arg2), comparing the recorded call arguments (deeply for objects)",
+      "expect(fn).toHaveBeenCalled(arg1) checks only the argument count, not the values",
+      "expect(fn).withArgs(arg1) registers expected arguments for future calls",
+      "expect(fn).toBeCalled(arg1) passes if the mock was ever called at all, ignoring arguments"
+    ],
+    "correctIndex": 0,
+    "explanation": "toHaveBeenCalledWith inspects the arguments of at least one recorded call; the other names either do not exist in bun:test or check something weaker, such as merely being called.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Code sets process.env.FEATURE_X = 'on' at runtime, then reads Bun.env.FEATURE_X. What value is read?",
+    "options": [
+      "undefined until the object is reloaded from the .env files on disk",
+      "'on' — writes through one name are visible through the other because they are views of the same environment store",
+      "The value originally loaded from .env, because Bun.env is a frozen snapshot",
+      "Only the shell value, because runtime writes go to a private copy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.env and process.env share one backing store in Bun, so mutations through either are immediately visible through both. Neither is a snapshot taken at startup.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "A .env file contains the line EMPTY= with nothing after the equals sign. What does process.env.EMPTY hold under Bun?",
+    "options": [
+      "undefined, exactly as if the variable were absent",
+      "null, indicating an explicitly cleared variable",
+      "The empty string '' — the variable is set, with an empty value",
+      "The literal text '=' as its value"
+    ],
+    "correctIndex": 2,
+    "explanation": "An empty assignment still defines the variable with value ''. Distinguishing '' from undefined matters: 'EMPTY' in process.env is true, while a missing variable reads as undefined.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Why is it dangerous to also COPY . into a Docker image whose build context contains a local .env file, even if the app reads secrets from the runtime environment?",
+    "options": [
+      "Docker merges .env into the image metadata and serves it over the container's HTTP port",
+      "Bun refuses to start in a container when it detects a .env file in the image",
+      "The image build fails because bun install validates that no .env file is present",
+      "The .env file is baked into an image layer anyone with the image can extract, leaking those secrets permanently, including in layers overwritten later"
+    ],
+    "correctIndex": 3,
+    "explanation": "Files copied into a layer remain recoverable from the image history/zip even if a later layer deletes them. Secrets belong in runtime-injected environment variables, and a .env in the context should be excluded with .dockerignore.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment",
+      "deployment"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "What does BunFile.slice(start, end) produce, following the Web Blob it extends?",
+    "options": [
+      "A new lazy Blob/BunFile view over just the byte range [start, end), without reading the whole file into memory",
+      "A copy of the file on disk truncated to the given byte range",
+      "A ReadableStream that yields only complete lines within the range",
+      "An ArrayBuffer containing the sliced bytes, read eagerly"
+    ],
+    "correctIndex": 0,
+    "explanation": "slice() follows Blob semantics: it creates a sub-range view that still reads from the underlying file lazily when consumed. It does not write a new file or read eagerly into an ArrayBuffer.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "For a large binary file, which BunFile read method streams the contents chunk by chunk instead of loading everything into memory at once?",
+    "options": [
+      "file.arrayBuffer() with the streaming: true option",
+      "file.stream(), which returns a ReadableStream of Uint8Array chunks you can pump through a reader or pipe elsewhere",
+      "file.bytes() awaited in a loop over the file size",
+      "file.text() called repeatedly with a chunk-size argument"
+    ],
+    "correctIndex": 1,
+    "explanation": "stream() is the streaming read path; arrayBuffer() and text() materialise the entire contents, and neither takes the streaming options listed. Use stream() (or pass the BunFile to a Response/fetch) for large payloads.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "What does await Bun.write('logs/app.log', data, { append: true }) do differently from the default Bun.write behaviour?",
+    "options": [
+      "It writes the data twice, once to the file and once to stdout",
+      "It defers the write until the process exits, batching it with later writes",
+      "It appends data to the end of the existing file instead of truncating and replacing its contents",
+      "It creates the file read-only so later writes fail fast"
+    ],
+    "correctIndex": 2,
+    "explanation": "The append option switches Bun.write from truncate-and-replace to append-at-end semantics, the usual choice for log files. Parent directories are still created as needed, as with a normal write.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "How does Bun.spawnSync differ from Bun.spawn for the same command?",
+    "options": [
+      "spawnSync runs the command in a Worker thread so the event loop stays free",
+      "spawnSync only supports shell built-ins, while spawn supports real executables",
+      "spawnSync returns a Promise that resolves faster because it skips process creation",
+      "spawnSync blocks the event loop until the child finishes and returns its output directly; spawn is asynchronous and streams events"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Sync suffix means synchronous: handy for tiny one-off lookups at startup, harmful in a server because nothing else runs meanwhile. spawn returns immediately with a subprocess handle you await or stream from.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "In Bun.spawn and Bun.$, what does the cwd option control?",
+    "options": [
+      "The working directory the child process starts in, without changing the parent process's own working directory",
+      "The directory Bun loads .env files from for the parent process",
+      "The folder where Bun writes the child's stdout when it is redirected to a file",
+      "A directory that must already contain the executable, which is then resolved relative to it"
+    ],
+    "correctIndex": 0,
+    "explanation": "cwd sets the child's initial directory (defaulting to the parent's); process.chdir in the parent would be a global side effect affecting everything. Executable lookup still uses PATH as usual.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "How does the main thread properly stop a Bun Worker it no longer needs?",
+    "options": [
+      "Call worker.close(), which gracefully finishes the current message queue first",
+      "Call worker.terminate(), which stops the worker thread; its onmessage handler will not fire again for that worker",
+      "Send a special 'terminate' message and wait for the worker to reply",
+      "Delete every reference to the worker and let garbage collection stop it"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() is the standard Web Worker shutdown: it kills the thread immediately. There is no close() on Worker and no message-based protocol — a worker that merely stops receiving messages keeps running.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "When posting a message to a Worker with a transfer list, e.g. worker.postMessage(buffer, [buffer]), what happens to the ArrayBuffer on the sending side?",
+    "options": [
+      "The buffer is copied to the worker and also marked read-only on the sender side",
+      "The buffer is serialised to JSON and parsed again in the worker",
+      "Ownership transfers to the worker: the buffer is detached on the sender side (its byteLength becomes 0) and the worker receives it intact, avoiding a copy",
+      "Nothing changes until the worker replies, at which point both sides share the same memory"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transferring neuters the sender's buffer so the same memory can be handed over without copying — the classic zero-copy bulk-data path. Plain postMessage without a transfer list clones (copies) the data instead.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "What does bun remove <package> do to package.json, the lockfile, and node_modules?",
+    "options": [
+      "It only deletes the folder from node_modules and leaves package.json untouched",
+      "It archives the package into the global cache so it can be restored offline",
+      "It removes the package only from node_modules and marks it optional in package.json",
+      "It removes the package from dependencies in package.json, updates bun.lock, and deletes it from node_modules if nothing else needs it"
+    ],
+    "correctIndex": 3,
+    "explanation": "remove is the inverse of add: manifest, lockfile and installed tree are all updated consistently. Deleting node_modules by hand leaves stale manifest entries that a later install would restore.",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "Why does Bun ask you to trust packages with lifecycle (postinstall) scripts before running them, and how is that trust normally recorded?",
+    "options": [
+      "Untrusted packages' lifecycle scripts are blocked on install; running bun pm trust <pkg> (or listing it in trustedDependencies in package.json) approves them explicitly",
+      "Lifecycle scripts are always run, but Bun shows a warning banner for untrusted packages",
+      "Only packages published before a certain date need trust; new ones are trusted automatically",
+      "Trusting a package makes bun install skip its download and use the local cache instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun does not silently execute install scripts from arbitrary packages; approval is opt-in so a compromised or typosquatted dependency cannot run code at install time without your consent.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "What does bun add --exact <package> record in package.json compared with plain bun add?",
+    "options": [
+      "A git URL pinned to the commit that was current at install time",
+      "The exact installed version with no ^ or ~ prefix, so future installs cannot drift to a newer compatible release",
+      "The package under both dependencies and devDependencies to guarantee availability",
+      "An integrity hash instead of a semver range for the package"
+    ],
+    "correctIndex": 1,
+    "explanation": "--exact (short -E) writes the bare version string; plain bun add writes a caret range that lets installs move within the major version. It does not change where the package is fetched from or bypass the lockfile.",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "What do the [name], [ext] and [hash] tokens in Bun.build's naming option expand to in output filenames?",
+    "options": [
+      "Placeholder buckets for the target formats the bundle is emitted in (esm, cjs, iife)",
+      "Tokens replaced with the values of process.env variables of those names at build time",
+      "Per-output placeholders: the entry file's base name, its extension, and a content hash of the emitted file, e.g. naming: '[name]-[hash].[ext]'",
+      "Fixed segments Bun inserts automatically between the outdir and the output filename"
+    ],
+    "correctIndex": 2,
+    "explanation": "naming controls output file names with tokens for the entry name, extension and a content hash (useful for cache-busting). Environment variables are substituted via define, not naming.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "What does the format option of Bun.build ('esm', 'cjs' or 'iife') select?",
+    "options": [
+      "The on-disk layout of the output directory (flat files versus nested folders)",
+      "Whether source maps are emitted inline or as separate .map files",
+      "The minification preset applied to identifiers, whitespace and syntax",
+      "The module system of the emitted bundle: ES module syntax, CommonJS require/exports, or a single immediately-invoked script with no module exports"
+    ],
+    "correctIndex": 3,
+    "explanation": "format picks the wrapper/syntax of the output so it loads in the intended environment; code splitting only works with esm output. Minification and sourcemaps are controlled by their own options.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Why does splitting: true in Bun.build require format: 'esm' (the default) to take effect?",
+    "options": [
+      "Code splitting emits multiple chunks that import each other, which only ES module output can express; cjs/iife outputs are single self-contained files",
+      "Because the browser target forces ESM, and splitting is only honoured for browser bundles",
+      "Splitting is disabled in cjs/iife format purely as a licensing restriction of the bundler",
+      "Chunks can only be loaded lazily while minify is also enabled, which defaults to esm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared chunks are separate files referenced by import statements, so a single-file format such as cjs or iife cannot represent them. This is a format capability limit, not a target or minify restriction.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "What does transpiler.scanImports(code) return, and why would you use it instead of transformSync?",
+    "options": [
+      "A transformed bundle with all imports inlined as separate output chunks",
+      "The list of import specifiers found in the source (without transforming it), e.g. to build a dependency graph cheaply",
+      "A Promise for the module namespace object the code would export if executed",
+      "Diagnostics describing which imports are unsafe or deprecated"
+    ],
+    "correctIndex": 1,
+    "explanation": "scanImports only parses enough to report the imports — no transpiled output is produced. It is the fast path when you need the graph/specifiers rather than converted code.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "What does the target option of new Bun.Transpiler({ target: 'bun' | 'node' | 'browser' }) influence?",
+    "options": [
+      "The filename extension of the string the transpiler returns its result under",
+      "Whether transformSync runs synchronously or returns a Promise",
+      "Which platform globals/builtins the transpiler may assume exist and which import conditions it resolves, matching the environment the output will run in",
+      "The source map format attached to the transformed code"
+    ],
+    "correctIndex": 2,
+    "explanation": "Target tells the transpiler what runtime features are safe to emit and how bare specifiers resolve (e.g. the bun condition). It does not change the API shape: transformSync stays synchronous for every target.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "How can you pass options to JSX files through Bun.Transpiler, beyond choosing loader 'tsx'?",
+    "options": [
+      "Via a pragma comment on the first line of the source string, which the transpiler scans for",
+      "Only through tsconfig.json on disk; the Transpiler constructor accepts no JSX settings",
+      "Via the define option, using the key 'jsx.runtime' to select the transform",
+      "Via a jsx option such as { runtime: 'automatic', importSource: 'preact' }, controlling whether JSX becomes jsx()/jsxs() calls imported from that runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.Transpiler accepts jsx settings mirroring tsconfig's jsx/importSource fields, so string transforms can use automatic or classic runtimes without a tsconfig file. Loader 'tsx' merely enables JSX parsing.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "What extra flags can be combined with bun build --compile to shrink and debug a single-file executable?",
+    "options": [
+      "For example --minify for smaller output and --sourcemap to ship source maps alongside the binary; the result is still one self-contained executable",
+      "Only --outfile may be combined; any other flag makes --compile fail",
+      "--target is incompatible with --compile, so cross-compilation is never possible",
+      "A --splitting flag is required, otherwise the compiler refuses shared chunks"
+    ],
+    "correctIndex": 0,
+    "explanation": "--compile turns the bundle into a standalone executable and composes with the usual build flags such as --minify, --sourcemap and --target for cross-compilation. Splitting is irrelevant inside a single binary.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "What is a 'baseline' target in Bun's compiled executables (e.g. --target=bun-linux-x64-baseline) for?",
+    "options": [
+      "It compiles for 32-bit x86 so the binary runs on very old hardware",
+      "It targets x86-64 CPUs without AVX2 instructions, trading a little performance for compatibility with older/virtualised machines that would otherwise crash",
+      "It strips the JavaScriptCore engine to reduce binary size below a fixed limit",
+      "It forces the binary to run interpreted (no JIT) for maximum portability"
+    ],
+    "correctIndex": 1,
+    "explanation": "The default x64 target may use AVX2; on CPUs lacking it the process dies with SIGILL. The baseline build avoids those instructions so the same binary runs on older hosts, at some speed cost.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "After const server = Bun.serve({ port: 8080, fetch }) starts, which properties describe where it is listening?",
+    "options": [
+      "server.listenAddress only, since port is consumed from the options object",
+      "server.address() à la node:http, returning a { port, family } object",
+      "server.port (8080) and server.hostname, alongside server.url for the full origin",
+      "Nothing: the return value of Bun.serve carries no listening information"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.serve returns a Server object exposing port, hostname, url and pendingRequests; there is no node:http-style address() method. server.url combines hostname and port into a usable URL.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "What does the maxRequestBodySize option of Bun.serve control?",
+    "options": [
+      "The size of the internal buffer Bun uses when streaming a Response to the client",
+      "The maximum number of requests queued while the fetch handler is busy",
+      "The response body size above which Bun automatically enables gzip compression",
+      "The largest request body (in bytes) the server will accept; larger bodies are rejected instead of being buffered without limit"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxRequestBodySize bounds inbound body buffering as a safeguard against abusive uploads (the default is generous, 128 MB). Outbound streaming and connection queuing are governed by other mechanisms.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "How do you make Bun.serve terminate TLS itself instead of plain HTTP?",
+    "options": [
+      "Pass tls options such as Bun.serve({ tls: { key: <private key>, cert: <certificate> }, fetch }) and clients connect over https:// to the same server",
+      "Set process.env.HTTPS = '1' before calling Bun.serve and Bun provisions a certificate",
+      "Wrap the fetch handler's Response with Bun.tls(response) to upgrade each connection",
+      "Bun.serve cannot terminate TLS; TLS must always be handled by a reverse proxy in front of it"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.serve accepts tls: { key, cert, ca, passphrase ... } like node:https options, so a Bun server can serve HTTPS directly. A reverse proxy is still common, but it is not required.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "What does server.reload({ fetch: newFetch }) do to a running Bun.serve server?",
+    "options": [
+      "Restarts the whole process and re-reads the entry file from disk",
+      "Swaps in the new fetch handler (and other options) on the same listening socket, so new requests use newFetch without dropping the port or in-flight connections",
+      "Reloads all .env files and restarts listening on a new random port",
+      "Replays the pending requests that arrived while the old handler was busy"
+    ],
+    "correctIndex": 1,
+    "explanation": "reload hot-swaps handler logic in-process — the socket, port and live WebSocket connections survive. It is not a process restart and it does not reread env files or files from disk.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "In Bun.serve's routes object, a request matches both '/users/new' and '/users/:id'. Which handler runs?",
+    "options": [
+      "Whichever key appears first in the object literal you wrote",
+      "The parameter route, because :id handlers are checked before static ones",
+      "The exact static route '/users/new' — Bun prefers the more specific (static) segment over a parameter match",
+      "Bun throws an ambiguity error at startup listing both conflicting routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Routing precedence is by specificity, not declaration order: static segments beat :params, which beat wildcards. You can therefore register /users/new next to /users/:id safely.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Which route pattern is the catch-all fallback in Bun.serve's routes object, and where does it sit in precedence?",
+    "options": [
+      "'' (the empty-string key) matches every request that other routes miss",
+      "A routes entry named 'default' receives requests no pattern matched",
+      "There is no catch-all concept; without a fetch handler unmatched paths hang",
+      "'/*' (a bare wildcard) matches any path not matched by a more specific route, acting as the fallback when no fetch handler handles it"
+    ],
+    "correctIndex": 3,
+    "explanation": "A wildcard route such as '/*' is the lowest-precedence match and therefore the idiomatic fallback (often paired with a static handler). Defining keys like '' or 'default' has no special meaning.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "What arguments can ws.close(code, reason) accept beyond the no-argument default, and what do they communicate?",
+    "options": [
+      "An optional numeric WebSocket close code (e.g. 1008 policy violation) and a short UTF-8 reason string, delivered to the peer's close event",
+      "A message payload sent as a final text frame before the connection closes",
+      "A topic name the socket is unsubscribed from as it closes",
+      "An options object { drain: boolean } controlling whether buffered data is flushed"
+    ],
+    "correctIndex": 0,
+    "explanation": "close(code, reason) performs the WebSocket closing handshake with that code/reason (defaults are 1000 and ''). It sends no application message; unsubscribing is a separate operation.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "What does setting perMessageDeflate: true in Bun.serve's websocket options trade off?",
+    "options": [
+      "It disables compression entirely so every frame is sent uncompressed",
+      "Per-message DEFLATE compression of WebSocket frames: less bandwidth for large/repetitive messages, at the cost of CPU per message and a little latency",
+      "It batches messages for a fixed interval before flushing, reducing small-packet overhead",
+      "It encrypts frames with zlib-derived keys that the peer must negotiate"
+    ],
+    "correctIndex": 1,
+    "explanation": "perMessageDeflate enables the standard permessage-deflate extension: good for big text payloads, wasteful for tiny frequent messages. It is compression, not encryption or batching.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "What does db.exec(sql) do in bun:sqlite that db.query(sql) does not?",
+    "options": [
+      "Prepares the SQL and returns a statement whose .all() streams rows asynchronously",
+      "Runs the SQL inside a transaction and commits only if a callback resolves",
+      "Executes one or more raw SQL statements (including multi-statement schema scripts and PRAGMAs) without preparing a reusable statement or returning rows",
+      "Validates the SQL against the current schema and throws SyntaxError eagerly"
+    ],
+    "correctIndex": 2,
+    "explanation": "exec is the fire-and-forget path for DDL/PRAGMA/multi-statement strings; query() prepares a single parameterisable statement for repeated .get/.all/.run calls.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "What happens when you open a bun:sqlite database file that does not exist yet with new Database('app.db') and default options?",
+    "options": [
+      "An error is thrown until you call db.exec('CREATE DATABASE app.db')",
+      "Bun creates the file lazily on the first write, and reads behave as an empty table set",
+      "The constructor throws ENOENT unless { create: true } is passed explicitly",
+      "SQLite creates the file (and the connection works immediately); creating empty databases is the default behaviour"
+    ],
+    "correctIndex": 3,
+    "explanation": "SQLite opens with create enabled by default: a missing file is created empty, ready for CREATE TABLE. Pass { create: false } (or readonly) if you want a missing file to be an error instead.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "What happens if a db.transaction(fn) callback itself invokes another transaction while the outer one is running in bun:sqlite?",
+    "options": [
+      "The inner transaction runs as a SAVEPOINT inside the outer transaction, so the outer commit/rollback still governs both",
+      "Bun throws 'transaction already active' and the inner writes are discarded",
+      "The inner call silently becomes a no-op and its fn never executes",
+      "SQLite commits the outer transaction early, breaking atomicity for the remaining statements"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nested transaction helpers map to savepoints: an inner failure rolls back to its savepoint, and only the outermost commit makes everything durable. This keeps multi-step helpers composable.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "In bun:ffi, what JavaScript type does a signature with returns: 'u64' (or 'i64') produce?",
+    "options": [
+      "A regular number, silently rounded to the nearest representable double",
+      "A BigInt, because 64-bit integers exceed the safe range JavaScript numbers can represent exactly",
+      "A string of decimal digits that you must parse yourself",
+      "A two-element [high, low] array of 32-bit integers"
+    ],
+    "correctIndex": 1,
+    "explanation": "64-bit FFI results are converted to BigInt so no precision is lost; pass BigInt values back in likewise. 32-bit types such as i32 return ordinary numbers.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "What does the CString helper from bun:ffi do with a numeric pointer to a null-terminated C string?",
+    "options": [
+      "Writes a JavaScript string into newly allocated memory and returns its pointer",
+      "Converts the pointer value itself into a decimal string",
+      "Reads the bytes at that pointer until the terminating NUL and returns them as a JavaScript string (an empty string for a null pointer)",
+      "Registers the pointer so Bun frees the C string when the garbage collector runs"
+    ],
+    "correctIndex": 2,
+    "explanation": "CString(ptr) is the read-side convenience for char* data; writing strings uses TextEncoder.encodeInto/toArrayBuffer buffers you manage. It never allocates or frees C memory for you.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "What does importing a built-in with the node: prefix (e.g. import { join } from 'node:path') guarantee under Bun?",
+    "options": [
+      "That the module is downloaded from the Node.js registry on first use and cached",
+      "That Bun runs the code through a translation layer to pure browser JavaScript",
+      "That a TypeScript type-only stub is substituted at runtime",
+      "That Node's built-in module is loaded (Bun's compatibility implementation of it), never an npm package that happens to share the name"
+    ],
+    "correctIndex": 3,
+    "explanation": "The node: scheme forces builtin resolution, which is also why it is preferred in portable code. Bun implements these builtins natively; nothing is downloaded or transpiled away.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Under Bun, why might process.version report something like 'v24.x.x' while Bun.version reports the real Bun release?",
+    "options": [
+      "package.json/dependency feature checks often gate on process.version expecting a Node release, so Bun reports a compatible Node version string there and keeps its own version in Bun.version",
+      "Bun embeds a real Node.js runtime used only for process.version queries",
+      "process.version is cached from the last Node.js invocation on the machine",
+      "Bun.version is set from the version of the last package installed with bun add -g"
+    ],
+    "correctIndex": 0,
+    "explanation": "process.version is a compatibility shim so userland capability checks written for Node keep working; Bun.version is the truthful runtime version to branch on for Bun-specific behaviour.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility",
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "A Node project has scripts like { \"start\": \"node dist/index.js\", \"dev\": \"node --watch src/index.ts\" }. What is the minimal Bun migration for those scripts?",
+    "options": [
+      "Rename every script to a Bun-specific name and delete the package.json scripts section",
+      "Replace node with bun: \"start\": \"bun dist/index.js\" or just \"bun run start\", and \"dev\": \"bun --watch src/index.ts\" — the same script names keep working via bun run",
+      "Keep node in the scripts but add a \"bun\" field overriding each command",
+      "Bun ignores package.json scripts, so start/dev must move to a bunfig.toml tasks section"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun is a drop-in command runner: bun run <script> executes package.json scripts exactly like npm run, and bun itself runs the files Node ran. No script renaming or extra config is needed for the common cases.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Which devDependencies typically become unnecessary after migrating a TypeScript CLI from Node to Bun?",
+    "options": [
+      "All devDependencies, since Bun bundles its own copies of test frameworks",
+      "TypeScript itself, because bun run performs full type checking instead of tsc",
+      "ts-node/tsx/esbuild-register style loaders (and often a separate transpile step), because bun run executes .ts/.tsx directly",
+      "nodemon specifically, because bun run has no equivalent and watch mode is unsupported"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun's built-in transpiler removes the need for a TS loader at runtime; type checking still belongs to tsc in CI. Watch mode is covered by bun --watch, so the other claims do not hold.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "typescript"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "In a Bun.Glob pattern, what is the difference between '*' and '**' as path segments?",
+    "options": [
+      "'*' matches across directories too; '**' is simply an alias kept for compatibility",
+      "'**' matches exactly two path segments, where '*' matches one",
+      "'*' is a literal asterisk in Glob patterns; only '**' acts as a wildcard",
+      "'*' matches any characters within a single path segment (never crossing '/'), while a '**' segment matches zero or more whole path segments"
+    ],
+    "correctIndex": 3,
+    "explanation": "Glob follows the usual minimatch semantics: * stays inside one segment, ** spans segments (so 'src/**/*.ts' also matches files directly in src/). The literal-star and fixed-count descriptions are wrong.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "What does the second (seed) argument to Bun.hash(value, seed) change about the result?",
+    "options": [
+      "It seeds the hash algorithm, so the same input hashes to different numbers under different seeds — useful to avoid hash-flooding collisions chosen against a known default",
+      "It appends the seed to the input string before hashing, and seeding with 0 disables hashing",
+      "It selects a cryptographic algorithm such as sha256 when seed is a string",
+      "A nonzero seed makes Bun.hash return a hex string instead of a number"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.hash accepts an optional numeric seed that perturbs the (still non-cryptographic, still 32-bit) hash. It is not an algorithm selector and never makes the hash safe for passwords.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "In a dependency's package.json, what does a \"bun\" condition inside its \"exports\" map do when Bun resolves the import?",
+    "options": [
+      "It marks the package as Bun-only and makes other runtimes refuse to install it",
+      "Bun's resolver picks the export target under the \"bun\" condition (in preference to generic/default conditions), letting packages ship a Bun-specific entry point",
+      "It instructs Bun to bundle that package with Bun.build even when marked external elsewhere",
+      "It restricts the package to browser bundles built with target: 'bun' at build time only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Export conditions are matched at resolution time against the active target/runtime: under Bun the bun condition wins, in a browser bundle the browser/default conditions win. No install-time restriction is implied.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "When Bun resolves a relative directory import such as import x from './lib', which fallbacks does it try after exact files?",
+    "options": [
+      "It immediately throws ERR_MODULE_NOT_FOUND, because directory imports are not supported",
+      "It defers to node_modules lookup, treating './lib' as a package name",
+      "It probes file extensions (such as .ts/.tsx/.js/.jsx/.mjs/.cjs and .json) and then directory entry points like ./lib/index.* and package.json entry fields",
+      "It only tries './lib/index.js', exactly like Node's legacy CommonJS resolution"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun's resolver is extension- and index-aware (a superset of Node ESM rules), which is why extensionless and directory imports work under bun run. It does not fall through to node_modules for relative specifiers.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "What prints? const out = await $`printf 'a\\nb\\n'`.text(); console.log(JSON.stringify(out))",
+    "options": [
+      "\"a\\nb\\n\" — .text() preserves stdout exactly, including the trailing newline",
+      "\"a b\" — newlines in stdout are collapsed to spaces by .text()",
+      "undefined — printf output goes to the shell's stderr, not stdout",
+      "\"a\\nb\" — .text() returns the trimmed stdout, so the trailing newline is gone but the inner one remains"
+    ],
+    "correctIndex": 3,
+    "explanation": ".text() collects stdout and trims surrounding whitespace, which explains the missing trailing newline; the interior newline is data, not trimming. printf writes to stdout, like echo.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "const p = Bun.spawn(['sleep', '5']); p.kill(); await p.exited; — what does p.exited resolve to, and how fast?",
+    "options": [
+      "It resolves quickly (not after 5s) to the kill signal, e.g. the string 'SIGTERM', since the child was terminated",
+      "It resolves after the full 5 seconds with exit code 0 because kill() only requests termination at exit",
+      "It rejects with an Error because killing a process makes exited reject",
+      "It never resolves; a killed process must be reaped with spawnSync instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "kill() terminates the child, so exited settles immediately with the signal that ended it (SIGTERM by default) instead of an exit code. The sleep never completes.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "export const add = (a: number, b: number) => a + b; console.log(add(2, 3)); — under bun run this prints:",
+    "options": [
+      "undefined — arrow functions with typed parameters are erased",
+      "5 — the annotations are stripped and the arrow function executes as plain JavaScript",
+      "A ReferenceError, because Bun cannot find the exported binding",
+      "A TypeError at startup, because numeric annotations need a runtime schema"
+    ],
+    "correctIndex": 1,
+    "explanation": "Transpilation removes the : number annotations and runs the function normally; 2 + 3 is 5. Erasure affects types only, never the runtime values.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "const s = 'x' satisfies string; console.log(typeof s); under bun run prints:",
+    "options": [
+      "\"object\" — satisfies wraps the value in a type descriptor object",
+      "undefined — s is erased like a type-only declaration",
+      "\"string\" — satisfies leaves the value untouched, so s is still the string 'x'",
+      "It throws at startup because satisfies requires tsconfig strict mode"
+    ],
+    "correctIndex": 2,
+    "explanation": "satisfies performs no runtime transformation: the binding holds the original string. Only the compiler checks it against the type; nothing is wrapped, erased or gated on strict mode at runtime.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "test('cleanup', () => { expect(log).toEqual(['start', 'done']); }) after log.push('start'); log.push('done'); — result?",
+    "options": [
+      "Fails — toEqual only works for plain objects, not arrays",
+      "Fails — arrays must be compared with toContainEqual element by element instead",
+      "Passes only if log is frozen, otherwise toEqual compares by reference",
+      "Passes — toEqual compares the array contents deeply, and both sides are ['start', 'done']"
+    ],
+    "correctIndex": 3,
+    "explanation": "toEqual performs recursive structural equality, arrays included; reference identity is toBe's job. No freezing requirement exists.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "const f = mock((x: number) => x * 2); f(21); expect(f).toHaveBeenCalledWith(42); — what happens?",
+    "options": [
+      "The assertion fails — the mock was called with 21 (its argument), not with its return value 42",
+      "The assertion passes — toHaveBeenCalledWith compares against return values",
+      "The assertion fails at parse time because mocks cannot take typed parameters",
+      "The assertion passes only after awaiting f, since mock calls are recorded asynchronously"
+    ],
+    "correctIndex": 0,
+    "explanation": "toHaveBeenCalledWith checks recorded call arguments: f was called with 21. Typed parameters are erased before the mock records anything, and recording is synchronous.",
+    "docUrl": "https://bun.sh/docs/test/mocks",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "afterAll(() => { cleaned = true; }); test('a', () => {}); test('b', () => { expect(cleaned).toBe(false); }); — what happens?",
+    "options": [
+      "Test b fails because afterAll runs before every test in the file by default",
+      "Both tests pass: afterAll has not run yet while test b executes, so cleaned is still false there",
+      "Test b passes but cleaned is checked again after the suite and fails the whole file",
+      "The file errors at collection time because afterAll must be inside a describe block"
+    ],
+    "correctIndex": 1,
+    "explanation": "afterAll runs once after all tests in its scope complete, so during test b it has not run. It may be registered at file scope; no describe wrapper is required.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Given .env with A=1 and B=$A, under bun run what is process.env.B?",
+    "options": [
+      "The literal string '$A' — .env values are never expanded",
+      "undefined — B is dropped because it references another variable",
+      "\"1\" — Bun expands $A references in .env values using already-loaded variables",
+      "An error at startup: variable expansion in .env is unsupported and crashes Bun"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun's dotenv loader expands $VAR references in values against the environment built so far, in the dotenv tradition. B therefore ends up as '1', not the raw $A text.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "`EMPTY= bun run app.ts` (EMPTY set to empty string in the shell) with .env containing EMPTY=from-file — process.env.EMPTY is:",
+    "options": [
+      "\"from-file\" — .env always overrides the shell environment",
+      "undefined — empty shell variables are deleted before Bun loads .env",
+      "\"from-file\" only if NODE_ENV=development, otherwise empty",
+      "\"\" — a variable already present in the real environment (even empty) wins over .env files"
+    ],
+    "correctIndex": 3,
+    "explanation": "Presence, not non-emptiness, decides precedence: an exported empty variable still counts as set, so the .env value does not overwrite it. This matches the shell-wins rule for non-empty values too.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "await Bun.write('dir/sub/out.txt', 'x'); await Bun.file('dir/sub/out.txt').text(); — the second await resolves to:",
+    "options": [
+      "\"x\" — Bun.write created the parent directories, wrote the file, and the lazy BunFile then reads it back",
+      "It rejects with ENOENT because Bun.write does not create intermediate directories",
+      "\"x\" only after a Bun.sleep(0), since writes flush asynchronously on a timer",
+      "The BunFile handle itself, because .text() on a just-written file short-circuits"
+    ],
+    "correctIndex": 0,
+    "explanation": ".text() performs a real read of a file that Bun.write created (creating parent dirs automatically). No artificial delay separates writer and reader in the same process.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "const f = Bun.file('data.bin'); console.log(f.size); run when data.bin is a 4-byte file — prints:",
+    "options": [
+      "undefined — size is only available after awaiting .arrayBuffer()",
+      "4 — BunFile.size reports the byte length from filesystem metadata without reading the contents",
+      "A Promise for the size, since all BunFile reads are asynchronous",
+      "The string '4 bytes', formatted for display"
+    ],
+    "correctIndex": 1,
+    "explanation": "size is a synchronous metadata property of the lazy BunFile (stat-like), so it prints the number 4. Reading contents is the async part, not metadata.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "const r = await $`echo out; exit 3`.nothrow(); console.log(r.exitCode, r.stdout.toString()); — prints:",
+    "options": [
+      "The line throws anyway, because nothrow() only suppresses stderr output",
+      "0 and 'out\\n' — nothrow() masks the real exit code as success",
+      "3 followed by 'out\\n' — nothrow() returns the ShellOutput instead of throwing on the nonzero exit",
+      "3 followed by undefined — stdout is only available when the command succeeds"
+    ],
+    "correctIndex": 2,
+    "explanation": "nothrow() converts a nonzero exit into an inspectable result: exitCode 3 and the captured stdout 'out\\n' are both present. Without nothrow(), Bun.$ throws a ShellError instead.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "New Worker('./job.ts') with job.ts containing self.onmessage = (e) => { /* heavy CPU work */ }; main thread calls w.postMessage('go') and immediately logs 'main free' — order of events?",
+    "options": [
+      "The log line waits until the worker finishes, because postMessage blocks until handled",
+      "An error is thrown because workers cannot run TypeScript entry files",
+      "The main thread also runs the work, duplicated on both threads",
+      "'main free' logs right away; the heavy work runs on the worker thread without blocking the main thread's event loop"
+    ],
+    "correctIndex": 3,
+    "explanation": "postMessage is asynchronous fire-and-forget: the main thread continues immediately while the worker executes its onmessage concurrently. Workers accept .ts sources directly.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Main thread: const buf = new ArrayBuffer(8); w.postMessage(buf, [buf]); console.log(buf.byteLength); in the main thread — prints:",
+    "options": [
+      "0 — transferring the buffer detached it on the sender side, even though the worker received the intact 8 bytes",
+      "8 — postMessage always clones, transfer lists are ignored by Bun",
+      "8, but the buffer is frozen and any write to it throws",
+      "A TypeError is thrown because ArrayBuffer transfer requires SharedArrayBuffer"
+    ],
+    "correctIndex": 0,
+    "explanation": "A transfer list moves ownership: the sender's buffer is neutered (byteLength 0) while the worker owns the full data. SharedArrayBuffer is the non-transfer sharing mechanism and needs no postMessage transfer.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "const stream = Bun.file('big.log').stream(); const reader = stream.getReader(); const { value } = await reader.read(); — value is:",
+    "options": [
+      "The entire file decoded as one string, because stream() buffers internally",
+      "A chunk of the file as a Uint8Array, of implementation-chosen size (not necessarily the whole file, and not a string)",
+      "A BunFile representing just that chunk, which you then .text() again",
+      "undefined on the first read when the file is large; chunks only start after reader.ready"
+    ],
+    "correctIndex": 1,
+    "explanation": ".stream() yields binary chunks (Uint8Array) sized by the runtime; assembling text or a full buffer is your job via the reader or a sink. No .ready gate exists.",
+    "docUrl": "https://bun.sh/docs/runtime/streams",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "for await (const chunk of Bun.file('big.log').stream()) { total += chunk.byteLength; } — total ends up equal to:",
+    "options": [
+      "The number of chunks, because chunk.byteLength is always 1 for file streams",
+      "Only the size of the first chunk, since the loop stops after one iteration",
+      "The exact byte size of big.log, summed over all chunks however the runtime decided to split them",
+      "undefined, because async iteration over file streams is unsupported"
+    ],
+    "correctIndex": 2,
+    "explanation": "Byte lengths of the chunks sum to the file size regardless of chunk boundaries, which are an implementation detail. byteLength is each chunk's real length, not a constant.",
+    "docUrl": "https://bun.sh/docs/runtime/streams",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "const w = new Worker('./w.ts'); w.onmessage = (e) => console.log('got', e.data); w.postMessage({ n: 7 }); worker replies by posting 'pong' — main thread logs:",
+    "options": [
+      "'got' followed by the original { n: 7 } object echoed back automatically",
+      "Nothing — onmessage on the main thread only fires for errors, replies need addEventListener('message')",
+      "An error, because objects cannot be posted, only strings",
+      "'got pong' — the handler receives an event whose data is whatever the worker posted back, here the string 'pong'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker messaging is symmetric event-based structured cloning: anything cloneable (including objects) can be posted both ways. onmessage is precisely the reply channel.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "bun remove cowsay in a project where cowsay is listed in dependencies and installed — afterwards:",
+    "options": [
+      "cowsay is gone from package.json dependencies, from bun.lock, and its folder is deleted from node_modules",
+      "cowsay stays in node_modules until the next bun install, but package.json is updated immediately",
+      "Only bun.lock changes; package.json is never edited by remove",
+      "Bun refuses because globally installed packages cannot be removed from a project"
+    ],
+    "correctIndex": 0,
+    "explanation": "remove updates manifest, lockfile and the installed tree in one operation, like npm uninstall. The folder is not left behind for the current session.",
+    "docUrl": "https://bun.sh/docs/pm/cli/add",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "package.json has \"trustedDependencies\": [\"esbuild\"] and you run bun install — what happens to esbuild's postinstall script?",
+    "options": [
+      "Bun still skips it; trustedDependencies only affects bun pm trust output",
+      "Bun runs esbuild's lifecycle script during install, because the package is explicitly trusted in the manifest",
+      "Bun runs every package's scripts because one trusted entry enables scripts globally",
+      "The script runs only in global installs, not project installs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Listing a package in trustedDependencies is the declarative, committable way to approve its lifecycle scripts; unlisted packages' scripts stay blocked. Trust is per-package, not global.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./a.ts', './b.ts'], outdir: './out' }) where a.ts imports shared.ts and b.ts does not — with splitting left off, out/ contains:",
+    "options": [
+      "One merged file combining both entrypoints into a single bundle",
+      "a.js plus a separate shared chunk file that b.js also imports at runtime",
+      "Two entry outputs (a.js and b.js), each self-contained, with shared code inlined into a.js only",
+      "Nothing, because multiple entrypoints require splitting: true"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without splitting each entrypoint is bundled independently (inlining what it imports); multiple entrypoints are normal and need no extra flag. Shared chunks are what splitting adds.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./i.ts'], outdir: './out', format: 'cjs' }) — out/i.js starts with module wrappers based on:",
+    "options": [
+      "ESM import/export syntax with a .js extension, identical to the default output",
+      "An iife wrapper assigning everything to window or globalThis",
+      "TypeScript declarations emitted next to the JavaScript for each module",
+      "CommonJS exports/require: bundled modules use require() and module.exports instead of import/export statements"
+    ],
+    "correctIndex": 3,
+    "explanation": "format: 'cjs' emits CommonJS so plain node/bun require() can load the bundle without type: module. Declarations are not part of Bun.build output.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "import msg from './msg.txt' with loader for .txt set to 'text' (the default in a bundle), msg.txt containing 'hi' — bundled code sees msg as:",
+    "options": [
+      "The string 'hi' inlined at build time",
+      "A BunFile handle it must await .text() on at runtime",
+      "The filename './msg.txt' as a URL string for a fetch",
+      "An object { default: 'hi' } requiring destructuring in all cases"
+    ],
+    "correctIndex": 0,
+    "explanation": "The text loader inlines file contents as a string constant (with a default export, importable as the value itself). BunFile handles are a runtime API, not what a bundled text import produces.",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'ts' }).transformSync(\"import x from './x'; export const y: number = 1;\").code contains:",
+    "options": [
+      "require('./x') rewritten CommonJS, because the transpiler targets CJS by default",
+      "\"export const y = 1;\" (types stripped) and the import statement preserved as an import, since it is valid JavaScript already",
+      "Only the exported value, with imports removed as dead code",
+      "The original TypeScript unchanged, because transformSync only minifies whitespace"
+    ],
+    "correctIndex": 1,
+    "explanation": "The transpiler strips types and leaves module syntax intact (target bun/node are ESM-capable); it does not down-convert to require() or drop side-effectful imports.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'tsx', jsx: { runtime: 'automatic', importSource: 'react' } }).transformSync('<div/>;').code uses:",
+    "options": [
+      "React.createElement, because automatic runtime only applies inside .tsx files on disk",
+      "h() calls from 'preact' regardless of importSource",
+      "jsx() calls imported from 'react/jsx-runtime', because the automatic runtime emits factory calls instead of React.createElement",
+      "Raw JSX left in the output for the browser to transform"
+    ],
+    "correctIndex": 2,
+    "explanation": "The jsx options fully determine the emit for string transforms: automatic runtime + react importSource means react/jsx-runtime jsx()/jsxs() calls, in-memory or from files alike.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "FROM oven/bun:1 AS base ... final image COPY --from=base /app/node_modules ./node_modules — why copy node_modules in a separate layer?",
+    "options": [
+      "Because Bun cannot install into the final image; node_modules must be built in a base stage only",
+      "To hide node_modules from the application at runtime, mounting it read-only",
+      "So the final image skips bun install entirely even when dependencies were added",
+      "Dependency layers change rarely, so Docker reuses the cached install layer unless package.json/bun.lock change, making rebuilds and deploys without dependency changes fast"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layer caching is the point: copying manifests first and installing in their own layer means only source changes rebuild the cheap top layers. New dependencies invalidate that layer and reinstall as usual.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "bun build --compile ./main.ts --outfile app && ./app prints the program output and exits 0 on a machine with no Bun installed — the binary contains:",
+    "options": [
+      "The bundled JavaScript plus an embedded Bun/JavaScriptCore runtime, so it executes standalone without a bun binary present",
+      "Only bytecode that still shells out to a bun executable resolved from PATH at runtime",
+      "A compiled native translation of the TypeScript via a C++ compiler toolchain",
+      "The original main.ts with a #!/usr/bin/env bun shebang, relying on the OS to find Bun"
+    ],
+    "correctIndex": 0,
+    "explanation": "--compile produces a single executable embedding the runtime and the bundle; it is self-contained (which is also why these binaries are comparatively large). No bun on PATH is needed.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Bun.serve({ port: 3000, fetch(req) { return new Response('port:' + req.url.includes(':3000')); } }) contacted at http://localhost:3000/x returns body:",
+    "options": [
+      "'port:false' — req.url never contains the port, only path and query",
+      "'port:true' — the request URL string includes the :3000 authority it was sent to",
+      "It throws because req.url is a URL object without includes()",
+      "Body is 'port:' plus undefined, since includes() returns undefined for missing text"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.url is the full request URL string (scheme, host, port, path), so includes(':3000') is true for a request to port 3000. URL objects would need .href/.toString(), but Request.url is a string in the Fetch API.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "routes: { '/files/:name.:ext': (req) => new Response(req.params.name + '|' + req.params.ext) } — GET /files/report.pdf returns:",
+    "options": [
+      "'report.pdf|' — only the first :param in a segment is captured, :ext stays empty",
+      "'undefined|undefined' — params require the segment to be exactly one parameter",
+      "'report|pdf' — the pattern captures two parameters within one segment, split at the dot",
+      "A 404, because dots in route patterns are treated as file extensions by Bun's router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun route patterns support multiple :params in one segment separated by literal text (here the dot); both captures populate req.params. Dots have no special suffix meaning in routes.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "Bun.serve({ routes: { '/a': new Response('A') }, fetch: () => new Response('fallback') }) — GET /b returns:",
+    "options": [
+      "'A' — the first static route wins for every unmatched path",
+      "404 with an empty body, because routes disables the fetch fallback",
+      "'A' only for GET, and a hang for other methods on unmatched paths",
+      "'fallback' — unmatched paths fall through to the fetch handler when one is provided"
+    ],
+    "correctIndex": 3,
+    "explanation": "Static routes are checked first; anything they miss goes to fetch if defined (otherwise Bun answers 404). routes and fetch are complementary, not exclusive.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "const u = new URL(req.url); u.searchParams.get('q') for GET /s?q=bun+test returns:",
+    "options": [
+      "'bun test' — URLSearchParams decodes '+' as a space in the query string",
+      "'bun+test' — searchParams returns the raw encoded query value",
+      "null — '+' is invalid in a query value and get() rejects the pair",
+      "'bun test' only after decodeURIComponent is applied manually to the result"
+    ],
+    "correctIndex": 0,
+    "explanation": "searchParams.get already URL-decodes (including '+' → space per application/x-www-form-urlencoded). Applying decodeURIComponent again would double-decode, e.g. turning '%2520' wrongly.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "In the message(ws, message) handler, echoing with ws.send(message) when message arrived as text — what does the client onmessage see?",
+    "options": [
+      "The message broadcast to every subscribed socket including the sender",
+      "A text message with the same string content, delivered only to the sender ws",
+      "A Blob, because server-sent echoes always arrive binary",
+      "Nothing — echoing requires ws.publish('direct', message)"
+    ],
+    "correctIndex": 1,
+    "explanation": "ws.send targets exactly that socket and preserves the text/binary nature of the payload (a string is sent as text). Broadcasting is publish/subscribe territory.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "ws.send(new TextEncoder().encode('héllo')) from the server — the browser client receives:",
+    "options": [
+      "A text message 'héllo', because Bun detects UTF-8 in Uint8Array payloads",
+      "An error: ws.send only accepts strings in Bun",
+      "Binary data (ArrayBuffer/Blob in onmessage) decoding to the UTF-8 bytes of 'héllo', not a text message",
+      "The literal string representation of the array, like '[104,195,169]'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uint8Array payloads are sent as binary frames by design; the receiver decodes them. ws.send accepts strings, ArrayBuffers and typed arrays alike.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "A client socket calls ws.close(4001, 'going away') in Bun — what does the server's close handler observe?",
+    "options": [
+      "Only code 1000, because custom codes are normalised by Bun.serve",
+      "The close handler never fires for client-initiated closes, only for server stops",
+      "close fires with the last message text instead of the code/reason",
+      "ws.close(ws, code, reason) semantics: the close callback receives code 4001 and reason 'going away' for that connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "The close(ws, code, reason) callback surfaces the peer's code and reason (4001 is in the application range 4000-4999). Client-initiated closes are the normal case.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "db.query('SELECT ? AS v').get('x') — the returned row object is:",
+    "options": [
+      "{ v: 'x' } — the bound parameter becomes the column value under its SELECT alias",
+      "{ '?': 'x' } — columns keep their placeholder names when unaliased",
+      "[ 'x' ] — .get() returns positional arrays unless .asObject is set (not a thing)",
+      "null, because a SELECT without FROM cannot return a row in bun:sqlite"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQLite evaluates parameter-only SELECTs fine, and the row is a plain object keyed by column names/aliases, like every bun:sqlite row. Destructuring { v } gives 'x'.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "const insert = db.query('INSERT INTO t VALUES (?)'); insert.run(1); insert.run(2); SELECT id FROM t — the statement reuse means:",
+    "options": [
+      "Only the second row, because re-running a prepared statement replaces the first",
+      "Two rows (1 and 2) inserted with one preparation: SQLite parses/plans once and each .run() binds fresh values",
+      "An error on the second .run(): prepared statements are single-use in bun:sqlite",
+      "Both runs insert the value 1, because bindings stick from the first call"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prepared statements are built to be reused with new bindings per call; that reuse is precisely their performance point. Nothing about the first binding persists into the second .run().",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "dlopen('./libm.so', { hypot: { args: ['f64', 'f64'], returns: 'f64' } }) then lib.symbols.hypot(3, 4) for the C hypot — result:",
+    "options": [
+      "It throws because f64 returns need FFIType.f64() constructor calls",
+      "undefined until you declare the symbol with FFIType.fun first",
+      "5, as a JavaScript number — f64 marshals to the JS number type in both directions",
+      "A BigInt 5n, because all floating FFI results widen to BigInt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Double-precision floats map directly to JS numbers; the string type names in the signature are sufficient and no FFIType.fun wrapper is needed for a plain function. BigInt is for 64-bit integers.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "Passing a JS callback into bun:ffi for a C function taking void (*cb)(int): with args declared as a callback type, the JS function receives:",
+    "options": [
+      "A pointer handle you must dereference with toArrayBuffer before reading the int",
+      "A Promise, because callbacks cross an async boundary automatically",
+      "The C function's return address as a string instead of the int value",
+      "A plain JavaScript number for the int argument, invoked synchronously from the native call, e.g. cb(41) calls your (n) => ... with n === 41"
+    ],
+    "correctIndex": 3,
+    "explanation": "FFI callbacks marshal arguments by the declared types synchronously; an int arrives as a JS number. Pointers-as-numbers only appear when the declared type is a pointer type.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "const lib = dlopen('./x.so', { f: { args: [], returns: 'void' } }); lib.close(); then lib.symbols.f() — behaviour:",
+    "options": [
+      "Throws an error because the library has been closed (dlclose) and its symbols are no longer callable",
+      "Keeps working — close() only disables symbol enumeration, not calls",
+      "Returns undefined silently, as a closed library is treated as a stub",
+      "Crashes the process with a segfault that cannot be caught"
+    ],
+    "correctIndex": 0,
+    "explanation": "close() unloads the shared library, so calling through a stale symbol is an error Bun raises rather than undefined behaviour. The safeguards exist precisely so this does not segfault.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "import { Readable } from 'node:stream'; Readable.from(['a', 'b']) consumed with for await under Bun produces:",
+    "options": [
+      "Nothing — node:stream is unimplemented under Bun and throws at import",
+      "'a' then 'b' — Node stream interop works, async iteration yields the chunk strings",
+      "A single concatenated 'ab' chunk, because Bun buffers stream reads",
+      "An infinite loop of empty strings until the iterator is manually closed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun implements the Node streams surface used by common code, including Readable.from and async iteration. Chunks arrive per item as produced.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "const e = new EventEmitter(); e.on('x', (v) => console.log(v)); e.emit('x', 9); under Bun prints:",
+    "options": [
+      "Nothing — emit() is a no-op when Bun detects no I/O handle attached",
+      "It throws ERR_EVENT_EMITTER_NOT_IMPLEMENTED for the 'x' event name",
+      "9 — node:events EventEmitter semantics are implemented, listeners fire synchronously with the emitted arguments",
+      "9, but only after an await tick because emit is scheduled asynchronously"
+    ],
+    "correctIndex": 2,
+    "explanation": "EventEmitter emit is synchronous in both Node and Bun; the listener runs during the emit() call. No I/O handle is required for a bare emitter.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "import fs from 'node:fs'; fs.readFileSync('./cfg.json', 'utf8') under Bun:",
+    "options": [
+      "Throws because only the async fs/promises API is implemented in Bun",
+      "Returns a Promise that must be awaited despite the Sync suffix",
+      "Returns a BunFile instead of a string because node:fs is shimmed onto Bun.file",
+      "Works synchronously and returns the file's contents as a string — node:fs is among the implemented built-ins"
+    ],
+    "correctIndex": 3,
+    "explanation": "The synchronous node:fs APIs are implemented (the BunFile APIs are the idiomatic fast path, not a shim forced on node: callers). readFileSync returns the decoded string directly.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "A package.json script \"dev\": \"nodemon --exec ts-node src/index.ts\" migrated to Bun typically becomes just:",
+    "options": [
+      "\"dev\": \"bun --watch src/index.ts\" — Bun runs the TS entry directly and restarts it on file change, replacing both nodemon and ts-node",
+      "\"dev\": \"bunx nodemon --exec bun src/index.ts\" — nodemon is still required as the watcher",
+      "\"dev\": \"node --watch src/index.ts\" — script contents never change in a Bun migration",
+      "\"dev\": \"bun run --transpile-only src/index.ts\" — a ts-node flag Bun kept for compatibility"
+    ],
+    "correctIndex": 0,
+    "explanation": "bun --watch is the built-in watch-mode runner and Bun transpiles .ts on the fly, so the two external tools drop out. There is no --transpile-only ts-node emulation needed.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "jest.config.js with a ts-jest transform migrated to bun test — what happens to the transform setting?",
+    "options": [
+      "ts-jest must be kept and registered through a bunfig.toml [test] transform section",
+      "It becomes unnecessary: bun test transpiles TS test files natively, while the Jest-style globals/matchers your tests use keep working via bun:test compatibility",
+      "Bun test refuses .ts tests unless the ts-jest transform entry is renamed to bun-transform",
+      "The whole config must be converted to vitest.config.ts for Bun to run the suite"
+    ],
+    "correctIndex": 1,
+    "explanation": "No transform pipeline is needed because transpilation is intrinsic to the runtime; Jest-config concepts that matter (globals, matchers, mocks) are provided by bun:test. Writing a vitest config would be changing frameworks, not migrating.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "bun-test"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "An Express app migrated minimally to Bun keeps its routes; the smallest change to the server entry is usually:",
+    "options": [
+      "Rewrite every route handler to the Fetch API, because Express cannot be imported under Bun",
+      "Replace express() with Bun.serve() and delete the Express dependency entirely",
+      "Run the same entry with bun (bun run index.js / bun index.ts) or swap the listening call for Bun.serve — Express itself works under Bun's Node compatibility",
+      "Nothing can stay: Bun has no HTTP server compatibility at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun implements enough of node:http etc. for Express to run as-is; teams adopt Bun.serve incrementally for new endpoints. Claiming Express cannot even be imported contradicts its Node-compat layer.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "http-server"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "[...new Bun.Glob('*.{js,ts}').scanSync({ cwd: '.' })] in a folder with a.js, b.ts, c.json, sub/d.ts — result (order aside):",
+    "options": [
+      "['a.js', 'b.ts', 'sub/d.ts'] — '*' crosses into subdirectories by default",
+      "['a.js', 'b.ts', 'c.json'] — brace groups match any extension in the folder",
+      "[] — scanSync only works with '**' patterns",
+      "['a.js', 'b.ts'] — brace expansion matches both extensions, and '*' does not descend into sub/"
+    ],
+    "correctIndex": 3,
+    "explanation": "Braces expand to alternatives (js or ts) within one segment; descending requires '**/', and c.json matches neither alternative. scanSync is the synchronous scan variant.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "Bun.hash('a') === Bun.hash('a') and Bun.hash('a') !== Bun.hash('b') (barring a genuine 32-bit collision) — this determinism makes Bun.hash suitable for:",
+    "options": [
+      "Cache keys, sharding and change detection within a run — fast, stable, non-cryptographic fingerprinting, never secret storage or passwords",
+      "Password verification, because deterministic hashes can be compared to log in",
+      "Digital signatures, since anyone can recompute the hash to verify authorship",
+      "Salting, because the hash output itself serves as a random secret per app run"
+    ],
+    "correctIndex": 0,
+    "explanation": "The default hash is a fast 32-bit fingerprint: same input, same output, trivially forgeable and collision-prone. That profile fits caches/maps, and only adversarial-machine settings demand a real KDF/hash instead.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "new Bun.Glob('SRC/*.ts').match('src/app.ts') returns false by default because:",
+    "options": [
+      "match() lowercases patterns but paths keep their case, so mixed-case paths never match",
+      "Glob matching is case-sensitive unless the caseSensitive: false option is passed — 'SRC' does not match 'src'",
+      "Glob patterns must be absolute paths; relative ones only work with scan()",
+      "match() requires the pattern to start with '**/' to attempt any comparison"
+    ],
+    "correctIndex": 1,
+    "explanation": "Glob options include caseSensitive (default true semantics): SRC/*.ts matches SRC/app.ts, not src/app.ts. match() is fully capable of relative patterns.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "With tsconfig \"paths\": { \"@lib/*\": [\"./src/lib/*\"] }, import { x } from '@lib/util' under bun run imports:",
+    "options": [
+      "A package literally named @lib from node_modules, because node_modules beats tsconfig paths",
+      "An error: Bun does not support tsconfig paths at runtime, only tsc understands them",
+      "./src/lib/util (resolved via the tsconfig paths mapping relative to the tsconfig location), with Bun's normal extension probing applied",
+      "util.ts from the project root, because paths are resolved against process.cwd() regardless of tsconfig location"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun reads tsconfig paths (and baseUrl) and applies them during runtime module resolution, anchored at the tsconfig's directory, then probes extensions as usual. Node-style packages are only consulted for bare specifiers without a paths match.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "import data from './big.json' assert { type: 'json' } (legacy syntax) or with { type: 'json' } in a Bun-run module — data is:",
+    "options": [
+      "The raw file text, which you must JSON.parse yourself",
+      "A BunFile pointing at big.json that you await .json() on",
+      "undefined — JSON imports require import attributes Bun does not yet support",
+      "The parsed JSON object (the file's top-level value), loaded as a module under Bun's JSON handling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun supports JSON module imports natively: the default export is the parsed value. Raw text is what the 'text' loader or Bun.file().text() gives you, a different tool.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "Importing a package whose package.json has \"main\": \"cjs.js\" and \"module\": \"esm.js\" — under bun run the \"module\" entry is:",
+    "options": [
+      "Preferred: Bun (like other modern resolvers/bundlers) favours the ESM 'module' entry over the legacy CommonJS 'main' for import statements",
+      "Ignored: main always wins in every runtime, module is only a bundler hint for webpack",
+      "Selected only when the importing file has a .ts extension",
+      "Never used under Bun, which resolves bare specifiers straight to main"
+    ],
+    "correctIndex": 0,
+    "explanation": "For ESM-first resolution Bun honours the module field (and exports conditions) ahead of main; main remains the fallback for require(). Extension of the importer does not gate field selection.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "How does Bun.password.verify(password, hash) know whether a stored hash was made with argon2id or bcrypt?",
+    "options": [
+      "You must pass the algorithm name as a third argument, otherwise verify always fails",
+      "Bun re-hashes the password with every supported algorithm and accepts a match from any of them",
+      "verify only supports bcrypt, so argon2id hashes must be verified with argon2's own package",
+      "The algorithm is encoded in the hash string itself (PHC format for argon2, Modular Crypt Format for bcrypt), and verify detects it from the hash"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.password.hash embeds the chosen algorithm and its parameters in the output hash (argon2id by default). verify parses that metadata and dispatches to the matching verifier, returning a boolean. Before bcrypt, Bun also pre-hashes passwords longer than 72 bytes with SHA-512 rather than silently truncating them.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "What does incremental hashing with Bun.CryptoHasher buy you over hashing in Bun.hash?",
+    "options": [
+      "Collisions are impossible because CryptoHasher spreads each update over a separate thread",
+      "Bun.hash works only on whole strings, while CryptoHasher accepts a secret key and computes an HMAC",
+      "CryptoHasher stores the running state on disk so a crashed process can resume hashing later",
+      "new Bun.CryptoHasher('sha256') accepts successive update() calls and digest() then returns the hash of everything fed in so far (Uint8Array by default, or a string such as 'hex'), so data can be hashed as it streams in"
+    ],
+    "correctIndex": 3,
+    "explanation": "CryptoHasher is Bun's incremental cryptographic hasher: update() can be called repeatedly with strings or binary data, and digest() finalises the result, optionally as 'hex' or 'base64'. That streaming shape is what Bun.hash (a fast non-cryptographic fingerprint) does not offer, and passing a key to the constructor turns it into an HMAC.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "What does Bun.semver.satisfies(version, range) check?",
+    "options": [
+      "Whether the version string is a valid semver at all, ignoring the range argument",
+      "Whether the running Bun version is newer than the given version",
+      "Whether plain string comparison says version sorts after range alphabetically",
+      "Whether a concrete version (like '1.2.3') satisfies a semver range (like '^1.0.0'), returning a boolean — '^' allows changes that do not modify the left-most non-zero component"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.semver implements npm-style range checking: satisfies('1.2.3', '^1.0.0') is true, while '2.0.0' does not satisfy '^1.0.0'. It is the range-matching counterpart of parsing a simple version, handy for feature-detecting a dependency or runtime version without pulling in the semver package.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "TypeScript parameter properties such as constructor(private name: string) {} are unlike plain type annotations in Bun. Why?",
+    "options": [
+      "They generate real runtime code: the transpiler emits this.name = name inside the constructor, creating an actual instance property",
+      "They are erased along with the type, and the property silently does not exist at runtime",
+      "They make the property a private #name field inaccessible from JavaScript",
+      "They require a decorator helper to be emitted before the file can run"
+    ],
+    "correctIndex": 0,
+    "explanation": "A parameter property is syntax with a runtime side effect, so Bun's transpiler cannot simply erase it: it emits the assignment that creates the property. Plain annotations, interfaces and type aliases have no runtime footprint, which is why parameter properties (and enums) behave differently after transpilation.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "A class declared abstract in TypeScript is instantiated with new Shape() in a .ts file run by Bun. What happens at runtime?",
+    "options": [
+      "Bun throws a TypeError because abstract classes cannot be instantiated",
+      "The abstract keyword is erased like other type-only syntax, so the plain JavaScript class is created and new Shape() succeeds — Bun never type-checks the file",
+      "Bun converts it to an interface and new Shape() returns a proxy object",
+      "Instantiation succeeds only if the class is exported from a .d.ts file"
+    ],
+    "correctIndex": 1,
+    "explanation": "abstract is a compile-time-only modifier, so the transpiler removes it and leaves an ordinary class. tsc would reject the instantiation, but Bun only transpiles, so the runtime happily constructs the object. This is the same reason other static errors (wrong argument types, missing methods) do not stop bun run.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "What does test.skip('name', fn) do in bun:test?",
+    "options": [
+      "Runs fn once to check it compiles, then reports the test as skipped",
+      "Runs fn but does not count its assertions toward pass or fail",
+      "Reports the test as skipped and never executes fn, so its body (and any side effects in it) does not run",
+      "Defers fn until the next bun test --watch rerun"
+    ],
+    "correctIndex": 2,
+    "explanation": "skip marks the test as intentionally not run: the runner reports it in the skipped count, and the callback is not invoked at all. That makes it the tool for parking a test whose prerequisites are unavailable, as distinct from test.todo, which records cases that were never written yet.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "How do you run only the bun:test tests whose names match a pattern, from the CLI?",
+    "options": [
+      "bun test --only='checkout' has no effect on names; filtering is only by file path",
+      "There is no name filter: you must move matching tests into their own file",
+      "bun test --grep='checkout' matches test names with that substring",
+      "bun test --test-name-pattern='checkout' runs only tests whose full name matches the pattern, skipping the rest"
+    ],
+    "correctIndex": 3,
+    "explanation": "The --test-name-pattern flag filters at run time: tests whose (possibly describe-nested) name matches the pattern execute, the others are skipped. It complements file-path arguments to bun test, which select files rather than individual tests inside them.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "NODE_ENV=production, and the project has .env, .env.local, .env.production and .env.production.local, all defining MODE. No MODE is in the shell. Which file wins under Bun?",
+    "options": [
+      ".env.production.local — the most specific file (.env.<NODE_ENV>.local) has the highest priority among .env files",
+      ".env — the base file always overrides the others",
+      ".env.local — local files beat environment-specific files",
+      "Dependencies are resolved alphabetically, so .env.production wins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun loads .env files from least to most specific, and .env.<NODE_ENV>.local outranks .env.<NODE_ENV>, .env.local and .env — but every file still loses to a variable already present in the real environment. A production build must therefore also keep NODE_ENV set in the platform, with no pre-existing MODE, for that precedence to apply.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "A .env line reads: export GREETING=\"hi there\"  # a comment. What does Bun put in process.env.GREETING?",
+    "options": [
+      "The whole right-hand side including the export keyword: 'export GREETING=\"hi there\"  # a comment'",
+      "hi there — the export prefix is accepted, surrounding double quotes are stripped, and a trailing comment is ignored",
+      "hi there\"  # a comment — quotes are stripped only at the very end of the line",
+      "undefined, because lines starting with 'export' are invalid in Bun's dotenv parser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun's dotenv loader accepts the conventional export prefix and strips matching single or double quotes around a value, so spaces survive intact; a # comment after the value is not part of it. The result is the plain string hi there, identical to writing GREETING=hi there.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "What does await Bun.write(Bun.stdout, Bun.file('input.txt')) do?",
+    "options": [
+      "Writes the BunFile's path string 'input.txt' to stdout",
+      "Rejects because Bun.write only accepts on-disk destinations",
+      "Streams the file's contents to the process stdout (the fast cat-style path) and resolves with the number of bytes written",
+      "Copies input.txt to a file literally named 'stdout' in the working directory"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun exposes stdin, stdout and stderr as BunFile instances, and Bun.write accepts them as destinations: writing a file to Bun.stdout is how Bun implements an efficient cat, using sendfile where available instead of reading the file into memory first. The promise resolves to the byte count written.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "What is the FileSink returned by Bun.file(path).writer() for?",
+    "options": [
+      "Reading a file backwards from the end in blocks",
+      "Compressing written data with zlib before it reaches disk",
+      "Deleting a file incrementally in chunks to avoid long blocking deletes",
+      "Incremental writing: write() buffers chunks, flush() pushes buffered bytes to disk, and end() flushes and closes — forgetting end() keeps the process alive unless unref() is called"
+    ],
+    "correctIndex": 3,
+    "explanation": "BunFile.writer() gives a FileSink for appending many chunks without reopening the file per write: chunks buffer in memory (auto-flushing at the high water mark), flush() forces bytes out, and end() finalises. Because an open sink keeps the event loop alive by default, a forgotten end() is a classic 'process will not exit' cause; unref() opts out.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "In Bun.$, what does calling .quiet() on a shell command change?",
+    "options": [
+      "It suppresses the command's default printing to the terminal stdout/stderr, while the awaited result still carries the captured output",
+      "It prevents the command from running at all and only parses it",
+      "It removes the command's stderr from the result object, keeping stdout only",
+      "It makes the command run in the background without awaiting it"
+    ],
+    "correctIndex": 0,
+    "explanation": "An awaited $ command prints its output by default; .quiet() turns that echo off. The captured stdout/stderr are still available on the result (and .text(), .json() and .lines() imply quiet), so quiet is about terminal noise, not about discarding data.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Does Bun.$ run your command through /bin/sh (or cmd.exe on Windows)?",
+    "options": [
+      "Yes, it spawns the platform shell and hands it a quoted command string",
+      "Only for simple commands; pipes fall back to a built-in interpreter",
+      "No — Bun Shell is a built-in bash-like interpreter running in the same process, with builtins such as cd, ls, rm and echo, which is why it is cross-platform",
+      "It runs the command through PowerShell on every platform"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun Shell does not invoke a system shell: it parses and executes the template with its own Rust interpreter in-process, escapes interpolated values as single literal arguments (preventing command injection), and implements common commands natively so scripts behave the same on Windows, macOS and Linux.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "A Bun Worker throws an uncaught exception in its onmessage handler. What does the main thread observe, by default?",
+    "options": [
+      "The main thread crashes with the same stack trace",
+      "Nothing: worker errors are silently swallowed unless you poll errorCount",
+      "The main thread receives an 'error' event on the Worker object (with the error/message), and keeps running — the worker itself is in an errored state",
+      "Bun rethrows the error in the main thread's next microtask"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers follow the web model: an uncaught error in worker code surfaces as an error event on the main thread's Worker handle rather than taking the host process down. Code that never listens for that event effectively ignores worker failures, which is why long-lived workers should register an error handler.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "You postMessage a function value to a Bun Worker. What happens?",
+    "options": [
+      "The function is cloned into the worker and can be called there",
+      "The function is serialised with toString() and re-evaluated in the worker",
+      "The message is queued until the worker defines a matching global function",
+      "It throws a DataCloneError: functions (like DOM nodes) are not structured-cloneable, so only data can cross postMessage"
+    ],
+    "correctIndex": 3,
+    "explanation": "postMessage uses structured clone, which copies plain data (objects, arrays, typed arrays, Maps, Dates and so on) but cannot clone behaviour: functions, symbols and class instances with methods do not survive the trip, and attempting to send a function raises a DataCloneError. Worker code must therefore be defined in the worker's own file.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "In a Bun workspaces monorepo, dependency between your own packages (root depends on packages/a by name) — how is packages/a installed into node_modules?",
+    "options": [
+      "As a symlink in node_modules pointing at packages/a, so edits to a are live without reinstalling",
+      "As a tarball downloaded from the npm registry using a's published version",
+      "As a full copy of packages/a's files, refreshed only on each bun install",
+      "It is not installed; you must add a file: dependency manually"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun links local workspace packages into node_modules as symlinks to their source directories, so the root project imports the working copy of packages/a rather than a stale snapshot. Registry copies are only used for packages that are not part of the workspace.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "What does an \"overrides\" field in the root package.json do during bun install?",
+    "options": [
+      "It overrides the versions of your devDependencies with the versions listed there",
+      "It forces a specific version of a (usually transitive) dependency everywhere in the tree, even if a parent package's range asks for a different one",
+      "It replaces the lockfile for that one package with the pinned version",
+      "It makes bun install skip packages listed under overrides"
+    ],
+    "correctIndex": 1,
+    "explanation": "overrides lets the root project dictate the version of a dependency — typically a transitive one you cannot edit directly — and Bun's installer resolves that forced version for every consumer in the tree. It is the supported escape hatch for, say, pinning a vulnerable transitive package to a fixed release.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "What does the root option of Bun.build control?",
+    "options": [
+      "The directory treated as the project root when computing output paths/naming, instead of the common ancestor of the entrypoints",
+      "The URL prefix prepended to absolute imports in the bundle",
+      "The package.json that Bun.build reads for its 'main' entry",
+      "A sandbox directory outside which Bun.build refuses to read files"
+    ],
+    "correctIndex": 0,
+    "explanation": "By default Bun.build derives output-relative paths from the entrypoints' common ancestor; root lets you set that base explicitly, which decides how nested entrypoints map into the outdir (so src/deep/index.ts can emit as deep/index.js rather than src/deep/index.js). It does not change module resolution or imports.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "How does the loader option of Bun.build differ from writing a plugin with onLoad?",
+    "options": [
+      "loader only renames output files; plugins are required to transform any file contents",
+      "loader throws away file contents and replaces them with stubs",
+      "loader maps a file extension to a built-in loader (for example { '.md': 'text' }) so matching imports use that loader, while a plugin's onLoad receives the file path and returns arbitrary contents/loader per file",
+      "loader must be combined with a plugin: onLoad alone cannot return a loader name"
+    ],
+    "correctIndex": 2,
+    "explanation": "The loader option is declarative and extension-based: it assigns Bun's built-in loaders (text, file, json, toml, and so on) to extensions. A plugin is the programmable escape hatch — its onLoad handler sees each matching path and can synthesise contents from anything, which a static extension map cannot do.",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "What is a Bun macro, imported as import { getHash } from './build-info.ts' with { type: 'macro' }?",
+    "options": [
+      "getHash runs at bundle time on a separate thread and its (awaited) return value is inlined into the bundle in place of the call — the function itself never ships",
+      "getHash is a minifier macro that only Bun.build's minify pass expands, and only in production builds",
+      "getHash is executed on every call at runtime, but cached by Bun after the first call",
+      "getHash must be a pure function of its arguments; macros that do I/O are rejected"
+    ],
+    "correctIndex": 0,
+    "explanation": "A macro import marks a function as bundle-time code: Bun's transpiler calls it while building (macros may be async and may read files, run git, or fetch), serialises the JSON-compatible result, and splices it into the AST where the call appeared. Code inside node_modules may not invoke macros, but your own code may import them from packages.",
+    "docUrl": "https://bun.sh/docs/bundler/macros",
+    "topics": [
+      "transpiler",
+      "bundler"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "You cross-compile on macOS with bun build --compile --target=bun-linux-x64 ./main.ts. What did you produce?",
+    "options": [
+      "A macOS binary that also runs on Linux through a compatibility layer",
+      "A standalone Linux x86-64 executable that runs on Linux machines without Bun installed — and does not run on your Mac",
+      "A shell script that downloads Bun on first run on any OS",
+      "A fat binary containing both macOS and Linux builds, selecting at launch"
+    ],
+    "correctIndex": 1,
+    "explanation": "--target with --compile selects the OS/architecture the single-file executable is built for: bun-linux-x64 yields a Linux binary embedding the Bun runtime, runnable on Linux hosts with no Bun install. Cross-compilation is precisely about producing an artifact your build machine may be unable to execute.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "A Bun.serve fetch handler falls off the end and returns undefined (never returns a Response). What does the client get?",
+    "options": [
+      "An empty 200 response with no body",
+      "The request hangs until idleTimeout closes the connection",
+      "A 500 error response — Bun.serve expects a Response (or a promise of one) from fetch, and returning nothing is a handler error",
+      "Bun serves index.html from the working directory as a fallback"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.serve's fetch contract is Request-in, Response-out: returning undefined violates it and Bun responds with a 500 error rather than hanging the socket. Fallthrough behaviour belongs in the routes object (where fetch is the fallback), not in a fetch that returns nothing.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Bun.serve has routes: { '/search': ... }. A request arrives for /search?q=bun. Does the route match?",
+    "options": [
+      "No — the whole URL including the query string must equal the route key",
+      "Only if fetch also returns undefined for that request",
+      "Only with a trailing-wildcard route '/search*'",
+      "Yes — route matching uses the pathname, so the query string is ignored for matching (read it via new URL(req.url).searchParams)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Routes match on the request path component only; the query string never participates in matching, which is why '/search' matches '/search?q=bun' and the handler reads q from the URL object. Pattern segments like :params are likewise extracted from the pathname.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing",
+      "http-server"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "What does the websocket idleTimeout option of Bun.serve (websocket: { idleTimeout: ... }) do?",
+    "options": [
+      "Closes WebSocket connections that stay idle (no frames) longer than the configured time, in seconds (0 disables the timeout)",
+      "Delays the WebSocket handshake until the first message arrives",
+      "Pauses ping/pong heartbeats between server and client",
+      "Limits how long a ws.send() call may block before dropping the message"
+    ],
+    "correctIndex": 0,
+    "explanation": "idleTimeout bounds how long an upgraded WebSocket may sit silent before Bun reaps it, mirroring the HTTP idleTimeout for plain requests. Long-lived but chatty connections are unaffected; connections that go quiet past the limit are closed with the usual close event.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "You need SQLite foreign-key enforcement in bun:sqlite. What is true of PRAGMA foreign_keys?",
+    "options": [
+      "It is on by default once any table declares a REFERENCES clause",
+      "It is a per-connection setting that is off by default, so you enable it once per Database with db.exec('PRAGMA foreign_keys = ON')",
+      "It must be written into the database file header by the sqlite3 CLI before Bun can use it",
+      "Bun enables it automatically for databases opened with { strict: true }"
+    ],
+    "correctIndex": 1,
+    "explanation": "SQLite keeps foreign-key enforcement off by default for historical compatibility, and the pragma is per-connection state, not a property stored in the file. A bun:sqlite app that relies on REFERENCES for integrity must run PRAGMA foreign_keys = ON on its connection (a transaction/db.exec call), or enforce the checks in code.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "In bun:sqlite, what JavaScript values come back for INTEGER, REAL and NULL columns?",
+    "options": [
+      "INTEGER as a string, REAL as a string, NULL as undefined",
+      "INTEGER and REAL as strings, NULL as null, so callers must parse numbers themselves",
+      "INTEGER and REAL as JavaScript numbers, and SQL NULL as null (not undefined) — BLOBs are the exception, arriving as Uint8Array",
+      "INTEGER as number, REAL as number only until it exceeds 2^53, then as a string"
+    ],
+    "correctIndex": 2,
+    "explanation": "bun:sqlite maps SQLite storage classes to natural JS types: integers and reals become numbers, text becomes strings, NULL becomes null, and BLOBs become Uint8Array. Because null is distinct from undefined here, 'v === null' is the reliable SQL-NULL test on returned rows.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "You declare an FFI argument as 'cstring' and pass a JavaScript string. What does bun:ffi do with it?",
+    "options": [
+      "It passes a pointer to the JS string's internal UTF-16 storage, which the C function may retain after returning",
+      "It rejects strings and requires a Uint8Array of ASCII bytes",
+      "It interns the string like a C string literal, handing out a permanent shared pointer",
+      "It encodes the string as UTF-8 into a temporary NUL-terminated buffer that lives for the duration of the call and is freed afterwards — the C side must not retain the pointer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Passing a JS string to a cstring parameter makes Bun marshal a temporary, NUL-terminated UTF-8 copy for the call and release it when the call returns. C code that stashes the char* for later use therefore reads freed memory; persistent strings must be allocated and managed explicitly (for example with a writable ArrayBuffer you control).",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "dlopen('./missing.so', { f: {...} }) from bun:ffi, where missing.so does not exist. When does the failure surface?",
+    "options": [
+      "Immediately: dlopen throws an error at load time because the library cannot be opened — symbol access is never reached",
+      "Lazily, on the first call through lib.symbols.f",
+      "Only when lib.close() is called",
+      "Never: Bun substitutes empty stub functions for missing libraries"
+    ],
+    "correctIndex": 0,
+    "explanation": "dlopen actually opens the shared library, so a missing or unloadable path fails right there with a thrown error. That fail-fast behaviour is why path resolution (relative to the working directory, or absolute) matters at startup rather than at first native call.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Under Bun, does import { readFileSync } from 'fs' (without the node: prefix) work?",
+    "options": [
+      "No — Bun only honours the node: prefix and treats bare 'fs' as an npm package named fs",
+      "Yes — bare built-in names like 'fs', 'path' and 'events' resolve to the same built-ins as their node:-prefixed forms (the prefix just makes the intent explicit and bypasses node_modules shadowing)",
+      "Only inside CommonJS files using require('fs')",
+      "Only in bundled output; bun run rejects unprefixed built-ins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun resolves Node built-ins with or without the node: prefix, mirroring Node's own behaviour for core module names. The prefix remains good practice because it unambiguously selects the built-in over any userland package that happens to share the name.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "What does awaiting once(emitter, 'event') from node:events give you under Bun?",
+    "options": [
+      "A promise that resolves with the emitter's 'newListener' registration info the next time any listener is added",
+      "An array of every value the event has ever been emitted with, queued since process start",
+      "A promise resolving to an array of the arguments of the next emission of 'event' — the promise-based equivalent of emitter.once, rejecting if the emitter errors first",
+      "The emitter itself, returned synchronously for chaining"
+    ],
+    "correctIndex": 2,
+    "explanation": "node:events' once() wraps the EventEmitter callback API in a promise: it resolves with the next emission's arguments array and rejects on an 'error' emission, so async code can await events without hand-rolled Promise constructors. Bun implements the same Node semantics.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Migrating an ESM Node app that used __dirname via fileURLToPath(import.meta.url): what changes under Bun?",
+    "options": [
+      "__dirname is still undefined in ESM; the fileURLToPath workaround must be kept verbatim",
+      "Bun removes __dirname entirely and only import.meta.dir exists",
+      "__dirname works in CommonJS files only; ESM files must use import.meta.dirname (Node 21+ spelling)",
+      "Bun provides __dirname (and __filename) as globals in modules including ESM, so the migrated code can use them directly — though import.meta.dir remains the portable spelling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike Node's ESM, Bun injects the familiar __dirname/__filename globals into modules, which is why a lot of CJS-era code runs unmodified. import.meta.dir is the standardised equivalent and the better long-term habit, but the migration does not require rewriting every __dirname usage.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "migration-from-node",
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "What does running plain `bun` with no arguments (and no TTY script) give you, as a migration target for `node`?",
+    "options": [
+      "An interactive REPL evaluating JavaScript/TypeScript with Bun globals available — the direct analogue of opening node's REPL",
+      "A usage error listing subcommands, because bun requires a file argument",
+      "A blank process that exits immediately with code 0",
+      "The Bun.bundler watch UI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bare `bun` opens Bun's REPL, mirroring bare `node`: you can evaluate expressions, try Bun.file/Bun.$ interactively, and import modules. It is the quickest sanity check when migrating, before touching any project files.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Bun.Glob scan options include onlyFiles. What is its default, and what changes when you set onlyFiles: false?",
+    "options": [
+      "Default false; directories are included unless you opt in to files-only results",
+      "Default true; scan() returns only files, and onlyFiles: false additionally returns matching directories as entries",
+      "Default true, but onlyFiles: false makes scan() return absolute paths instead",
+      "onlyFiles controls whether hidden dotfiles are scanned, independent of directories"
+    ],
+    "correctIndex": 1,
+    "explanation": "onlyFiles defaults to true, so a scan yields files only — matching directory names are traversed but not emitted. Setting it false includes the directories themselves in the results, which is what you want when the pattern is meant to enumerate a tree rather than just its leaves. Dotfiles are governed separately by the dot option.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "In Bun.Glob's extended patterns, what do the prefixes in '@(a|b)', '+(a|b)', '?(a|b)' and '!(a|b)' mean?",
+    "options": [
+      "They are literal: parentheses in a pattern are always literal characters",
+      "They only work in scan(), never in match()",
+      "@(a|b) matches exactly one of a/b, +(a|b) one or more, ?(a|b) zero or one, and !(a|b) matches anything in the segment except a/b",
+      "They are regex capture groups, and match() returns the captured text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.Glob supports extglob-style quantifiers: a ?, *, +, @ or ! directly before a parenthesised alternation says how many of the alternatives may appear — @ is exactly one, + is one-or-more, ? is zero-or-one, and ! negates. Bare parentheses without such a prefix are literal, and match() still returns a boolean, never captures.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "package.json contains \"imports\": { \"#util\": \"./src/util.ts\" }. What does import x from '#util' do under Bun?",
+    "options": [
+      "Fails: #-prefixed specifiers are only for TypeScript paths, not package.json imports",
+      "Imports util.ts from node_modules under the scoped name #util",
+      "Resolves the private subpath mapping relative to the package.json containing the imports field, loading ./src/util.ts",
+      "Treats '#util' as a URL fragment and returns an empty module"
+    ],
+    "correctIndex": 2,
+    "explanation": "The imports field defines private subpath mappings (specifiers starting with #) scoped to the package that declares them. Bun resolves '#util' through that map to ./src/util.ts, giving an alias that is internal to the package and cannot be imported by downstream consumers — the standardised answer to bare tsconfig paths for intra-package imports.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Unlike Node ESM (which rejects it), what does import { x } from './util.ts' do under Bun?",
+    "options": [
+      "Loads ./util.ts directly: Bun accepts explicit .ts/.tsx extensions, transpiles the file, and does not need extension probing for that specifier",
+      "Errors with ERR_UNKNOWN_FILE_EXTENSION, because Bun requires extensionless imports",
+      "Loads util.ts only when the importing file is also TypeScript",
+      "Redirects to util.js if both util.ts and util.js exist"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun permits (and its docs habitually use) explicit TypeScript extensions in import specifiers when running source directly — no probing, no compiler pass. Pure Node ESM would refuse the .ts extension outright, so code written for `bun run` is not always runnable under plain node without a loader.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution",
+      "typescript"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "What is import.meta.main in Bun, and where is it true?",
+    "options": [
+      "true when the module is the entrypoint being run (bun run entry.ts), and false in modules that entrypoint imports",
+      "true in any module whose file name contains 'main'",
+      "An object describing the main thread's event loop",
+      "true only when NODE_ENV is not production"
+    ],
+    "correctIndex": 0,
+    "explanation": "import.meta.main is Bun's entrypoint test: it is true only in the top-level module the bun process started from, and false in everything that module imports. That makes the idiomatic 'run as script vs import as library' guard — if (import.meta.main) { /* CLI code */ } — work without comparing import.meta.path to Bun.main by hand.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "A TypeScript namespace containing values, namespace NS { export const x = 1; }, is run by Bun. What exists at runtime?",
+    "options": [
+      "Nothing: namespaces are erased entirely, like interfaces",
+      "Only an ambient declaration, accessible solely through NS.x types",
+      "A real JavaScript object NS with x === 1: value-containing namespaces emit runtime code, the namespace analogue of enums",
+      "A class named NS that must be instantiated before x can be read"
+    ],
+    "correctIndex": 2,
+    "explanation": "Namespaces that contain values are not type-only syntax, so the transpiler emits an object (merged via an IIFE in the classic output) holding the exported values — exactly like enums, and unlike interfaces or aliases which vanish. Type-only namespaces, by contrast, leave nothing behind.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "A beforeEach hook is declared inside describe('A', ...) in bun:test. Which tests does it wrap?",
+    "options": [
+      "Every test in the file, regardless of describe",
+      "Only the first test declared after it in that describe",
+      "Tests later marked concurrent in the same file",
+      "Only the tests inside describe('A') (including nested describes) — tests in sibling describes are unaffected"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hooks registered inside a describe block are scoped to that block's subtree: they run around each test in 'A' and its nested describes, but not around tests in other describes of the same file. Declaring the hook at file top level is what makes it apply file-wide.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "In Bun.$, what does $.env({ FOO: 'bar' }) (called on the $ function itself, not a single command) do?",
+    "options": [
+      "Changes the default environment for all subsequent $ commands (a per-command .env({...}) still overrides it for that one command), without mutating process.env",
+      "Sets FOO in process.env for the whole Bun process, permanently",
+      "Only affects the very next command, then reverts to process.env",
+      "Passes FOO as a command-line argument to the next shell builtin"
+    ],
+    "correctIndex": 0,
+    "explanation": "$.env() sets Bun Shell's ambient environment: commands inherit it by default (instead of a copy of process.env), a chained .env() on one command overrides it locally, and $.env() with no arguments resets it. It does not write into process.env itself.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Bun.file('data.json', { type: 'application/json' }) — what does the second argument change?",
+    "options": [
+      "It forces Bun.file to parse the file as JSON immediately",
+      "It does nothing unless the file also exists; type is ignored for missing files",
+      "It overrides the MIME type guessed from the extension, so f.type reports application/json (with charset appended as applicable) regardless of the actual file name",
+      "It sets the Content-Type Bun will use when the file is written back with Bun.write"
+    ],
+    "correctIndex": 2,
+    "explanation": "file.type is normally guessed from the path's extension (falling back to text/plain;charset=utf-8), and the { type } option overrides that guess — the standard trick for extensionless temp files or payloads whose real type you know. It affects the BunFile's reported type (and thus Response headers built from it), not how the bytes are read.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Inside a Bun.$ template you want command substitution: the output of one command inserted into another. Which syntax works?",
+    "options": [
+      "Backtick substitution as in bash: $`echo `echo hi`` (nested backticks)",
+      "$(...) syntax, e.g. $`echo $(printf hi)` — Bun uses the raw template strings, so nested backticks are literal text, not substitution",
+      "${$`echo hi`.text()} is the only substitution mechanism",
+      "Both work identically; Bun parses nested backticks as substitution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun Shell follows bash's $(...) command substitution, inserting the inner command's output as text (so REV=$(git rev-parse HEAD) works inside a multi-line $ script). Nested backticks cannot work because $ receives the template's raw strings — the delimiters you would need for substitution terminate the outer template.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "A Bun Worker and the main thread both declare let counter = 0. If the main thread increments its copy, what does the worker's counter see?",
+    "options": [
+      "The updated value: workers share the main thread's heap by default",
+      "Updated value, but only after the next postMessage round-trip synchronises memory",
+      "0, unchanged: each Worker runs in its own realm/heap, and values cross only by (structured-cloned) messages — there is no shared mutable state",
+      "Whatever value the worker declared in its own file last, shared via process.env"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers are isolated contexts with their own globals and heap; the only bridge is postMessage's structured clone, which copies data (or transfers buffers). Incrementing a same-named variable on the main thread therefore has zero effect inside the worker — state must be sent explicitly with each message.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Root package.json declares \"workspaces\": [\"packages/*\"]. What does that tell Bun's installer?",
+    "options": [
+      "Every directory matching packages/* is a workspace package: its deps are installed from the root, and the packages are linked into node_modules by name",
+      "Only packages/a is a workspace; the glob is invalid and install treats the rest as prod dependencies",
+      "Bun will publish each matched package to the registry on install",
+      "The glob is ignored by Bun; workspaces must be listed one by one"
+    ],
+    "correctIndex": 0,
+    "explanation": "The workspaces array (globs allowed) registers each matched directory as a member package: a root bun install installs the union of all members' dependencies into the hoisted root node_modules and symlinks the members by name. Members also share one lockfile at the root.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Bun.build is given format: 'iife' (with a globalName). What shape does the output bundle take?",
+    "options": [
+      "A CommonJS bundle that assigns module.exports",
+      "An ESM bundle with import/export statements, split per entrypoint",
+      "One file wrapped in an immediately-invoked function expression, exposing its exports as properties of the named global (e.g. window continuity for classic <script> tags), with top-level names kept private",
+      "A bundle that cannot run without a loader, like .wasm modules"
+    ],
+    "correctIndex": 2,
+    "explanation": "IIFE format is for environments with no module system: Bun wraps the whole bundle in (function(){ ... })() so internal declarations cannot collide with the page, and globalName names the object the entrypoint's exports are attached to. It is the legacy-browser-script counterpart of the esm and cjs formats.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "With the classic JSX runtime (jsx: { runtime: 'classic' }), what does Bun's transpiler emit for <div>hi</div>?",
+    "options": [
+      "A native DOM call such as document.createElement('div')",
+      "Calls to the configured factory/fragment, by default React.createElement('div', null, 'hi'), requiring React (or your factory) to be in scope",
+      "Static HTML strings concatenated at build time",
+      "A call to the automatic runtime's jsx() helper imported from react/jsx-runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Classic runtime means classic semantics: JSX compiles to factory calls — React.createElement and React.Fragment by default, or whatever jsx.factory/jsx.fragment configure — and that identifier must exist at runtime. The automatic runtime instead emits jsx() calls imported from a jsx-runtime module, which is what 446's sibling options describe.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "bun build --compile turns server.ts into one executable. What else must you do about a data.txt file the app reads at runtime via Bun.file('./data.txt')?",
+    "options": [
+      "Nothing: --compile embeds the entire project directory, including data.txt, into the binary",
+      "Nothing, if data.txt is imported anywhere in the bundle; otherwise place/import it so it is bundled — files merely read from disk by path are not embedded automatically",
+      "Nothing: compiled executables read sibling files from the original build machine path",
+      "--compile fails unless every runtime-read file is listed in package.json files"
+    ],
+    "correctIndex": 1,
+    "explanation": "A compiled executable embeds the bundled JavaScript (and assets pulled in through the module graph, like imported files/text), but a file opened by path at runtime is expected to exist next to the binary on the target machine. Deploying only the binary therefore works only if such files are imported into the bundle or shipped alongside it.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "filesystem"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "A Bun.serve fetch handler returns new Response(readableStream) where the stream enqueues chunks over time. What does the client experience?",
+    "options": [
+      "The chunks streamed progressively as they are enqueued (chunked transfer), without Bun buffering the whole body first",
+      "Bun rejects non-string/non-BunFile Response bodies with a 500",
+      "Bun collects the entire stream before sending anything, negating streaming",
+      "Only the first chunk is sent; the rest are dropped when the handler returns"
+    ],
+    "correctIndex": 0,
+    "explanation": "A ReadableStream is a valid Response body in Bun.serve: the runtime pumps whatever the stream enqueues straight to the socket, so long-lived or generator-produced bodies reach the client incrementally. That — not returning a pre-built string — is the streaming-response path on Bun's web-standard APIs.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server",
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "routes: { '/greet/:name': ... } receives GET /greet/Jane%20Doe. What is req.params.name?",
+    "options": [
+      "'Jane%20Doe' — params are raw slices of the pathname",
+      "'Jane Doe' — route params extracted by Bun are URL-decoded before you read them",
+      "'Jane+Doe' — %20 is converted to a plus sign",
+      "undefined: encoded characters make the route fail to match, falling through to fetch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun decodes path parameters when populating req.params, so %20 arrives as a real space and %2F would arrive as a slash inside the single segment value. Applications that need the raw form can read it back from new URL(req.url).pathname, but the documented param value is the decoded one.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Inside a plain HTTP (non-WebSocket) Bun.serve fetch handler, how do you broadcast to every socket subscribed to topic 'news'?",
+    "options": [
+      "ws.publish('news', msg) — callable from any handler, including fetch",
+      "server.publish('news', msg) on the Bun.serve server object; ws.publish is the equivalent available inside a websocket handler for one socket's context",
+      "Bun.publish('news', msg) on the Bun global",
+      "There is no server-side broadcast; each socket must be tracked and sent to individually"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.publish(topic, data) sends to all subscribers of the topic from outside a socket handler — the HTTP-handler (or plain code) counterpart of ws.publish inside websocket callbacks. Both fan out over Bun's pub/sub subscriptions without you tracking individual socket objects.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets",
+      "http-server"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "bun run app.ts alpha beta, and app.ts contains console.log(JSON.stringify(Bun.argv.slice(2))). What prints?",
+    "options": [
+      "\"bun run app.ts alpha beta\" — slice(2) keeps the full command line",
+      "\"alpha\" — slice(2) keeps only the first user argument",
+      "\"app.ts alpha beta\" — slice(2) removes only node/bun and run",
+      "[\"alpha\",\"beta\"] — Bun.argv is [bunPath, scriptPath, ...userArgs], so slice(2) is exactly the user-supplied arguments"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.argv[0] is the bun executable, Bun.argv[1] is the entry script path, and the user's own arguments follow — which is why argv.slice(2) is the standard idiom for CLI flags and positionals. JSON.stringify of that slice prints [\"alpha\",\"beta\"] and nothing else.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "app.ts: import './lib.ts'; console.log('app', import.meta.main);  lib.ts: console.log('lib', import.meta.main); — running bun run app.ts prints:",
+    "options": [
+      "lib false, then app true — imports evaluate before the entry module's own body, and import.meta.main is true only in the entrypoint module",
+      "app true, then lib false",
+      "lib true, then app true — main propagates to imports",
+      "app false, then lib false — import.meta.main is always false under bun run"
+    ],
+    "correctIndex": 0,
+    "explanation": "Module evaluation runs lib.ts first, where import.meta.main is false because lib.ts was imported, not launched; the entry module app.ts then runs its body with import.meta.main === true. That asymmetry is exactly what the 'if (import.meta.main) run CLI' pattern relies on.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "class P { constructor(private x: number) {} } const p = new P(5); console.log(p.x); — under bun run this prints:",
+    "options": [
+      "undefined, because private parameter properties are erased like other type syntax",
+      "5 — the parameter property generates this.x = x at runtime, and TypeScript's private is a compile-time-only restriction that Bun does not enforce",
+      "A TypeError: x is not accessible outside the class",
+      "5 only after adding a getter, since Bun emits #x private fields"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parameter properties are the exception to erasure: Bun emits a real this.x = x assignment, so the property exists and holds 5. The private keyword, however, is purely a tsc-level access rule, so reading p.x in plain JavaScript-flavoured execution works — no #field is created.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "const arr = [1, 2] as const; arr.push(3); console.log(arr.join(',')); — under bun run this prints:",
+    "options": [
+      "1,2 — as const freezes the array, so push silently does nothing",
+      "An error at startup: Bun type-checks as const and rejects push on a readonly tuple",
+      "1,2,3 — as const is erased at runtime (the array is a plain mutable array), and Bun performs no type checking of the push",
+      "1,2,3,undefined — push appends but join exposes a hole"
+    ],
+    "correctIndex": 2,
+    "explanation": "as const only narrows the type to a readonly tuple; at runtime it emits nothing, leaving an ordinary array that push can mutate. tsc would flag the push, but Bun only transpiles, so the program runs and prints 1,2,3. Nothing is frozen — Object.freeze would be needed for that.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "let ran = false; test.skip('later', () => { ran = true; }); — after bun test, ran is and the test is reported as:",
+    "options": [
+      "true, and failed because skipped tests still execute their bodies",
+      "true, and passed — skip only hides the test from the summary",
+      "undefined at the point of assertion because the file is skipped wholesale",
+      "false, and reported as skipped — the callback is never invoked"
+    ],
+    "correctIndex": 3,
+    "explanation": "test.skip registers the case without running it: bun test counts it as skipped and the body — including the ran = true assignment — never executes. That is the difference from a test that runs and is then ignored, and from test.todo cases that were never written.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "bun test --test-name-pattern='add' on a file with test('add works', ...) (passing) and test('delete works', () => { throw ... }) — what happens?",
+    "options": [
+      "Only 'add works' runs and passes; 'delete works' is skipped by the name filter, so the run exits 0",
+      "Both run; the filter only renames the output, so the throwing test fails the run",
+      "Neither runs, because --test-name-pattern requires a file argument too",
+      "'delete works' runs first alphabetically regardless of the pattern"
+    ],
+    "correctIndex": 0,
+    "explanation": "The name pattern selects tests before execution: 'add works' matches and passes, 'delete works' does not match and is reported skipped, so its throw never happens and the exit code reflects only the selected tests. File path selection and name-pattern selection compose: path picks files, pattern picks tests within them.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": ".env contains the line: export GREETING=\"hi there\" — and app.ts logs process.env.GREETING under bun run. It prints:",
+    "options": [
+      "export GREETING=\"hi there\" — the line is taken literally",
+      "hi there — export is accepted, quotes are stripped, and the inner space is preserved",
+      "\"hi there\" including the quote characters",
+      "undefined — lines beginning with export are skipped by Bun's parser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun's dotenv parser accepts the conventional export prefix and strips one layer of matching quotes around the value, so the space inside survives and the quotes do not. The result is the bare string hi there, exactly as if the line read GREETING=hi there.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "const out = await $`echo $FOO`.env({ ...process.env, FOO: 'bar' }).text(); console.log(out); — with FOO unset in the shell, this prints:",
+    "options": [
+      "bar — .env({...}) on this one command supplies FOO=bar to its environment, overriding the inherited process.env for that command",
+      "(empty line) — shell variables in $ templates always come from the literal template text, not .env()",
+      "An error: .env() may only be called on the $ function itself, not per command",
+      "$FOO — the shell echoes the unexpanded variable name"
+    ],
+    "correctIndex": 0,
+    "explanation": "A per-command .env({...}) replaces the environment that single command starts with, so echo sees FOO=bar even though the parent process has no FOO. Spreading process.env first is the usual pattern when you want inheritance plus overrides; the parent process.env itself is untouched.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "hi.txt contains exactly hi (2 bytes). const n = await Bun.write(Bun.stdout, Bun.file('hi.txt')); console.log('bytes:', n); — output is:",
+    "options": [
+      "Nothing on stdout except 'bytes: 2' as a return value printed by the runtime",
+      "An error thrown synchronously because Bun.stdout is read-only as a destination",
+      "hi.txt printed to stdout, and bytes: 2 logged",
+      "hi written to stdout by Bun.write, running the bytes: 2 log line — n resolves to the 2 bytes written"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.write accepts Bun.stdout as a destination and streams the BunFile there (the sendfile-backed cat path), resolving with the byte count written. So the terminal shows hi from the write itself, followed by the console.log line reporting 2.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "const w = Bun.file('out.txt').writer(); w.write('a'); w.write('b'); w.end(); — afterwards out.txt contains:",
+    "options": [
+      "ab — the FileSink buffers both writes and end() flushes and closes the file with both chunks in order",
+      "only b — each write() replaces the buffered content",
+      "a — only the first chunk is flushed; end() discards the rest",
+      "An empty file — write() requires await before anything is buffered"
+    ],
+    "correctIndex": 0,
+    "explanation": "FileSink.write() appends chunks to its internal buffer (auto-flushing at the high-water mark), and end() flushes whatever remains and closes the file. Two writes followed by end() therefore produce the concatenation ab, with no reopening of the file between chunks.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "console.log(Bun.file('blob', { type: 'application/json' }).type); — prints:",
+    "options": [
+      "text/plain;charset=utf-8 — the { type } option is ignored for extensionless paths",
+      "application/json;charset=utf-8 — the explicit type option overrides the extension-based guess (whose fallback would be text/plain)",
+      "application/json — exactly, with no charset ever appended",
+      "undefined — type is only available after the file is read"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.file's second argument overrides the MIME type guessed from the extension; Bun reports the supplied type with its charset suffix, as in its own documentation example (\"application/json;charset=utf-8\"). Without the option, an extensionless path falls back to text/plain;charset=utf-8.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "const r = await $`echo hi`.quiet(); console.log(JSON.stringify(r.stdout.toString())); — the terminal shows:",
+    "options": [
+      "hi printed by the shell command, then the JSON line — quiet() is a no-op when awaited",
+      "Nothing at all: quiet() also discards the captured stdout on the result",
+      "Just \"hi\\n\" logged — the command's own echo is suppressed by quiet(), but r.stdout still holds hi plus newline",
+      "An error: quiet() may not be combined with destructuring stdout"
+    ],
+    "correctIndex": 2,
+    "explanation": "quiet() only stops Bun Shell from echoing the command's output to your terminal; the awaited result still carries stdout as a Buffer. So the sole output is the JSON.stringify line, showing \"hi\\n\" — note the trailing newline is present in the raw buffer (only .text() trims it).",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "const data = await $`echo '{\"n\": 5}'`.json(); console.log(data.n); — prints:",
+    "options": [
+      "{\"n\": 5} — .json() returns the raw stdout string for you to parse",
+      "undefined — .json() reads the last package.json instead of stdout",
+      "An error: shell output with quotes cannot be JSON-parsed by Bun",
+      "5 — .json() parses stdout as JSON and .text()-style trimming does not apply"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun Shell's .json() reads the command's stdout and parses it as JSON, returning the resulting object, so data.n is the number 5. It is the shell counterpart of .text() (string) and .blob() (Blob), and like them it implies quiet output.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "w1.ts and w2.ts each contain: let n = 0; self.onmessage = () => { n++; self.postMessage(n); }; Main posts to both workers, then posts to the first again. The replies are:",
+    "options": [
+      "1 from w1, 1 from w2, then 2 from w1 — each worker has its own n starting at 0",
+      "1, 2, 3 — the workers share one counter through the main thread's heap",
+      "1, 1, 1 — postMessage copies n by value so increments never accumulate",
+      "w2 never replies: only the first-created worker receives messages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each Worker is an isolated realm with its own copy of n. The first post bumps each worker's private counter to 1; the second post to w1 bumps only w1's counter to 2, while w2 stays at 1. Sharing such a counter would require sending the value back and forth in messages.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Monorepo: packages/a/package.json is { \"name\": \"a\", \"version\": \"1.0.0\", \"main\": \"index.js\" }, root depends on \"a\": \"*\", and you run bun install then import x from 'a'. What loads?",
+    "options": [
+      "The published a@1.0.0 tarball downloaded from the registry",
+      "packages/a/index.js via the node_modules/a symlink Bun creates for the local workspace package",
+      "An error until a is published, because workspaces cannot satisfy registry ranges",
+      "node_modules/a/index.js as a hard copy refreshed at install time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because a is a member of the workspace (matched by the root workspaces declaration/top-level layout), Bun installs it as a symlink from node_modules/a to packages/a rather than fetching a registry copy. Edits inside packages/a are therefore live in the root project without reinstalling.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "Root package.json has \"overrides\": { \"lodash\": \"4.17.21\" } and a dependency requires lodash ^3.0.0. After bun install, the lodash in node_modules is:",
+    "options": [
+      "3.x — overrides only warn about the mismatch, the parent range still wins",
+      "Not installed at all — overrides remove conflicting transitive dependencies",
+      "4.17.21 — the root override forces that exact version for every consumer in the tree, superseding the parent's ^3.0.0 range",
+      "Two copies side by side: 3.x nested and 4.17.21 hoisted"
+    ],
+    "correctIndex": 2,
+    "explanation": "overrides is an instruction to the resolver: wherever lodash appears in the dependency graph, version 4.17.21 is used, even though the parent package declared ^3.0.0. That is its purpose — patching a transitive dependency you do not control, with the trade-off that the parent then runs against a major version it did not ask for.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./main.ts'], outdir: './out', format: 'iife', globalName: 'MyApp' }) where main.ts has export const answer = 42. The emitted bundle:",
+    "options": [
+      "Is an ESM file whose importers must use import statements",
+      "Contains top-level export const answer that a classic <script> tag can read directly",
+      "Fails, because iife format cannot expose exports at all",
+      "Wraps everything in an IIFE and assigns the exports onto the MyApp global, so window.MyApp.answer is 42 with no top-level exports in the file"
+    ],
+    "correctIndex": 3,
+    "explanation": "IIFE output is a single self-contained script: Bun wraps the bundle in an immediately-invoked function (keeping internals private) and attaches the entrypoint's exports to the global named by globalName. A plain <script src> include therefore receives MyApp.answer without any module syntax.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./i.ts'], outdir: './out', loader: { '.md': 'text' } }) where i.ts does import md from './note.md' and note.md contains '# Title'. The bundled code sees md as:",
+    "options": [
+      "The string '# Title' — the loader option maps the .md extension to Bun's text loader, so the import inlines the file's contents as a string",
+      "An object { default: '# Title', loader: 'text' } that must be destructured",
+      "The parsed output of a markdown-to-HTML conversion",
+      "A runtime Bun.file('note.md') that reads the disk when the bundle runs"
+    ],
+    "correctIndex": 0,
+    "explanation": "loader: { '.md': 'text' } assigns the built-in text loader to .md files for this build, so importing note.md yields its raw contents as a string constant in the bundle. No plugin is needed because an existing loader already does the job; plugins earn their keep when contents must be synthesised or transformed.",
+    "docUrl": "https://bun.sh/docs/bundler/loaders",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "new Bun.Transpiler({ loader: 'jsx', jsx: { runtime: 'classic' } }).transformSync('const el = <div>hi</div>;').code contains:",
+    "options": [
+      "A document.createElement('div') call generated by the classic runtime",
+      "React.createElement(\"div\", null, \"hi\") (the default classic factory/fragment) — the identifier React must be in scope at runtime",
+      "A call to jsx() imported from react/jsx-runtime",
+      "The literal string '<div>hi</div>' passed through unchanged"
+    ],
+    "correctIndex": 1,
+    "explanation": "Classic runtime compiles JSX to factory calls with the default React.createElement/React.Fragment unless jsx.factory/jsx.fragment say otherwise. The automatic runtime would instead emit jsx() calls backed by an imported runtime module — confusing the two is why code transpiled with classic fails with 'React is not defined' in scope-free modules.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "build-info.ts: export function answer() { return 42; }  main.ts: import { answer } from './build-info.ts' with { type: 'macro' }; console.log(answer()); — after bun build ./main.ts, the bundle contains:",
+    "options": [
+      "import { answer } preserved, resolved at runtime",
+      "The macro function body copied next to the call",
+      "console.log(42) with the macro replaced by its return value 42 inlined — the function itself does not appear in the bundle",
+      "A runtime call to answer() that Bun's runtime can never satisfy, failing at startup"
+    ],
+    "correctIndex": 2,
+    "explanation": "Macros run during bundling: Bun calls answer() on its macro thread, serialises the returned 42, and splices it into the AST in place of the call. The bundled output therefore already contains the literal 42 — performing the function's work (file reads, git, fetch) at build time is precisely the point.",
+    "docUrl": "https://bun.sh/docs/bundler/macros",
+    "topics": [
+      "transpiler",
+      "bundler"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "On a Mac you run: bun build --compile --target=bun-linux-x64 ./main.ts --outfile app — then ./app on the Mac and ./app on a Linux box. Results:",
+    "options": [
+      "./app runs on both; --target only affects optimisation flags",
+      "./app runs on the Mac; on Linux it fails because it needs Bun installed",
+      "Both fail: cross-compiled binaries are crippled placeholders",
+      "./app cannot execute on the Mac (it is a Linux x86-64 ELF), but runs on the Linux machine with no Bun installed"
+    ],
+    "correctIndex": 3,
+    "explanation": "--target=bun-linux-x64 with --compile produces a standalone Linux executable embedding the Bun runtime for that platform. Your Mac cannot execute a Linux ELF, while a Linux host runs it directly — cross-compilation trades local runnability for shipping artifacts to the deployment OS.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "bundler"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "Handler: fetch() { const s = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('a')); c.enqueue(new TextEncoder().encode('b')); c.close(); } }); return new Response(s); } — the client body is:",
+    "options": [
+      "ab — both enqueued chunks are streamed to the client and concatenated by the HTTP client",
+      "a — only the first chunk before the handler returns is sent",
+      "An empty body, because Response from a stream requires Bun.serve's streaming:false option",
+      "The literal text [object ReadableStream]"
+    ],
+    "correctIndex": 0,
+    "explanation": "new Response(stream) is a streaming body: Bun pumps each enqueued chunk to the socket as it arrives and terminates the body at close(), so the client reassembles 'a' + 'b' into ab. Returning the stream does not wait for it to finish before responding — that is the point of streaming responses.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server",
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "routes: { '/greet/:name': req => new Response(req.params.name) } — GET /greet/Jane%20Doe returns body:",
+    "options": [
+      "Jane%20Doe — params carry the raw encoded segment",
+      "Jane Doe — the extracted param is URL-decoded before it reaches req.params.name",
+      "Jane+Doe — %20 is decoded as a plus",
+      "A 404 from the fallback handler, because %20 does not match :name"
+    ],
+    "correctIndex": 1,
+    "explanation": "Route param extraction URL-decodes the segment value, so %20 becomes a real space in req.params.name and the response body is 'Jane Doe'. The raw encoded form remains available in the request URL if a handler ever needs it.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "Two WebSocket clients are subscribed to 'news'. An HTTP fetch handler runs server.publish('news', 'hello'). What do the clients observe?",
+    "options": [
+      "Nothing: server.publish only works inside a websocket message handler",
+      "Only the client whose upgrade request most recently called server.publish",
+      "Both clients receive a message with data 'hello', even though publish was called from an HTTP handler with no ws in scope",
+      "An error: publish requires at least one ws argument"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.publish(topic, data) on the Bun.serve server object fans out to every socket subscribed to that topic, from any code that holds the server reference — HTTP handlers included. Inside a websocket handler the same fan-out is available as ws.publish(topic, data).",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets",
+      "http-server"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "db.exec('PRAGMA foreign_keys = ON'); CREATE TABLE child(parent_id INTEGER REFERENCES parent(id)); then INSERT INTO child VALUES (999) with no parent 999 — the insert:",
+    "options": [
+      "Succeeds silently, because bun:sqlite enforces references only for tables created with { strict: true }",
+      "Succeeds, but logs a warning — bun:sqlite never throws constraint errors",
+      "Stores NULL in parent_id instead of 999",
+      "Throws a constraint error (FOREIGN KEY constraint failed) and inserts nothing, now that enforcement is enabled on this connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "With PRAGMA foreign_keys = ON executed on the connection, SQLite checks REFERENCES clauses on every write, so inserting a child row pointing at a nonexistent parent throws instead of persisting a dangling reference. Without the pragma, the same insert would happily succeed — the classic SQLite footgun this line exists to avoid.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "db.query('SELECT NULL AS v').get() in bun:sqlite returns:",
+    "options": [
+      "{ v: null } — SQL NULL maps to JavaScript null on returned rows",
+      "{ v: undefined } — bun:sqlite uses undefined for NULL columns",
+      "{ v: '' } — NULL becomes the empty string",
+      "{} — NULL columns are omitted from row objects entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "bun:sqlite materialises NULL as null (numbers for INTEGER/REAL, strings for TEXT, Uint8Array for BLOB, null for NULL), so the row is { v: null } and 'v' in row is true. Code distinguishing missing columns from present-but-NULL should test against null, not undefined.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "dlopen('./libx.so', { len: { args: ['cstring'], returns: 'i32' } }) for a C size_t-like int len(const char*), then lib.symbols.len('hello') — result:",
+    "options": [
+      "Throws: cstring arguments must be Uint8Array, JS strings are rejected",
+      "5 — Bun marshals 'hello' into a temporary NUL-terminated UTF-8 buffer for the call, and the C function returns its length",
+      "The pointer value of the temporary buffer, as a number",
+      "9 — the JS string's UTF-16 code units are passed through including a NUL"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 'cstring' parameter marshals a JavaScript string into a temporary NUL-terminated UTF-8 buffer valid for the duration of the call; the C len function therefore sees hello and returns 5. The buffer is freed on return, so C code must copy anything it needs to keep.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "const lib = dlopen('./does-not-exist.so', { f: { args: [], returns: 'void' } }); console.log('loaded'); — what happens?",
+    "options": [
+      "'loaded' prints, and the error appears only when lib.symbols.f is first called",
+      "'loaded' prints and missing symbols become no-op stubs",
+      "dlopen throws immediately (cannot open the library), so 'loaded' never prints",
+      "Process exits silently with code 0 before the log line"
+    ],
+    "correctIndex": 2,
+    "explanation": "dlopen opens the shared library eagerly: a nonexistent path throws at the dlopen call, before any symbol access. Code that wants to tolerate an optional native library must wrap dlopen itself in try/catch and fall back to a pure-JS implementation.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "import { readFileSync } from 'fs'; console.log(readFileSync('./cfg.json', 'utf8')); under bun run (cfg.json exists) — result:",
+    "options": [
+      "Error: module not found 'fs' — the node: prefix is mandatory under Bun",
+      "Reads node_modules/fs instead and fails if no such package is installed",
+      "undefined — bare 'fs' resolves but is an empty stub",
+      "The file's contents as a string — bare built-in names resolve to the same implementations as node:fs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun resolves core built-ins both bare ('fs', 'path') and node:-prefixed, with identical implementations, so readFileSync returns the file text exactly as the node:fs spelling would. The prefix is a clarity/shadowing guard, not a requirement for the import to work.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "const e = new EventEmitter(); const p = once(e, 'x'); e.emit('x', 9); console.log(JSON.stringify(await p)); — prints:",
+    "options": [
+      "[9] — once() resolves with an array of the next emission's arguments",
+      "9 — once() resolves with the single argument unwrapped",
+      "undefined — once() only resolves if a listener was attached via e.once first",
+      "[\"x\",9] — once() includes the event name in the payload"
+    ],
+    "correctIndex": 0,
+    "explanation": "node:events once() returns a promise for the next emission, resolving with the arguments array ([9] here) rather than a bare value. That array shape mirrors rest parameters, so `const [value] = await once(emitter, 'x')` is the idiomatic destructure.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "In an ESM .ts file run by Bun: console.log(typeof __dirname); — prints:",
+    "options": [
+      "'undefined' — like Node ESM, Bun leaves __dirname unset in modules",
+      "'string' — Bun provides __dirname (__filename) as globals even in ESM modules, the string being the containing directory",
+      "'object' — __dirname is a URL object under Bun",
+      "It throws ReferenceError: __dirname is not defined in ESM scope"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun injects the CommonJS-era __dirname/__filename globals into every module, ESM included, so typeof __dirname is 'string' and the value is the source file's directory. Node ESM would be undefined here and force the fileURLToPath(import.meta.url) dance that Bun code can skip.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "server.ts logs 'started v1'. You launch bun --watch run server.ts, then edit the log line to 'started v2' and save. What happens?",
+    "options": [
+      "Nothing: --watch only watches test files, not run targets",
+      "An error is printed and the process exits on the first file change",
+      "Bun detects the change, terminates the old process and reruns server.ts, logging 'started v2' — the built-in nodemon replacement",
+      "The edit is loaded into the running process without restart, so the old handler keeps serving the v1 code"
+    ],
+    "correctIndex": 2,
+    "explanation": "bun --watch run <entry> watches the entry's module graph, restarts the process on changes, and reruns it from the top — so the saved edit produces a fresh 'started v2' execution. It is the direct replacement for wrapping the server in nodemon/ts-node during development.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Folder contains a.txt and directory sub/. [...new Bun.Glob('*').scanSync({ cwd: '.', onlyFiles: false })] includes:",
+    "options": [
+      "Only a.txt — scanSync always filters directories regardless of onlyFiles",
+      "Only sub — '*' matches the directory name preferentially",
+      "Nothing: '*' with onlyFiles:false is an invalid combination",
+      "Both 'a.txt' and 'sub' — with onlyFiles disabled, matching directories are returned as entries alongside files"
+    ],
+    "correctIndex": 3,
+    "explanation": "onlyFiles defaults to true and would hide sub; setting it false makes scanSync emit matching directories too, so the '*' scan over the folder yields both the file a.txt and the directory sub. Match patterns and options compose: '*' selects the names, onlyFiles decides which kinds of entries survive.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "const g = new Bun.Glob('@(a|b).ts'); console.log(g.match('b.ts'), g.match('c.ts')); — prints:",
+    "options": [
+      "true false — @(a|b) is extglob 'exactly one of', so b.ts matches and c.ts does not",
+      "true true — @(...) is a capture group that matches any single character",
+      "false false — parentheses are literal in Bun glob patterns",
+      "true false, but match() returns the captured 'b' and undefined instead of booleans"
+    ],
+    "correctIndex": 0,
+    "explanation": "The @ prefix quantifies the alternation as exactly-one-of: 'b.ts' satisfies @(a|b) followed by .ts, 'c.ts' does not. match() returns booleans (true/false), never capture text — pattern syntax (including extglob) affects only which strings match.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "package.json: \"imports\": { \"#util\": \"./src/util.ts\" }. src/util.ts exports const x = 1. import { x } from '#util' in a sibling module under bun run — x is:",
+    "options": [
+      "An error: #-specifiers require a bundler plugin under Bun",
+      "1 — the private imports mapping resolves '#util' to ./src/util.ts relative to that package.json",
+      "undefined — imports fields are only honoured by TypeScript, not at runtime",
+      "The contents of node_modules/#util if present, else 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun implements the standard imports-field subpath mapping: '#util' is looked up in the nearest package.json's imports map and resolved to ./src/util.ts, so x === 1. The mapping is private to that package — downstream consumers cannot import '#util' from outside it.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "util.ts contains export const x = 7. entry.ts: import { x } from './util.ts'; console.log(x); — under bun run this prints:",
+    "options": [
+      "An error: explicit .ts extensions are rejected, imports must be extensionless",
+      "undefined — the .ts specifier resolves to a type-only stub",
+      "7 — Bun loads the explicitly-named .ts file directly, transpiling it, with no extension probing needed",
+      "7 only if a util.js also exists as the real runtime file"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun accepts explicit .ts (and .tsx/.js/.jsx) extensions in relative imports and loads that exact file, transpiled on the fly. The extensionless style works too via probing, but the explicit form is unambiguous — and is valid Bun code even though plain Node ESM would reject the .ts extension.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution",
+      "typescript"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "const h = new Bun.CryptoHasher('sha256'); h.update('hello'); console.log(h.digest('hex').slice(0, 8)); — prints:",
+    "options": [
+      "b94d27b9 — that is SHA-256 of 'hello world', so update() appended a hidden suffix",
+      "An object dump like Uint8Array(32) [...] — digest('hex') is ignored",
+      "The empty string — digest() must be awaited first",
+      "2cf24dba — the first 8 hex chars of SHA-256('hello'), returned because digest('hex') finalises the hasher as a hex string"
+    ],
+    "correctIndex": 3,
+    "explanation": "CryptoHasher.update() feeds 'hello' into SHA-256 and digest('hex') returns the full lowercase hex digest, whose beginning is the well-known 2cf24dba for 'hello'. The b94d27b9 prefix belongs to 'hello world' — a word boundary difference update() would faithfully hash if present.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "glob-and-hashing",
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "const hash = await Bun.password.hash('pw'); console.log(await Bun.password.verify('pw', hash)); — prints:",
+    "options": [
+      "true — hash() defaults to argon2id with a fresh salt encoded into the hash string, and verify() detects the algorithm from the hash and confirms the match",
+      "false — verify needs the original params object passed a second time",
+      "The hash string itself — verify returns the stored hash on success",
+      "An error: Bun.password is synchronous-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.password.hash generates a salted argon2id hash (algorithm and cost parameters embedded in the PHC string), and verify() parses that metadata, recomputes, and resolves to true for the correct password. No algorithm argument is needed at verify time because the hash carries it.",
+    "docUrl": "https://bun.sh/docs/runtime/hashing",
+    "topics": [
+      "runtime-apis",
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "namespace NS { export const x = 1; } console.log(NS.x); — under bun run this prints:",
+    "options": [
+      "undefined — namespaces are erased, so NS does not exist at runtime",
+      "1 — a value-containing namespace emits a real runtime object NS holding its exported values",
+      "A TypeError: NS is not exported to the global scope",
+      "An error at startup: Bun does not support namespaces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the namespace declares a value, the transpiler emits an actual NS object (the classic IIFE-merge pattern) with x = 1, so NS.x reads 1 at runtime. Only purely type-level namespaces vanish during transpilation; value namespaces behave like enums in this respect.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "let n = 0; describe('A', () => { beforeEach(() => { n++; }); test('a1', () => console.log('a1', n)); test('a2', () => console.log('a2', n)); }); describe('B', () => { test('b1', () => console.log('b1', n)); }); — bun test logs, in order:",
+    "options": [
+      "a1 1, a2 1, b1 1 — the scoped hook runs once for the whole file",
+      "a1 0, a2 0, b1 0 — hooks registered in a describe never run",
+      "a1 1, a2 2, b1 2 — the describe-scoped beforeEach increments n before each of A's tests only; B's test runs no hook (n stays 2, it is not reset)",
+      "a1 1, a2 2, b1 3 — the hook is file-global and also wraps B's test"
+    ],
+    "correctIndex": 2,
+    "explanation": "The beforeEach lives inside describe('A'), so it runs before a1 (n becomes 1) and again before a2 (n becomes 2). B's b1 is outside that scope: no hook runs for it, but n is a shared outer variable that nothing resets, so it still reads 2. Hook scoping controls which tests trigger the hook, not a copy of outer state per describe.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "const fn = mock(() => 7); fn(); fn.mockClear(); expect(fn).toHaveBeenCalledTimes(0); console.log(fn()); — what happens?",
+    "options": [
+      "The expect fails: mockClear() also removes the implementation, so the call count assertion is checked against a stub that throws",
+      "fn() returns undefined and the call count is 2 — mockClear() is a no-op in bun:test",
+      "An error: mockClear is not a bun:test API and the line throws TypeError",
+      "The expect passes (call history reset to zero) and fn() then returns 7 (implementation kept), printing 7"
+    ],
+    "correctIndex": 3,
+    "explanation": "mockClear() empties the mock's recorded calls/results while leaving the implementation in place: the zero-call expectation passes, and calling fn() afterwards still returns 7 (recording one fresh call). Removing the implementation as well is mockReset's job in the Jest-compatible API.",
+    "docUrl": "https://bun.sh/docs/test/mocks",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "$.env({ FOO: 'global' }); const out = await $`echo $FOO`.text(); console.log(out); const out2 = await $`echo $FOO`.env({ FOO: 'local' }).text(); console.log(out2); — prints:",
+    "options": [
+      "global, then local — $.env() sets the shell's ambient default, and a per-command .env() overrides it for that command only",
+      "(empty), then local — ambient $.env applies only to commands without their own .env()",
+      "global, then global — per-command .env() is ignored once $.env() was called",
+      "An error: $.env may be called only once per process"
+    ],
+    "correctIndex": 0,
+    "explanation": "Calling .env() on the $ function itself establishes Bun Shell's default environment ('global' here); chaining .env() onto a single command layers 'local' over that default for that command alone. Neither call writes into process.env, and $.env() with no arguments resets the shell default.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "environment",
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "await Bun.write('tmp.txt', 'x'); await Bun.file('tmp.txt').delete(); console.log(await Bun.file('tmp.txt').exists()); — prints:",
+    "options": [
+      "true — delete() only removes the BunFile reference, not the file",
+      "false — delete() unlinks the file, and exists() then resolves false for the same path",
+      "It throws: delete() on an existing file is an error in Bun",
+      "0 — exists() returns the file size after deletion"
+    ],
+    "correctIndex": 1,
+    "explanation": "BunFile.delete() removes the underlying file from disk; a fresh Bun.file('tmp.txt') afterwards reports exists() === false (and size 0), because each BunFile is just a lazy path reference. Deleting is the one mutating operation on the otherwise read-oriented BunFile.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "const out = await $`echo $(printf hi)`.text(); console.log(out); — prints:",
+    "options": [
+      "`echo hi` — backticks and $(...) are both literal in Bun Shell templates",
+      "$(printf hi) — command substitution is unsupported in Bun.$",
+      "hi — $(...) runs printf, inserts its output hi into the outer echo command, whose trimmed stdout .text() returns",
+      "An error: nested commands are not allowed inside $ templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun Shell implements bash-style $(...) substitution: the inner printf hi runs, its stdout ('hi') is spliced into the outer command line, echo prints it, and .text() returns the trimmed result 'hi'. Nested backticks would not work — the raw template ends at the inner backtick — which is why $(...) is the substitution form.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "const w = new Worker('./w.ts'); w.onmessage = (e) => console.log('got', e.data); w.terminate(); w.postMessage('go'); — the console shows:",
+    "options": [
+      "got go — terminate() only pauses the worker until the next message",
+      "got go, then the process hangs because a terminated worker cannot exit",
+      "An error thrown synchronously by the postMessage line itself",
+      "Nothing from onmessage — terminate() stops the worker thread immediately, so the later postMessage is never answered"
+    ],
+    "correctIndex": 3,
+    "explanation": "worker.terminate() kills the worker thread outright: no further messages are processed and its onmessage/postMessage pair goes silent, so the 'got' line never prints. Graceful shutdown would require the worker to reply to a stop message before termination.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "console.log(Bun.semver.satisfies('1.2.3', '^1.0.0'), Bun.semver.satisfies('2.0.0', '^1.0.0')); — prints:",
+    "options": [
+      "true false — 1.2.3 is within ^1.0.0 (>=1.0.0 <2.0.0), while 2.0.0 crosses the major boundary the caret range forbids",
+      "true true — ^1.0.0 means '1.x or newer' with no upper bound",
+      "false false — satisfies() expects (range, version) argument order",
+      "1.2.3 2.0.0 — satisfies returns the matched version string"
+    ],
+    "correctIndex": 0,
+    "explanation": "A caret range ^1.0.0 admits any version from 1.0.0 up to (but not including) 2.0.0, so 1.2.3 satisfies it and 2.0.0 does not, and Bun.semver.satisfies returns plain booleans in (version, range) order. It is the same range logic package managers use for dependency resolution.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Bun.build({ entrypoints: ['./src/deep/index.ts'], root: './src', outdir: './out' }) emits the bundle at:",
+    "options": [
+      "./out/index.js — root makes Bun.build flatten entrypoints to their file names",
+      "./out/deep/index.js — output paths are computed relative to root ('./src'), so src/ is stripped and deep/ survives",
+      "./out/src/deep/index.js — root is prepended to the output path",
+      "./src/deep/index.js — root replaces outdir as the destination"
+    ],
+    "correctIndex": 1,
+    "explanation": "root sets the base directory output paths are relativised against: with root './src', the entrypoint ./src/deep/index.ts lands at out/deep/index.js. Without it, Bun would use the entrypoints' common ancestor — here the same './src', but for multiple entrypoints spread across directories root gives you explicit control over that mapping.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "NODE_ENV=production in the shell (MODE unset there). .env has MODE=base, .env.production has MODE=prod and .env.production.local has MODE=prod-local. Under bun run, process.env.MODE is:",
+    "options": [
+      "base — .env always loads last and wins over environment-specific files",
+      "prod — .env.<NODE_ENV> outranks .env.<NODE_ENV>.local",
+      "prod-local — .env.production.local is the most specific file and loads with the highest priority among .env files",
+      "undefined — MODE must be exported in the shell to be read at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Files load from least to most specific and later values replace earlier ones, so .env.production.local wins with 'prod-local' when NODE_ENV=production and the shell provides no MODE. Any MODE already in the real environment would beat all four files, but here the shell leaves it unset.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "main.ts does await Bun.file('./data.txt').text() at startup. You bun build --compile ./main.ts --outfile app, copy only app to a fresh machine, and run it. Startup:",
+    "options": [
+      "Prints data.txt's contents — --compile embeds every file in the project directory automatically",
+      "Prints an empty string and continues normally, because text() on a missing BunFile resolves '' rather than throwing",
+      "Fails at build time: --compile refuses entrypoints that read files from disk paths",
+      "The awaited .text() rejects (ENOENT from the missing path) at startup — the file was never embedded, only the bundled code was"
+    ],
+    "correctIndex": 3,
+    "explanation": "A compiled executable embeds the JS bundle (plus assets imported through the module graph), not arbitrary files the program opens by path at runtime. Copying only the binary to a machine without data.txt leaves that BunFile pointing at a nonexistent path, and because BunFile creation is lazy the failure surfaces when the awaited .text() read hits ENOENT. The intended fix is to import the asset into the bundle or ship the file alongside the binary.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "deployment",
+      "filesystem"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "Server websocket handler calls ws.close(1000, 'bye'). The browser client's close event observes:",
+    "options": [
+      "code 1000 with reason 'bye' — close(code, reason) delivers exactly those values to the peer's close event",
+      "code 1006 (abnormal closure) with empty reason — custom codes are stripped by Bun",
+      "No close event: the client socket stays open until its own idle timeout",
+      "code 1000 with reason 'bye', but only if the client first sends a ping"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws.close(code, reason) initiates the WebSocket closing handshake carrying the given code and reason; the browser peer's close event surfaces code 1000 and reason 'bye'. Calling close() with no arguments defaults that code to 1000 with an empty reason.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
     ]
   }
 ];

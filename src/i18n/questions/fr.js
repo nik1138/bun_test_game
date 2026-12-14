@@ -8533,5 +8533,6805 @@ export const questions = [
     "topics": [
       "websockets"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Que renvoie `Bun.nanoseconds()`, et à quoi sert-il ?",
+    "options": [
+      "Un horodatage monotone en nanosecondes pour mesurer le temps écoulé sans sauts de l'horloge",
+      "Une chaîne Date d'horloge murale en millisecondes",
+      "Une valeur de départ aléatoire pour Math.random()",
+      "L'époque Unix actuelle en secondes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.nanoseconds() lit une horloge monotone, donc les différences entre deux appels mesurent le temps écoulé de façon fiable même si l'horloge système est ajustée.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "Que fait `Bun.deepEquals(a, b)` différemment d'une comparaison manuscrite avec JSON.stringify ?",
+    "options": [
+      "Il compare uniquement l'identité des objets avec ===",
+      "Il effectue un contrôle rapide d'égalité profonde structurelle, en traitant les valeurs comme NaN comme égales à elles-mêmes",
+      "Il sérialise les deux valeurs et compare les chaînes, ordre des clés inclus",
+      "Il renvoie toujours false pour les objets imbriqués"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.deepEquals compare la structure directement et gère des cas comme NaN qu'une comparaison naïve avec === ou par stringify fausse.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "Que donne `Bun.peek(promise)` sans attendre une nouvelle chaîne de promesses ?",
+    "options": [
+      "Une version annulée de la promesse",
+      "Un rejet levé de façon synchrone pour toute entrée",
+      "La valeur résolue si la promesse s'est déjà réalisée, ou la promesse elle-même si elle est encore en attente",
+      "Uniquement des entrées sous forme de chaînes converties en UTF-16"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.peek déplie sur place une promesse déjà établie ; pour une promesse en attente, il la renvoie telle quelle afin que les appelants puissent toujours l'attendre.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Que fait `Bun.resolveSync(specifier, parent)` ?",
+    "options": [
+      "Il télécharge le paquet depuis le registre npm",
+      "Il transpile le module et renvoie son code",
+      "Il supprime une entrée obsolète du cache de modules",
+      "Il résout de façon synchrone un spécifieur de module en un chemin de fichier absolu, comme le résolveur utilisé par bun run"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.resolveSync expose la résolution de modules propre à Bun : donnez-lui un spécifieur et un chemin parent et il renvoie l'endroit d'où ce module serait chargé.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Quel identifiant de build `Bun.revision` expose-t-il ?",
+    "options": [
+      "Le court hachage de commit Git du build de Bun en cours d'exécution",
+      "Le numéro de version sémantique de votre projet",
+      "La révision du noyau du système d'exploitation",
+      "La révision du script en cours d'exécution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.revision identifie le build source exact, ce qui est utile dans les rapports de bogues aux côtés de Bun.version.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Sous Bun, que pointe `process.execPath` lorsque vous exécutez `bun run app.ts` ?",
+    "options": [
+      "Le fichier d'entrée app.ts",
+      "Le binaire Bun lui-même, et non le fichier app.ts",
+      "Le binaire node que Bun a téléchargé",
+      "Le répertoire de travail actuel"
+    ],
+    "correctIndex": 1,
+    "explanation": "process.execPath est l'exécutable qui exécute réellement le code, donc sous Bun il s'agit du chemin du binaire bun.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "Quelle affirmation sur le global `Bun` est correcte ?",
+    "options": [
+      "C'est un global ECMAScript standard que chaque moteur fournit",
+      "Il est injecté par Vite dans chaque bundle navigateur",
+      "Il est fourni par le runtime Bun et n'est pas disponible dans une page navigateur ordinaire",
+      "Il n'est disponible que dans bun:test"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les API Bun.* existent parce que le runtime Bun les y place ; le code destiné au navigateur qui référence Bun a besoin d'une garde ou d'une autre cible.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Que pouvez-vous faire avec `Bun.stdin` dans un outil en ligne de commande ?",
+    "options": [
+      "Écrire des données dans le terminal comme stderr",
+      "Relire le fichier du script depuis le disque",
+      "Lancer un processus enfant",
+      "Lire l'entrée standard canalisée sous forme de texte, d'octets ou de flux"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.stdin expose l'entrée standard pour les outils en ligne de commande, par exemple `await Bun.stdin.text()` lorsque l'entrée est canalisée.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Pourquoi Bun expose-t-il à la fois `globalThis.Bun` et un identifiant nu `Bun` dans les modules ?",
+    "options": [
+      "Ils désignent le même objet global fourni par le runtime",
+      "Ce sont deux objets différents qui doivent être maintenus en synchronisation",
+      "globalThis.Bun est un simple substitut vide dans les modules",
+      "L'identifiant nu Bun n'existe que dans CommonJS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun installe un seul objet global accessible comme globalThis.Bun et comme la liaison nue Bun dans le code exécuté par Bun.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Que vaut `Object.hasOwn(Bun, 'version')` sous bun run ?",
+    "options": [
+      "false, parce que version ne vit que sur le prototype",
+      "true",
+      "Il lève une TypeError",
+      "true uniquement dans bun:test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.version est une propriété propre du global Bun, donc Object.hasOwn rapporte true.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Que dit l'extension de fichier `.mts` au chargeur de Bun à propos d'un fichier TypeScript ?",
+    "options": [
+      "Le traiter comme un module ES indépendamment du \"type\" de package.json",
+      "Le transpiler toujours en CommonJS",
+      "Vérifier ses types avant de l'exécuter",
+      "Le rejeter sauf si tsconfig autorise l'ESM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les extensions .mts/.cts forcent le format de module dans le transpiler, à l'image des conventions de TypeScript et de Node.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Que dit l'extension de fichier `.cts` au chargeur de Bun ?",
+    "options": [
+      "Le traiter comme un module ES",
+      "Le traiter comme un module CommonJS",
+      "Retirer le JSX avant la transpilation",
+      "L'exécuter uniquement dans bun:test"
+    ],
+    "correctIndex": 1,
+    "explanation": "De même que .mts force l'ESM, .cts force la transpilation CommonJS pour ce fichier.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Que devient au runtime une clause `implements` de TypeScript sur une classe ?",
+    "options": [
+      "Elle génère un contrôle d'interface au runtime dans le constructeur",
+      "Elle lève une erreur si une méthode requise manque",
+      "Elle est entièrement effacée ; la classe s'exécute simplement",
+      "Elle convertit la classe en interface"
+    ],
+    "correctIndex": 2,
+    "explanation": "implements n'est qu'une information au niveau des types, donc le transpiler de Bun la supprime et aucun contrôle au runtime ne subsiste.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "En quoi un champ avec le mot-clé `private` diffère-t-il au runtime d'un champ `#private` sous Bun ?",
+    "options": [
+      "Les deux créent des champs inaccessibles",
+      "Les champs `private` sont supprimés de l'instance",
+      "`#field` est effacé et `private` est appliqué",
+      "`private` est effacé (c'est toujours une propriété ordinaire) ; `#field` est une vraie confidentialité au runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Seuls les champs préfixés par # bénéficient d'une confidentialité appliquée par le moteur ; les modificateurs d'accessibilité de TypeScript n'existent que dans les types.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Quel est l'effet au runtime d'un modificateur `readonly` sur une propriété de classe ou un tableau ?",
+    "options": [
+      "Aucun ; la valeur reste mutable en JavaScript",
+      "Il gèle l'objet avec Object.freeze",
+      "Il fait lever les assignations au runtime",
+      "Il convertit le tableau en Uint8Array"
+    ],
+    "correctIndex": 0,
+    "explanation": "readonly est un contrat au moment de la compilation que Bun efface, donc la mutabilité JavaScript ordinaire s'applique.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Que fait au runtime une assertion d'assignation définie `let x!: number` ?",
+    "options": [
+      "Elle assigne undefined à x immédiatement",
+      "Rien ; elle dit seulement au vérificateur de types que x sera assigné avant usage",
+      "Elle déclare x comme global",
+      "Elle lève une erreur jusqu'à la première assignation de x"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'assertion ! est une syntaxe uniquement typée qui disparaît pendant la transpilation.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "Pourquoi les fonctions fléchées génériques dans les fichiers .tsx doivent-elles généralement écrire `<T,>` plutôt que `<T>` ?",
+    "options": [
+      "Bun rejette les génériques sans virgule finale partout",
+      "La virgule active l'instanciation générique au runtime",
+      "`<T>` serait analysé comme le début d'un élément JSX ; la virgule finale force une lecture en paramètres de type",
+      "C'est une règle de style uniquement pour les fichiers .ts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dans les fichiers capables de JSX, `<T>` ressemble à une balise, donc `<T,>` lève l'ambiguïté sur une liste de paramètres génériques.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Que devient une liste de surcharges de fonction (plusieurs signatures, une implémentation) sous Bun ?",
+    "options": [
+      "Toutes les signatures deviennent des validateurs au runtime",
+      "Appeler avec un type hors surcharge lève une erreur",
+      "Les surcharges sont conservées comme des commentaires qui s'exécutent",
+      "Seule l'implémentation survit ; les signatures de surcharge sont effacées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les signatures de surcharge sont des types, donc la sortie transpilée ne conserve que l'unique fonction d'implémentation.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Que fait Bun au runtime d'un import uniquement typé comme `import type { User } from './types'` ?",
+    "options": [
+      "Il efface l'import entièrement ; aucun module n'est chargé pour lui",
+      "Il charge le module et expose User comme valeur",
+      "Il convertit User en classe",
+      "Il lève une erreur sauf si types.ts a aussi un export au runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "import type est garanti effaçable, donc Bun le supprime et maintient les fichiers 'types' sans effets de bord.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Un collègue veut une validation au runtime à partir d'une interface TypeScript utilisée avec une analyse de style zod dans Bun. Qu'est-ce qui est vrai ?",
+    "options": [
+      "Bun transforme automatiquement les interfaces en validateurs",
+      "Les interfaces disparaissent au runtime, donc la validation a besoin d'une vraie bibliothèque de schémas au runtime",
+      "Le transpiler émet des contrôles de schéma JSON",
+      "La validation de process.env s'active pour les interfaces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parce que Bun efface les interfaces, les contrôles au runtime doivent venir d'une bibliothèque ou d'un code manuscrit, et non de la déclaration de type.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Que fait `test.each` dans bun:test ?",
+    "options": [
+      "Il exécute le même corps de test une fois par ligne de cas, avec chaque ligne comme arguments",
+      "Il ignore un test sur deux dans le fichier",
+      "Il exécute les tests en parallèle dans des processus séparés",
+      "Il répète un test en échec jusqu'à ce qu'il passe"
+    ],
+    "correctIndex": 0,
+    "explanation": "test.each déplie un tableau d'entrées en cas de test individuels nommés sous une seule définition.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "Que fait le modificateur `.not` sur une chaîne expect ?",
+    "options": [
+      "Il ignore le test lorsque l'assertion échoue",
+      "Il inverse l'assertion qui le suit",
+      "Il nie uniquement le nom du test",
+      "Il force le test à s'exécuter deux fois"
+    ],
+    "correctIndex": 1,
+    "explanation": "expect(x).not.toBe(y) affirme que x n'est pas égal à y en inversant le matcher suivant.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "Que font `expect(promise).resolves` et `.rejects` dans bun:test ?",
+    "options": [
+      "Ils convertissent la promesse en valeur synchrone",
+      "Ils réessayent la promesse jusqu'à ce qu'elle s'établisse",
+      "Ils déplient la promesse et appliquent le matcher suivant à sa valeur réalisée ou à son motif de rejet",
+      "Ils marquent le test comme concurrent"
+    ],
+    "correctIndex": 2,
+    "explanation": "resolves/rejects permettent aux assertions asynchrones de se lire comme des assertions synchrones sur le résultat établi.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Une fois par quoi `beforeAll` s'exécute-t-il dans bun:test ?",
+    "options": [
+      "Avant chaque test individuel",
+      "Une fois par processus de fichier de test, et jamais plus",
+      "Après tous les tests, en nettoyage uniquement",
+      "Une fois avant le premier test de son bloc describe ou du fichier"
+    ],
+    "correctIndex": 3,
+    "explanation": "beforeAll est une préparation au niveau de la suite ; la remise à zéro par test appartient à beforeEach.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Que voit `afterEach` dans bun:test lorsqu'il est déclaré dans un describe imbriqué ?",
+    "options": [
+      "Il enveloppe chaque test de ce describe et de ses describes imbriqués",
+      "Il n'enveloppe que les tests déclarés après lui dans le fichier",
+      "Il s'exécute une fois après tout le fichier",
+      "Il remplace entièrement beforeEach"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les hooks suivent l'imbrication des describes : les hooks internes s'appliquent aux tests de leur sous-arbre.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Comment un nom de snapshot est-il choisi lorsque vous appelez toMatchSnapshot() sans arguments dans bun:test ?",
+    "options": [
+      "Il utilise un UUID aléatoire à chaque exécution",
+      "Bun dérive un nom stable du contexte du test et de l'assertion",
+      "Vous devez passer un nom sinon il lève une erreur",
+      "Il utilise l'horodatage actuel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les snapshots nommés automatiquement sont indexés par leur site d'appel, afin que les exécutions ultérieures retrouvent et comparent le snapshot stocké.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "Que fait `mockReturnValue(v)` sur un mock bun:test ?",
+    "options": [
+      "Il fait lever v par le mock",
+      "Il enregistre v comme premier argument d'appel",
+      "Il fait renvoyer v par chaque appel ultérieur, sauf remplacement",
+      "Il crée une nouvelle fonction mock"
+    ],
+    "correctIndex": 2,
+    "explanation": "mockReturnValue définit la valeur de retour par défaut pour les appels à ce mock.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "Que préserve `spyOn(obj, 'method')` qu'une simple assignation de mock ne préserve pas ?",
+    "options": [
+      "Il remplace toujours la méthode par un no-op",
+      "Il gèle l'objet",
+      "Il retire la méthode du prototype",
+      "Par défaut, l'espion appelle l'implémentation d'origine"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les espions enveloppent la vraie méthode et enregistrent les appels tout en l'exécutant, sauf si vous changez l'implémentation.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "À quoi `--test-name-pattern` (CLI) se compare-t-il dans bun:test ?",
+    "options": [
+      "Au nom complet du test, préfixes describe inclus",
+      "Uniquement au nom du fichier",
+      "Uniquement aux corps des tests, pas aux noms",
+      "Aux numéros de ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le filtrage se fait par nom de test, donc les noms de groupes describe font partie de ce qui peut correspondre.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Pourquoi `expect(fn).toHaveBeenCalledWith(42)` ne tient-il pas compte des appels antérieurs supplémentaires avec d'autres arguments ?",
+    "options": [
+      "Il exige que le tout premier appel corresponde",
+      "Il passe si un appel enregistré correspond à ces arguments",
+      "Il ne fonctionne que juste après un seul appel",
+      "Il ne compare qu'au dernier appel"
+    ],
+    "correctIndex": 1,
+    "explanation": "toHaveBeenCalledWith parcourt l'historique des appels à la recherche d'une invocation correspondante.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Par rapport à quoi Bun résout-il les fichiers `.env` — le fichier d'entrée ou le répertoire de travail actuel ?",
+    "options": [
+      "Le répertoire de travail actuel lorsque le processus démarre",
+      "Le répertoire du fichier d'entrée",
+      "Le répertoire contenant package.json, toujours",
+      "Le répertoire personnel de l'utilisateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers d'environnement sont chargés depuis le répertoire de travail au démarrage, donc lancer depuis un sous-répertoire change les fichiers trouvés.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Quel type chaque valeur de process.env a-t-elle sous Bun ?",
+    "options": [
+      "Number pour les valeurs à apparence numérique",
+      "Toujours une chaîne (ou undefined lorsqu'elle est absente)",
+      "Boolean pour le texte true/false",
+      "Le type écrit dans le fichier .env"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les variables d'environnement sont des chaînes ; le texte numérique comme PORT=3000 doit être analysé par votre code.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque le code assigne un nombre à process.env.X dans Bun ?",
+    "options": [
+      "Il reste un nombre dans process.env",
+      "Il lève une TypeError",
+      "Il est converti en sa forme chaîne à la relecture",
+      "Il est silencieusement abandonné"
+    ],
+    "correctIndex": 2,
+    "explanation": "process.env convertit les valeurs assignées en chaînes, donc process.env.X se relit comme '42', et non 42.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Que fait la suppression d'une clé avec `delete process.env.X` ?",
+    "options": [
+      "Elle la définit à la chaîne 'undefined'",
+      "Elle la définit à une chaîne vide",
+      "Elle n'affecte que Bun.env, pas process.env",
+      "Elle retire la variable afin que les lectures donnent undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "delete retire l'entrée entièrement, ce qui se lit comme undefined.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Comment les lignes vides et les lignes commençant par # sont-elles traitées dans un fichier .env de Bun ?",
+    "options": [
+      "Ignorées : ce ne sont pas des variables",
+      "Stockées comme clés '' et '#'",
+      "Traitées comme des erreurs de syntaxe",
+      "Analysées comme des valeurs de chaîne vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les commentaires et les lignes vides sont ignorés par l'analyseur de style dotenv.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Que fait le préfixe `export ` sur une ligne .env ?",
+    "options": [
+      "Il exporte la variable uniquement vers les shells enfants",
+      "Il est accepté et ignoré ; la variable est tout de même chargée",
+      "Il fait de la ligne une erreur de syntaxe au runtime",
+      "Il marque la valeur comme un secret"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les lignes de style shell `export KEY=val` sont acceptées par l'analyseur et se comportent comme KEY=val ordinaire.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Que se passe-t-il avec une clé dupliquée dans le même fichier .env ?",
+    "options": [
+      "Bun lève une erreur de clé dupliquée",
+      "La première ligne gagne et les lignes suivantes sont ignorées",
+      "La ligne suivante gagne",
+      "Les deux valeurs sont concaténées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lorsqu'une clé se répète dans un fichier, la dernière assignation écrase les précédentes.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Pourquoi Bun cherche-t-il les fichiers .env selon des noms spécifiques à NODE_ENV ?",
+    "options": [
+      "Pour chiffrer automatiquement les secrets de production",
+      "Parce qu'un seul fichier .env peut exister par projet",
+      "Pour ne pas charger .env en production",
+      "Pour que la configuration dev/test/prod reste dans des modèles distincts versionnés plutôt que dans un seul fichier écrasé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les noms en couches permettent aux environnements de remplacer les valeurs par défaut partagées sans modifier le même fichier.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Quel est le risque de journaliser tout l'objet process.env au démarrage ?",
+    "options": [
+      "Il peut fuiter des secrets tels que les jetons injectés par la plateforme",
+      "Il ralentit le démarrage de façon mesurable",
+      "Il mute l'environnement",
+      "Il désactive le chargeur .env"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les plateformes injectent des identifiants via les variables d'environnement, donc vider process.env dans les journaux les fuit couramment.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Comment Bun traite-t-il les valeurs entre guillemets simples dans .env, par ex. Q='a\\nb' ?",
+    "options": [
+      "Les séquences d'échappement sont développées comme avec les guillemets doubles",
+      "Les guillemets sont retirés et le contenu reste littéral (aucun développement des échappements)",
+      "Les guillemets simples font partie de la valeur",
+      "La ligne est rejetée comme invalide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs dotenv entre guillemets simples sont littérales ; le développement est un comportement des guillemets doubles (et sans guillemets).",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Que prolonge `BunFile` dans le modèle de plateforme web ?",
+    "options": [
+      "L'interface Blob, en ajoutant un chemin et des méthodes sensibles au système de fichiers",
+      "La classe Buffer de Node",
+      "ReadableStream directement",
+      "Un élément d'entrée File du DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "BunFile s'appuie sur Blob, donc size/type/slice se comportent comme Blob tandis que les lectures atteignent le système de fichiers.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Que renvoie `await Bun.file(path).arrayBuffer()` ?",
+    "options": [
+      "Une chaîne de texte décodé",
+      "Un ArrayBuffer contenant les octets du fichier",
+      "Un ReadableStream de morceaux",
+      "Le nombre d'octets du fichier"
+    ],
+    "correctIndex": 1,
+    "explanation": "arrayBuffer() charge tout le fichier en binaire, en complément de text() et stream().",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Que renvoie `BunFile.bytes()` (là où il est disponible) que text() ne renvoie pas ?",
+    "options": [
+      "Une chaîne base64",
+      "Du texte décodé avec des caractères de remplacement",
+      "Les octets bruts sous forme de Uint8Array sans décodage",
+      "Uniquement le nombre d'octets"
+    ],
+    "correctIndex": 2,
+    "explanation": "bytes() expose des données Uint8Array non décodées, en évitant le remplacement UTF-8 des séquences invalides.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "Que fait `await Bun.file('bad.json').json()` lorsque le fichier contient un JSON invalide ?",
+    "options": [
+      "Il se résout à null",
+      "Il se résout au texte brut",
+      "Il renvoie un objet vide",
+      "La promesse rejette / lève une erreur d'analyse"
+    ],
+    "correctIndex": 3,
+    "explanation": "json() analyse après la lecture, donc un contenu mal formé remonte comme une erreur d'analyse levée.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Que fait text() avec des octets qui ne sont pas un UTF-8 valide ?",
+    "options": [
+      "Il les décode avec des caractères de remplacement (U+FFFD) dans la chaîne résultante",
+      "Il lève une TypeError",
+      "Il renvoie les octets bruts comme chaîne",
+      "Il détecte l'encodage automatiquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le décodage de texte suit le standard web : les séquences invalides deviennent des caractères de remplacement plutôt que des erreurs.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Que renvoie `Bun.write(destination, data)` ?",
+    "options": [
+      "Une promesse se résolvant à true",
+      "Une promesse se résolvant au nombre d'octets écrits",
+      "La chaîne du chemin de destination",
+      "Un BunFile pour le nouveau fichier"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun.write se résout avec le nombre d'octets, ce qui est pratique pour la journalisation et la progression.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Que se passe-t-il par défaut lorsque Bun.write cible un chemin dans un répertoire inexistant ?",
+    "options": [
+      "Il lève ENOENT",
+      "Il écrit à la place dans le répertoire actuel",
+      "Les dossiers parents sont créés automatiquement",
+      "Il attend que le dossier existe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.write crée les répertoires parents, donc les chemins de sortie imbriqués fonctionnent sans mkdir manuel.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "À quoi sert `FileSink.flush()` sur un écrivain BunFile ?",
+    "options": [
+      "Fermer le fichier immédiatement",
+      "Relire le fichier en mémoire",
+      "Tronquer le fichier à zéro",
+      "Pousser les écritures mises en tampon sur le disque sans terminer l'écrivain"
+    ],
+    "correctIndex": 3,
+    "explanation": "flush() rend les données écrites durables tout en gardant l'écrivain ouvert pour d'autres écritures.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Quand passeriez-vous un BunFile comme corps d'envoi de fetch() plutôt que de le lire d'abord en mémoire ?",
+    "options": [
+      "Pour diffuser le fichier depuis le disque comme corps de la requête sans tout charger",
+      "Jamais ; fetch ne peut pas accepter un BunFile",
+      "Uniquement pour les fichiers de moins de 1 KB",
+      "Uniquement lorsque le serveur tourne sur la même machine"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un BunFile est un Blob, donc fetch l'envoie directement depuis le disque, en évitant une copie en mémoire.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Que rapporte la propriété `type` d'un BunFile pour un fichier `.html` ?",
+    "options": [
+      "Toujours application/octet-stream",
+      "Un type MIME dérivé de l'extension, tel que text/html",
+      "L'heure de dernière modification du fichier",
+      "Sa taille en octets"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le type est deviné depuis l'extension (ou remplacé par le deuxième argument d'options).",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Que renvoie `Bun.spawnSync(argv, opts)` de façon synchrone que Bun.spawn ne donne qu'asynchroniquement ?",
+    "options": [
+      "L'objet de résultat terminé avec stdout/stderr/exitCode immédiatement",
+      "Une promesse pour le code de sortie",
+      "Uniquement un pid, rien d'autre",
+      "Un ReadableStream"
+    ],
+    "correctIndex": 0,
+    "explanation": "spawnSync bloque et renvoie le résultat complet (des Buffers plus exitCode), en échangeant la réactivité contre la simplicité.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Que fait l'option `cwd` sur une commande Bun.$ ?",
+    "options": [
+      "Elle change le répertoire d'installation du shell",
+      "Elle exécute cette commande avec le répertoire donné comme répertoire de travail",
+      "Elle définit l'endroit d'où Bun charge .env",
+      "Elle change le répertoire du processus parent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le cwd par commande s'enchaîne sur l'appel du shell comme le fait .env(), sans affecter le parent.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Quels types les options stdio de Bun.spawn peuvent-elles prendre pour un flux enfant ?",
+    "options": [
+      "Uniquement 'pipe' et 'inherit'",
+      "Uniquement des chemins de fichiers",
+      "'pipe', 'inherit', 'ignore', un numéro de descripteur de fichier, ou un BunFile",
+      "Uniquement des flux, jamais inherit"
+    ],
+    "correctIndex": 2,
+    "explanation": "spawn accepte pipe/inherit/ignore plus des descripteurs et des fichiers, à l'image de la façon dont la sortie peut être redirigée.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Que change `.quiet()` sur une commande Bun.$ ?",
+    "options": [
+      "Il supprime entièrement la sortie standard de la commande",
+      "Il exécute la commande en arrière-plan",
+      "Il abandonne le code de sortie",
+      "Il cesse d'afficher la commande en écho au terminal (stderr reste silencieux sur la ligne de commande)"
+    ],
+    "correctIndex": 3,
+    "explanation": "quiet() fait taire l'écho de commande de Bun ; la commande s'exécute toujours et sa sortie est toujours capturée.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "Comment l'interpolation de Bun.$ traite-t-elle une chaîne contenant des espaces, comme `echo ${'a b'}` ?",
+    "options": [
+      "Elle est échappée pour le shell comme un seul argument \"a b\"",
+      "Elle est découpée en deux arguments a et b",
+      "Elle est rejetée comme dangereuse",
+      "Elle est transmise brute"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'interpolation par modèle étiqueté échappe les valeurs, donc 'a b' reste un seul argument — contrairement au texte brut du modèle.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Que fait `proc.kill(signal)` lorsqu'il est appelé sans argument de signal dans Bun.spawn ?",
+    "options": [
+      "Il envoie SIGKILL immédiatement",
+      "Il envoie le signal de terminaison par défaut (SIGTERM sur POSIX)",
+      "Il ne fait rien tant que exited n'est pas attendu",
+      "Il ne fonctionne que sous Windows"
+    ],
+    "correctIndex": 1,
+    "explanation": "kill() vaut par défaut SIGTERM, donnant à l'enfant une chance de s'arrêter proprement.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "À quoi `proc.exited` se résout-il après la fin d'un processus lancé ?",
+    "options": [
+      "À sa sortie standard sous forme de texte",
+      "À true lorsqu'il se termine",
+      "À son code de sortie",
+      "À un numéro pid"
+    ],
+    "correctIndex": 2,
+    "explanation": "exited est une promesse pour le code de sortie numérique de l'enfant.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Que contrôle l'option `env` sur Bun.spawn ?",
+    "options": [
+      "Uniquement les variables commençant par BUN_",
+      "L'environnement du processus parent ensuite",
+      "Les variables pour le prochain appel spawn globalement",
+      "Les variables d'environnement du processus enfant, fusionnées par défaut sur celles du parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "env de spawn remplace/augmente l'environnement de l'enfant sans muter celui du parent.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Que renvoie `Bun.$` lorsque vous attendez une commande SANS .nothrow() et qu'elle sort avec un code non nul ?",
+    "options": [
+      "Il lève une ShellError portant exitCode/stdout/stderr",
+      "Il se résout avec exitCode défini",
+      "Il se résout à undefined en silence",
+      "Il réessaie la commande une fois"
+    ],
+    "correctIndex": 0,
+    "explanation": "Attendre une commande en échec lève par défaut ; .nothrow() choisit à la place d'inspecter le résultat.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Que fait `await $`echo hi`.text()` avec les sauts de ligne finaux ?",
+    "options": [
+      "Il les rogne à \"hi\" automatiquement",
+      "Il renvoie \"hi\\n\" — le saut de ligne est conservé",
+      "Il renvoie un Buffer",
+      "Il renvoie 'hi\\n' plus le code de sortie"
+    ],
+    "correctIndex": 1,
+    "explanation": "text() renvoie la sortie standard brute comme chaîne, saut de ligne inclus ; le rognage vous appartient.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Que sélectionne l'option `{ type: 'module' }` sur `new Worker(url, ...)` ?",
+    "options": [
+      "Elle charge le worker comme module ES, pour que les imports/exports y fonctionnent",
+      "Elle exécute le worker dans le thread principal",
+      "Elle active uniquement le transfert d'ArrayBuffers",
+      "Elle fait du worker un service worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les workers modules analysent l'entrée comme ESM ; le mode classique par défaut n'a pas d'instructions import/export.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsqu'un handler de Worker lève une erreur et que le worker a un handler `error` du côté principal ?",
+    "options": [
+      "Le thread principal l'ignore toujours en silence",
+      "L'événement/rapport d'erreur du worker côté thread principal la reçoit, et le worker peut continuer ou mourir selon la défaillance",
+      "Tout le processus sort avec cette erreur",
+      "Bun retombe sur l'exécution du code dans le thread principal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs de worker sont rapportées au créateur via des événements d'erreur plutôt que de planter le parent par défaut.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Que garantit le clonage structuré pour un objet non transférable posté à un Worker ?",
+    "options": [
+      "Les deux côtés partagent la même référence d'objet",
+      "L'objet est sérialisé en texte JSON",
+      "Le worker reçoit une copie indépendante ; les mutations ultérieures d'un côté sont invisibles pour l'autre",
+      "Les fonctions sont reconstruites de l'autre côté"
+    ],
+    "correctIndex": 2,
+    "explanation": "postMessage clone les données, donc les références divergent après l'envoi sauf transfert.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "À quoi sert `reader.releaseLock()` sur un lecteur ReadableStream ?",
+    "options": [
+      "Il ferme le flux",
+      "Il annule les lectures en attente avec une erreur",
+      "Il vide les morceaux tamponnés sur le disque",
+      "Il déverrouille le flux afin qu'un autre lecteur (ou pipeTo) puisse le verrouiller à nouveau"
+    ],
+    "correctIndex": 3,
+    "explanation": "Relâcher le verrou libère le flux pour un nouveau consommateur après une lecture partielle.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Que fait l'annulation d'un lecteur ReadableStream à la source ?",
+    "options": [
+      "Elle signale à la source sous-jacente de s'arrêter, et les lectures en attente/futures se résolvent à done",
+      "Elle lève une erreur dans l'écrivain",
+      "Elle met en pause mais continue de tirer",
+      "Elle convertit le flux en chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "cancel() démonte la production ; les lectures suivantes rapportent done: true.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Que fait le rappel transform d'un TransformStream avec chaque morceau ?",
+    "options": [
+      "Il doit renvoyer exactement un morceau par entrée",
+      "Il peut pousser zéro, un ou plusieurs morceaux vers le côté inscriptible via le contrôleur",
+      "Il écrit les morceaux directement sur stdout",
+      "Il termine le flux après chaque morceau"
+    ],
+    "correctIndex": 1,
+    "explanation": "TransformStream est une étape de tuyau programmable : mettez en file autant de sorties qu'il est judicieux par entrée.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Que donne `new Response(stream).body` dans Bun ?",
+    "options": [
+      "Le texte complet déjà chargé",
+      "Un BunFile sur le disque",
+      "Un ReadableStream que vous pouvez lire morceau par morceau ou transmettre",
+      "Uniquement les en-têtes de la réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les corps de réponse sont des flux, ce qui permet des lectures en flux et des chaînes pipeThrough/pipeTo.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Pourquoi préférer `for await...of` aux boucles manuelles reader.read() pour un flux de fichier ?",
+    "options": [
+      "Il charge entièrement le fichier d'abord",
+      "Il est plus rapide car il évite le découpage en morceaux",
+      "Il désactive la contre-pression",
+      "Il abstrait la gestion lock/read/done et relâche le lecteur lorsque la boucle se termine ou se rompt"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'itérateur asynchrone gère le verrouillage et le nettoyage, y compris une rupture précoce via return().",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Que fait l'envoi d'un message avec une liste de transfert à un ArrayBuffer transféré du côté expéditeur ?",
+    "options": [
+      "Il le neutralise : byteLength devient 0 du côté expéditeur tandis que le récepteur possède les données",
+      "Il le copie et garde l'original intact",
+      "Il ne transfère que lorsque byteLength est 0",
+      "Il le convertit en Uint8Array"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le transfert déplace la propriété ; le handle de l'expéditeur est détaché (longueur 0).",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Quand un Worker est-il préférable à async/await dans le thread principal pour un travail lourd en CPU ?",
+    "options": [
+      "Pour toute lecture de fichier",
+      "Lorsque le travail bloquerait la boucle d'événements, par ex. une analyse ou une compression lourde",
+      "Pour des requêtes de base de données séquentielles",
+      "Chaque fois que vous utilisez des imports ESM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les workers tournent sur leur propre thread, donc un calcul bloquant ne bloque pas les E/S du thread principal.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Que fait `bun install --dry-run` ?",
+    "options": [
+      "Il rapporte ce qui serait installé/modifié sans modifier node_modules ni le fichier de verrouillage",
+      "Il installe sans les scripts de cycle de vie",
+      "Il exécute les installations dans une copie bac à sable",
+      "Il supprime d'abord node_modules"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'exécution à blanc prévisualise le plan d'installation afin que la CI puisse inspecter les changements en toute sécurité.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Que contrôle le `backend` d'installation (hardlink/copyfile/clonefile/symlink) dans Bun ?",
+    "options": [
+      "Quels miroirs de registre sont utilisés",
+      "Comment les fichiers de paquets en cache sont matérialisés dans node_modules",
+      "Si le fichier de verrouillage est texte ou binaire",
+      "Le moteur JavaScript pour les scripts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le backend décide par ex. de la liaison dure depuis le cache global contre la copie, en échangeant espace disque contre isolation.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Que donne bunfig `[install] strategy = \"isolated\"` ?",
+    "options": [
+      "Une disposition plate élevée comme le défaut de npm",
+      "Ignorer entièrement le fichier de verrouillage",
+      "Une disposition isolée de style pnpm où chaque dépendant obtient sa propre vue de node_modules",
+      "Installer uniquement depuis les sources"
+    ],
+    "correctIndex": 2,
+    "explanation": "La stratégie isolée évite les dépendances fantômes en n'élevant pas tout à la racine.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "Que fait `bun pm cache rm` ?",
+    "options": [
+      "Il retire node_modules dans le projet",
+      "Il supprime le fichier de verrouillage",
+      "Il désinstalle les paquets globaux",
+      "Il vide le cache de paquets téléchargés de Bun"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vider le cache force de nouveaux téléchargements à la prochaine installation.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Que se passe-t-il sur `bun add ./vendor.tgz` ?",
+    "options": [
+      "Il installe le tarball local comme cette dépendance",
+      "Il publie le tarball sur un registre",
+      "Il l'extrait librement à la racine du projet",
+      "Il n'exécute que ses scripts de cycle de vie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les spécifications de tarball local s'installent comme les spécifications de registre, sourcées depuis le fichier.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Qu'enregistre `bun link` (dans un répertoire de paquet) ?",
+    "options": [
+      "Un lien symbolique dans le fichier hosts du système d'exploitation",
+      "Ce paquet afin que d'autres projets puissent en dépendre par nom via le registre de liens global",
+      "Un dépôt distant git pour le paquet",
+      "Un binaire à l'échelle du système"
+    ],
+    "correctIndex": 1,
+    "explanation": "bun link enregistre un paquet local nommé que `bun link <name>` peut ensuite consommer ailleurs.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Où vit par défaut le cache global de paquets de Bun (chemin typique) ?",
+    "options": [
+      "Dans le node_modules de chaque projet",
+      "Dans /usr/local/lib/node_modules",
+      "Sous ~/.bun/install/cache dans le répertoire personnel",
+      "Dans le répertoire temporaire du système d'exploitation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un cache partagé unique entre projets rend les installations ultérieures rapides et efficaces en disque.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "Que produit l'enregistrement d'une version comme `bun add react@18` dans package.json ?",
+    "options": [
+      "Exactement \"18\" sans caret ni patch",
+      "Une URL git vers le dépôt de React",
+      "\"latest\", résolu au moment de l'installation",
+      "Une plage caret pour la version 18.x résolue, par ex. \"^18.x.y\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Les spécifications de version se résolvent en une version concrète et sont enregistrées comme une plage semver dans les dépendances.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Pourquoi `--frozen-lockfile` échoue-t-il lorsque package.json gagne une dépendance mais pas le fichier de verrouillage ?",
+    "options": [
+      "Parce que les installations gelées doivent reproduire exactement le fichier de verrouillage et refusent de le mettre à jour",
+      "Parce que le mode gelé désactive l'accès réseau",
+      "Parce que les fichiers de verrouillage ne peuvent pas contenir de nouveaux paquets",
+      "Parce que les modifications de package.json sont ignorées en CI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les installations gelées traitent la divergence du fichier de verrouillage comme une erreur plutôt que de résoudre à nouveau en silence.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Que fait `bun install` dans un sous-répertoire de paquet d'espace de travail ?",
+    "options": [
+      "Il installe uniquement ce paquet isolément",
+      "Il installe tout l'espace de travail depuis le fichier de verrouillage racine",
+      "Il échoue : les installations doivent s'exécuter à la racine",
+      "Il crée un fichier de verrouillage séparé imbriqué"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les installations d'espace de travail sont pilotées par la racine, donc les sous-répertoires partagent le fichier de verrouillage racine.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "À quoi `Bun.build` se résout-il dans son objet de résultat en cas de succès ?",
+    "options": [
+      "Un objet avec `success: true`, `outputs` (des BunFiles) et `logs`",
+      "Juste la chaîne bundlée dans `code`",
+      "Un handle de serveur en cours d'exécution",
+      "Uniquement un code de sortie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le résultat porte les sorties que vous pouvez écrire, plus tous les journaux de build.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Que contrôle l'option `packages` ('bundle' contre 'external') de Bun.build ?",
+    "options": [
+      "Quelles cibles sont prises en charge",
+      "Si les paquets de node_modules sont bundlés ou laissés comme imports au runtime",
+      "Les permissions du fichier de sortie",
+      "Si des sourcemaps sont émis"
+    ],
+    "correctIndex": 1,
+    "explanation": "packages:'external' garde les dépendances externes en bloc plutôt que de les lister une par une.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Que contrôle `entryNaming` que le raccourci `naming` ne sépare pas ?",
+    "options": [
+      "Les permissions du fichier d'entrée",
+      "La balise de titre HTML",
+      "Comment les fichiers de sortie des points d'entrée sont nommés, indépendamment des chunks et des actifs",
+      "Quels chargeurs s'exécutent en premier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Imbriquer naming en motifs entry/chunk/asset donne un contrôle de sortie plus fin.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "À quoi servent `chunkNaming` et `assetNaming` dans Bun.build ?",
+    "options": [
+      "Des motifs pour les messages d'erreur",
+      "Les noms des points d'entrée en entrée",
+      "Les noms de classes CSS en sortie",
+      "Des motifs de noms de fichiers pour les chunks partagés et les fichiers d'actifs copiés respectivement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des motifs séparés permettent aux chunks partagés et aux actifs d'avoir des noms favorables au cache.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "Comment Bun.build traite-t-il un point d'entrée HTML tel que './index.html' ?",
+    "options": [
+      "Il bundle les scripts/styles liés et émet une sortie HTML traitée",
+      "Il copie le HTML tel quel et ignore les scripts",
+      "Il échoue : le HTML n'est pas un point d'entrée JS",
+      "Il convertit le HTML en JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les points d'entrée HTML exécutent le bundler sur les actifs référencés et réécrivent le balisage.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Que change `target: 'browser'` à la résolution des conditions dans Bun.build ?",
+    "options": [
+      "Il minifie par défaut",
+      "Il résout les conditions `browser` des paquets plutôt que celles de `bun`/`node`",
+      "Il force format:'iife'",
+      "Il désactive la transpilation"
+    ],
+    "correctIndex": 1,
+    "explanation": "La cible choisit quelles conditions d'exports s'appliquent, donc les builds navigateur obtiennent les builds navigateur des bibliothèques.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Qu'une entrée `loader` pour '.json' définie à 'json' (la valeur par défaut) produit-elle pour un import ?",
+    "options": [
+      "Le texte brut du fichier comme chaîne",
+      "Un fetch vers l'URL JSON",
+      "Un objet analysé depuis le fichier JSON",
+      "Un handle BunFile"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le chargeur json analyse le fichier afin que la liaison d'import soit les données.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "`splitting: false` fait-il perdre le partage de code entre deux entrées ?",
+    "options": [
+      "Non, splitting n'affecte que le nommage des fichiers",
+      "Oui, mais le code partagé est entièrement abandonné",
+      "Non, Bun émet toujours un chunk partagé",
+      "Oui, les modules partagés sont dupliqués dans chaque bundle d'entrée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sans splitting, chaque entrée est autonome, dupliquant le code partagé par bundle.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Que préfixe l'option `publicPath` de Bun.build ?",
+    "options": [
+      "Les URL/chemins référençant les actifs émis à l'intérieur du bundle",
+      "Les chemins d'entrée en entrée",
+      "Uniquement les chemins de fichiers sourcemap",
+      "Le outdir sur le disque"
+    ],
+    "correctIndex": 0,
+    "explanation": "publicPath est prépondu aux URL des actifs afin qu'elles se résolvent lorsqu'elles sont servies depuis une autre racine.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Que fait `minify: { identifiers: true, whitespace: true, syntax: true }` au-delà du retrait des espaces ?",
+    "options": [
+      "Il fait aussi du tree-shaking sur node_modules",
+      "Il renomme aussi les identifiants locaux et applique des optimisations au niveau de la syntaxe",
+      "Il chiffre aussi la sortie",
+      "Il inline aussi tous les imports comme texte"
+    ],
+    "correctIndex": 1,
+    "explanation": "La minification complète combine renommage, retrait des espaces et transformations de syntaxe.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Pour `Bun.Transpiler`, qu'influence l'option `target` ?",
+    "options": [
+      "Quelle syntaxe est abaissée pour le runtime cible (bun/node/browser)",
+      "Le nom du fichier de sortie",
+      "Si les types sont vérifiés",
+      "Quels paquets de registre se chargent"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cible indique au transpiler quelle syntaxe moderne il peut laisser en place.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Que renvoie `transpiler.scanImports(code)` ?",
+    "options": [
+      "La chaîne de code transpilé",
+      "La liste des spécifieur import/require trouvés dans le code, sans transpilation",
+      "Une liste uniquement des noms exportés",
+      "Les erreurs de type trouvées dans le code"
+    ],
+    "correctIndex": 1,
+    "explanation": "scanImports extrait les spécifieur de modules à moindre coût pour les outils de graphe de dépendances.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Pourquoi un outil de build utiliserait-il scanImports plutôt qu'une transformation complète ?",
+    "options": [
+      "scanImports vérifie aussi les types du code",
+      "Les transformations ne peuvent pas analyser les imports",
+      "Il lui faut la liste des dépendances sans payer (ni être affecté par) une transpilation complète",
+      "scanImports renvoie du code minifié"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lister les imports suffit à parcourir un graphe, donc un balayage léger suffit.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le chargeur 'js' contre 'ts' change dans Bun.Transpiler ?",
+    "options": [
+      "'js' minifie, 'ts' non",
+      "'ts' exécute une vérification de types",
+      "'js' n'accepte que le JSX",
+      "'ts' retire les types TypeScript ; 'js' attend du JavaScript ordinaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le chargeur déclare le dialecte d'entrée afin que l'analyseur sache si les annotations sont légales.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "À quoi le raccourci de fragment JSX <>...</> se compile-t-il avec le runtime automatique ?",
+    "options": [
+      "Un appel jsx(Fragment, ...) avec le Fragment importé",
+      "Un élément enveloppe <div>",
+      "Des enfants de texte ordinaire joints par '+'",
+      "Un appel React.createElement('')"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le runtime automatique importe Fragment et émet des appels jsx pour les fragments aussi.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Que renvoie `transformSync` pour le chargeur 'ts' sur du code qui ne contient que des types ?",
+    "options": [
+      "Une chaîne vide au total",
+      "Un objet dont `code` est le même JS avec les types retirés",
+      "Le code d'origine inchangé",
+      "Une erreur levée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le code uniquement typé se transpile en disparaissant, en laissant le JavaScript restant.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "En quoi les imports de macros diffèrent-ils des imports ordinaires au moment de la transpilation dans Bun ?",
+    "options": [
+      "Les macros sont chargées au runtime comme des workers",
+      "Les macros ne fonctionnent que dans bun:test",
+      "Les fonctions macro s'exécutent pendant la transpilation et leurs valeurs de retour sont inline",
+      "Les macros sont vérifiées en types puis effacées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avec { type: 'macro' }, les appels s'exécutent au moment du build et les résultats sont cuits dans la sortie.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Qu'émet `jsx: { runtime: 'automatic' }` pour <div>hi</div> ?",
+    "options": [
+      "React.createElement('div', null, 'hi') toujours",
+      "Le texte JSX inchangé",
+      "Des appels document.createElement",
+      "Des appels jsx('div', { children: 'hi' }) avec une fonction jsxDEV/jsx importée automatiquement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le runtime automatique évite d'importer React lui-même et appelle la fabrique jsx.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Que fait le transpiler d'un séparateur numérique comme 1_000_000 pour la cible 'bun' ?",
+    "options": [
+      "Il le laisse tel quel (JS moderne valide)",
+      "Il échoue : les séparateurs exigent la cible es2015",
+      "Il le réécrit toujours en 1000000",
+      "Il le convertit en chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun/JSC prend nativement en charge les séparateurs numériques, donc aucun abaissement n'est nécessaire.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Que fait `new Bun.Transpiler({ loader: 'ts' })` d'une déclaration `enum` ?",
+    "options": [
+      "Il l'efface comme une interface",
+      "Il émet un vrai objet au runtime pour l'enum",
+      "Il lève : les enums exigent des assertions const",
+      "Il le convertit en une chaîne de type union"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les enums (contrairement aux types) ont une présence au runtime, donc le transpiler génère le code de l'objet enum.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "Que donne l'image Docker `oven/bun:1-slim` contre `oven/bun:1` ?",
+    "options": [
+      "Une image plus petite sans outils de build supplémentaires, toujours capable d'exécuter des applications Bun",
+      "Uniquement un shell, sans runtime Bun",
+      "Une image basée sur Windows",
+      "Une terminaison HTTPS automatique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les variantes slim abandonnent les compilateurs et utilitaires dont les images runtime de production n'ont pas besoin.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Pourquoi copier package.json et bun.lock dans une image Docker avant de copier l'arbre des sources ?",
+    "options": [
+      "Parce que Bun ne peut pas les lire après COPY . .",
+      "Pour que `bun install` se mette en cache par couche et ne se réexécute que lorsque les dépendances changent",
+      "Pour les cacher de l'image finale",
+      "Pour que les hachages du fichier de verrouillage correspondent à l'hôte"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'ordre des couches garde les installations en cache entre des reconstructions qui ne changent que les sources.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Que produit `--target=bun-windows-x64` sur un build Linux ?",
+    "options": [
+      "Un binaire Linux avec des chemins Windows",
+      "Un script avec un shebang .exe",
+      "Un exécutable Windows .exe",
+      "Une erreur : la compilation croisée n'est pas prise en charge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun peut compiler en croisé des exécutables mono-fichier pour d'autres plateformes.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Qu'un exécutable compilé a-t-il encore besoin pour les fichiers lus via des chemins relatifs au runtime, comme ./data.txt ?",
+    "options": [
+      "Rien : tout le répertoire du projet est embarqué",
+      "Seuls les fichiers sous src/ sont embarqués",
+      "Bun embarque automatiquement chaque fichier du cwd",
+      "Ces fichiers doivent être embarqués ou livrés à côté ; --compile embarque le code, pas les lectures arbitraires sur disque"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les lectures relatives non bundlées atteignent le vrai système de fichiers, donc les fichiers de données doivent être embarqués (par ex. des imports de texte) ou copiés à côté du binaire.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "Que fait `--minify` combiné avec `--compile` ?",
+    "options": [
+      "Il minifie le code bundlé avant de l'embarquer dans l'exécutable",
+      "Il retire le runtime embarqué",
+      "Il retire tous les fichiers sources du binaire",
+      "Il désactive les sourcemaps dans le binaire uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les compilations minifiées réduisent la charge utile tout en gardant le runtime autonome.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "À quoi sert la variante de cible `baseline` (par ex. bun-linux-x64-baseline) ?",
+    "options": [
+      "Des binaires plus rapides uniquement sur les machines modernes",
+      "Des binaires qui tournent sur des CPU plus anciens sans jeux d'instructions plus récents comme AVX2",
+      "Des builds d'émulation ARM64",
+      "Des builds musl liés statiquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cibles baseline échangent un peu de vitesse contre une compatibilité avec du matériel plus ancien.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Pourquoi un exécutable Bun compilé peut-il peser des dizaines de mégaoctets même pour un minuscule script ?",
+    "options": [
+      "Il bundle node_modules en entier",
+      "Il embarque le noyau du système d'exploitation",
+      "Il embarque le runtime Bun lui-même afin qu'aucune installation de Bun ne soit nécessaire sur la cible",
+      "Il stocke une copie complète du système de fichiers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Autonome signifie porter JSC et le runtime, d'où la taille.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "Qu'appartient à l'étape finale d'un Dockerfile multi-étape lorsque l'application a été construite avec --compile ?",
+    "options": [
+      "L'image oven/bun complète plus node_modules",
+      "Uniquement package.json et le fichier de verrouillage",
+      "L'arbre des sources pour le débogage",
+      "Juste le binaire compilé (copié depuis l'étape de build), sans Bun nécessaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un binaire compilé tourne sur une base scratch/minimale parce que le runtime est à l'intérieur.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Que fait `bun build --compile` des imports du fichier d'entrée ?",
+    "options": [
+      "Il les bundle dans l'exécutable unique comme un Bun.build ordinaire",
+      "Il laisse les instructions import se résoudre au runtime depuis node_modules",
+      "Il exige que chaque import soit externe",
+      "Il ne compile qu'un seul fichier sans imports"
+    ],
+    "correctIndex": 0,
+    "explanation": "Compile = bundle + embarquer le runtime, donc les imports sont inline.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Pourquoi définir un USER non-root dans une image Docker Bun ?",
+    "options": [
+      "Bun exige root pour lier les ports",
+      "Limiter les dégâts si le processus applicatif est compromis",
+      "Le non-root active le rechargement à chaud",
+      "Root ne peut pas lire les fichiers .env"
+    ],
+    "correctIndex": 1,
+    "explanation": "Abandonner les privilèges est une hygiène de conteneur standard, sans rapport avec les spécificités de Bun.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Que fait `server.timeout(req, 0)` pour une requête ?",
+    "options": [
+      "Il désactive le délai d'inactivité pour cette requête uniquement (par ex. les flux SSE longue durée)",
+      "Il désactive le idleTimeout global",
+      "Il annule la requête immédiatement",
+      "Il définit une échéance de handler à 0 ms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le délai par requête remplace le défaut du serveur afin que les réponses en flux restent vivantes.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Que fait `server.closeIdleConnections()` sans arrêter le serveur ?",
+    "options": [
+      "Il cesse d'accepter de nouvelles connexions",
+      "Il ferme les connexions keep-alive inactives et renvoie combien il en a fermé",
+      "Il ferme aussi les requêtes en cours",
+      "Il renvoie le nombre de requêtes en attente"
+    ],
+    "correctIndex": 1,
+    "explanation": "Il moissonne les sockets inactifs tandis que le travail en cours et les WebSockets continuent.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Que contrôlent `server.ref()` / `server.unref()` ?",
+    "options": [
+      "Si les requêtes sont journalisées",
+      "La reprise de session TLS",
+      "Si le serveur garde le processus Bun en vie",
+      "La réutilisation des connexions"
+    ],
+    "correctIndex": 2,
+    "explanation": "unref() laisse le processus sortir même avec le serveur à l'écoute ; ref() restaure le défaut de maintien en vie.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Que fait l'option `unix` de Bun.serve ?",
+    "options": [
+      "Elle sert des fichiers depuis un chemin unix",
+      "Elle active HTTP/3 sur UDP",
+      "Elle écrit les journaux dans un fichier socket",
+      "Elle écoute sur un chemin de socket de domaine Unix plutôt que sur un port TCP"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les sockets unix servent un IPC local sans port réseau.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Que renvoie `server.subscriberCount(topic)` ?",
+    "options": [
+      "Combien de clients WebSocket sont abonnés à ce sujet",
+      "Les requêtes HTTP en attente",
+      "Le total des connexions TCP ouvertes",
+      "Les octets publiés cette minute"
+    ],
+    "correctIndex": 0,
+    "explanation": "Il compte les abonnés par sujet pour des métriques telles que les affichages d'utilisateurs en ligne.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Qu'expose `server.pendingWebSockets` ?",
+    "options": [
+      "Le total des requêtes servies",
+      "Le nombre de connexions WebSocket actuellement ouvertes",
+      "Les sockets keep-alive inactifs",
+      "Les messages sortants en file"
+    ],
+    "correctIndex": 1,
+    "explanation": "pendingWebSockets est une jauge en direct des sockets ouverts sur le serveur.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Que devient une requête dont le handler n'écrit jamais, une fois le idleTimeout dépassé ?",
+    "options": [
+      "Bun attend indéfiniment par défaut",
+      "Le handler est redémarré",
+      "Bun ferme la connexion ; le client voit une réinitialisation",
+      "Un 408 est envoyé automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le délai d'inactivité borne les handlers bloqués, ce qui remonte comme une connexion abandonnée.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Que reçoit et renvoie un handler `error(error)` sur Bun.serve ?",
+    "options": [
+      "Uniquement la requête",
+      "Rien ; il journalise seulement",
+      "Un nombre de code d'état",
+      "L'erreur levée, et sa Response renvoyée devient la réponse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le handler d'erreur au niveau du serveur transforme les exceptions fetch non interceptées en une réponse contrôlée.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Que `server.reload({ fetch })` ne permet-il PAS de changer ?",
+    "options": [
+      "Seuls fetch/error/routes/websocket peuvent être mis à jour ; port/TLS restent comme au démarrage",
+      "Le handler fetch",
+      "L'objet routes",
+      "Les handlers websocket"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reload échange les handlers en direct ; la configuration d'écoute est fixée au démarrage.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Que fait le passage du port via le drapeau CLI `--port` lorsque les options omettent le port ?",
+    "options": [
+      "Il remplace une option de port explicite",
+      "Il devient le port d'écoute par défaut",
+      "Il est ignoré sous bun run",
+      "Il ne s'applique qu'à bun --hot"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les défauts CLI/env comblent lorsque l'objet d'options ne définit pas de port.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Comment les chemins de route sont-ils appariés quant à la casse dans les routes de Bun.serve ?",
+    "options": [
+      "Sensible à la casse : /Users ne correspond pas à /users",
+      "Insensitive à la casse par défaut",
+      "Mis en minuscules avant l'appariement",
+      "Cela dépend du système de fichiers du système d'exploitation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les chemins d'URL sont sensibles à la casse, donc les chemins différemment casés retombent sur le secours.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "Que fait une carte de routes par méthode lorsque la méthode de la requête n'a pas de handler ?",
+    "options": [
+      "Elle renvoie 405 automatiquement",
+      "Elle retombe sur le secours fetch",
+      "Elle appelle le handler GET",
+      "Elle lève une erreur de routage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aucun handler correspondant à la méthode signifie aucune correspondance de route, donc fetch la traite.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Comment les routes statiques Response dans Bun.serve sont-elles traitées lors de visites répétées ?",
+    "options": [
+      "Un nouveau handler s'exécute à chaque fois",
+      "La Response est reconstruite par requête",
+      "La même Response préconstruite est servie à répétition, sans réexécuter le code utilisateur",
+      "Elle est convertie en redirection"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les entrées statiques sautent entièrement l'invocation du handler.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Que contient req.path sur une requête Bun dans les routes ?",
+    "options": [
+      "L'URL complète avec la requête",
+      "Uniquement le motif de route apparié",
+      "La méthode HTTP",
+      "Le pathname de l'URL, par ex. /users/42"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.path est la partie chemin de la requête appariée.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Une chaîne de requête affecte-t-elle quelle route de chemin correspond dans Bun.serve ?",
+    "options": [
+      "Non ; l'appariement utilise le pathname, la requête est disponible séparément",
+      "Oui, ?q= change la route",
+      "Uniquement si le motif inclut ?",
+      "Les routes doivent déclarer les paramètres de requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'appariement de route ignore la chaîne de requête.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Que capture un segment générique dans les routes de Bun.serve, par ex. '/static/*' ?",
+    "options": [
+      "Rien n'est jamais capturé",
+      "Le reste du chemin après le préfixe",
+      "Un seul segment comme :id",
+      "La méthode HTTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les routes génériques correspondent à tout le suffixe restant.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Que fait une route répertoire `'/static/*': { dir: './public' }` dans Bun.serve ?",
+    "options": [
+      "Elle copie ./public en mémoire au démarrage de serve()",
+      "Elle transforme les correspondances génériques en redirections 301 vers des chemins disque",
+      "Elle sert les fichiers autorisés depuis ./public sous /static/, en rejetant toute traversée hors de celui-ci",
+      "Elle ne sert que les fichiers index.html"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routes répertoire mappent le préfixe d'URL sur un dossier avec un confinement contre la traversée de chemin et les liens symboliques, plutôt qu'un handler manuscrit.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Que deviennent les caractères encodés en pourcentage dans une capture :param ?",
+    "options": [
+      "Ils restent encodés en %20",
+      "Le décodage échoue sur %2F",
+      "Ils deviennent l'URL brute",
+      "La valeur du paramètre est le texte décodé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les paramètres sont décodés, donc Jane%20Doe arrive comme 'Jane Doe'.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Lequel gagne entre un segment statique et un :param à la même position ?",
+    "options": [
+      "La route statique (la plus spécifique)",
+      "La route :param",
+      "Celle déclarée en premier",
+      "L'ordre de déclaration dans l'objet"
+    ],
+    "correctIndex": 0,
+    "explanation": "La spécificité, et non l'ordre de déclaration, résout les chevauchements.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Que donne l'étalement de groupes de routes dans l'objet routes ?",
+    "options": [
+      "Des serveurs séparés par groupe",
+      "Une table de routage combinée unique depuis plusieurs modules",
+      "Une fusion automatique des méthodes",
+      "Des erreurs de clé dupliquée à l'étalement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'étalement d'objets ordinaires compose des tables de routes depuis des fichiers séparés.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Que renvoie `ws.send()` sur le serveur pour un message mis en file avec succès ?",
+    "options": [
+      "Le nombre d'octets envoyés (ou mis en file), avec -1 signalant la contre-pression et 0 un envoi abandonné/vide",
+      "Toujours true en cas de succès",
+      "Le message renvoyé en écho",
+      "undefined dans tous les cas"
+    ],
+    "correctIndex": 0,
+    "explanation": "ServerWebSocket.send rapporte un nombre ServerWebSocketSendStatus décrivant le résultat.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Que fait `ws.terminate()` différemment de `ws.close()` ?",
+    "options": [
+      "Il envoie poliment une trame de fermeture 1000",
+      "Il ferme la connexion TCP immédiatement sans poignée de main de fermeture WebSocket",
+      "Il cesse uniquement de recevoir des messages",
+      "Il est un no-op dans Bun"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() est abrupt ; close() effectue la poignée de main de fermeture avec code/raison.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Que fait `ws.pause()` sur un WebSocket Bun (serveur ou client) ?",
+    "options": [
+      "Il met en pause uniquement les envois sortants",
+      "Il met les messages en tampon dans la mémoire JS à la place",
+      "Il cesse de lire depuis le socket afin que le pair voie une contre-pression TCP",
+      "Il ferme la connexion après un délai"
+    ],
+    "correctIndex": 2,
+    "explanation": "pause()/resume() sont des extensions de Bun qui appliquent un contrôle de flux au niveau du socket.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Que contrôle l'option websocket `publishToSelf` ?",
+    "options": [
+      "Si server.publish inclut tout le monde",
+      "La compression pour publish",
+      "La persistance des abonnements de sujet",
+      "Si ws.publish() livre aussi au socket publiant lui-même"
+    ],
+    "correctIndex": 3,
+    "explanation": "La publication par défaut exclut l'expéditeur ; publishToSelf réactive la livraison à soi-même.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Que désactive `sendPings: false` dans les options websocket ?",
+    "options": [
+      "Le ping automatique de Bun avant le délai d'inactivité",
+      "Tous les pings clients",
+      "Le handler drain",
+      "La négociation de compression"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans pings automatiques, les connexions inactives ne comptent que sur le idleTimeout pour se fermer.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Que reçoit le handler serveur `ping(ws, data)` ?",
+    "options": [
+      "Uniquement les trames pong",
+      "Les trames ping envoyées par le client, avec leurs données de charge utile",
+      "Les événements de connexion",
+      "Les motifs de fermeture"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le ws.ping() du client remonte dans le handler ping du serveur.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Que borne `backpressureLimit` dans les WebSockets de Bun ?",
+    "options": [
+      "La taille des messages entrants",
+      "Le nombre de sujets par socket",
+      "Les octets tamponnés par connexion avant que les envois commencent à abandonner/contre-presser",
+      "La taille des en-têtes de poignée de main"
+    ],
+    "correctIndex": 2,
+    "explanation": "Il plafonne la mise en tampon sortante par socket.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Que fait `ws.cork(fn)` dans les sockets serveur de Bun ?",
+    "options": [
+      "Il chiffre les messages dans fn",
+      "Il met le socket en pause pendant l'exécution de fn",
+      "Il convertit les messages en binaire",
+      "Il groupe les envois faits dans fn afin qu'ils se vident ensemble efficacement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le bouchage fusionne les écritures, à l'image d'un regroupement de style Nagle.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Quel code de fermeture Bun envoie-t-il lorsqu'un message client dépasse maxPayloadLength ?",
+    "options": [
+      "1009 (message trop gros)",
+      "1000 fermeture normale",
+      "1011 erreur interne",
+      "1002 erreur de protocole"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les messages surdimensionnés font échouer la connexion avec 1009.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "En quoi `server.publish(topic, data)` diffère-t-il de `ws.publish(topic, data)` quant aux défauts de compression ?",
+    "options": [
+      "ws.publish compresse toujours",
+      "server.publish compresse par défaut (lorsque négocié) ; ws.publish non, sauf si true est passé",
+      "Aucun ne compresse jamais",
+      "La compression est impossible sur publish"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'exception de Server.publish compresse sauf indication contraire false.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Que fait `new Database(path)` lorsque le fichier n'existe pas et qu'aucune option n'est donnée ?",
+    "options": [
+      "Il crée le fichier de base de données (create vaut par défaut true)",
+      "Il lève ENOENT jusqu'à create:true",
+      "Il le crée en lecture seule",
+      "Il attend la première requête pour le créer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options par défaut créent le fichier à l'ouverture, contrairement à l'ouverture d'un handle limité à l'existant.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Que change l'option `readonly: true` de new Database ?",
+    "options": [
+      "Elle cache les tables aux requêtes",
+      "Elle ouvre le fichier en lecture seule ; les écritures lèvent une erreur",
+      "Elle désactive les transactions",
+      "Elle empêche uniquement de créer un fichier manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le mode lecture seule refuse les mutations, là pour protéger les fichiers partagés.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Que renvoie `db.query(sql)` comparé à une exécution directe en chaîne ?",
+    "options": [
+      "Des lignes résolues immédiatement",
+      "Une fonction de transaction",
+      "Un Statement préparé que vous pouvez run/get/all avec des paramètres liés",
+      "Le SQL brut renvoyé en écho"
+    ],
+    "correctIndex": 2,
+    "explanation": "query() prépare un statement réutilisable avec liaison de paramètres.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Que renvoie `stmt.values()` que `stmt.all()` ne renvoie pas ?",
+    "options": [
+      "Uniquement des valeurs primitives",
+      "Un flux de changements",
+      "Uniquement les noms de colonnes",
+      "Des lignes comme des tableaux de valeurs de colonnes plutôt que des objets"
+    ],
+    "correctIndex": 3,
+    "explanation": "values() saute la construction d'objets et produit des tuples de valeurs.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Sous quel type JS les colonnes BLOB reviennent-elles dans bun:sqlite ?",
+    "options": [
+      "Uint8Array",
+      "ArrayBuffer toujours",
+      "Une chaîne Base64",
+      "Un Buffer depuis node:buffer uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun mappe les blobs SQLite vers des vues Uint8Array.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Qu'accepte `db.exec(sql)` que `db.query(sql)` n'accepte pas ?",
+    "options": [
+      "Des paramètres nommés",
+      "Plusieurs instructions et des instructions sans jeu de résultats, comme PRAGMA ou des scripts DDL",
+      "Des transactions",
+      "Uniquement des instructions SELECT"
+    ],
+    "correctIndex": 1,
+    "explanation": "exec exécute du SQL de style script ; query prépare une seule instruction produisant un résultat.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Que fait `db.close()` aux appels de statements ultérieurs ?",
+    "options": [
+      "Il vide mais garde le handle utilisable",
+      "Il supprime le fichier de base de données",
+      "Toute utilisation ultérieure lève une erreur parce que la base de données est fermée",
+      "Il démarre une nouvelle transaction"
+    ],
+    "correctIndex": 2,
+    "explanation": "La fermeture relâche le handle ; les requêtes ultérieures échouent.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Pourquoi PRAGMA foreign_keys est-il désactivé par défaut dans une base bun:sqlite neuve ?",
+    "options": [
+      "Bun désactive entièrement l'application des FK",
+      "Les clés étrangères exigent la CLI pour être activées",
+      "Il n'est activé que pour les bases :memory:",
+      "SQLite le désactive par défaut par connexion ; Bun suit SQLite"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'application est un pragma par connexion auquel vous souscrivez avec db.exec.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Qu'obtient stmt.iterate() sur stmt.all() pour des résultats énormes ?",
+    "options": [
+      "Les lignes une à une sans matérialiser tout le tableau",
+      "Toutes les lignes plus les métadonnées",
+      "Une Promise de lignes",
+      "Des insertions plus rapides"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les itérateurs diffusent les lignes paresseusement, en bornant la mémoire pour les grands ensembles.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lors d'appels imbriqués db.transaction(fn)() dans bun:sqlite ?",
+    "options": [
+      "Il lève : les transactions ne peuvent pas s'imbriquer",
+      "Les appels internes utilisent des savepoints, donc un échec interne revient au savepoint",
+      "L'appel interne est ignoré",
+      "Les deux se valident indépendamment"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'imbrication par savepoints rend les transactions composées sûres.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Que fait `toCString(ptr)` depuis bun:ffi ?",
+    "options": [
+      "Il copie la chaîne C terminée par nul à ptr dans une chaîne JavaScript",
+      "Il renvoie le numéro de pointeur brut",
+      "Il écrit une chaîne JS dans la mémoire C",
+      "Il libère la chaîne C"
+    ],
+    "correctIndex": 0,
+    "explanation": "toCString convertit une adresse char* en une copie de chaîne JS possédée.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Que donne `ptr(buffer)` depuis bun:ffi ?",
+    "options": [
+      "Une chaîne JS du tampon",
+      "Un pointeur natif vers les octets du tampon, utilisable dans les signatures FFI",
+      "Une copie du tampon dans le tas C",
+      "Cela ne fonctionne que pour les ArrayBuffer, jamais les vues"
+    ],
+    "correctIndex": 1,
+    "explanation": "ptr() expose le stockage des typed-arrays/ArrayBuffer comme un pointeur C sans copie.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Que nomment les entrées 'u8'/'i32'/'f64' dans une signature bun:ffi ?",
+    "options": [
+      "Des sous-types de nombres JavaScript",
+      "Des types de colonnes SQLite",
+      "Les types ABI C pour les arguments/retours de cette fonction",
+      "Des classes de codes d'état HTTP"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les noms FFIType mappent les valeurs JS vers les types machine attendus par la fonction C.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Que fait la déclaration de returns:'cstring' pour une fonction C renvoyant un char* ?",
+    "options": [
+      "Elle renvoie l'adresse brute",
+      "Elle lève : cstring est en entrée uniquement",
+      "Elle fuit le pointeur comme un nombre",
+      "Bun convertit automatiquement le pointeur renvoyé en une chaîne JS"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le type de retour cstring marshal les résultats char* en chaînes.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Qu'exprime FFIType.fun({ args, returns }, { threads: 'safe' }) ?",
+    "options": [
+      "Un rappel que le code natif peut invoquer en toute sécurité depuis d'autres threads",
+      "Un rappel JS asynchrone",
+      "Un rappel qui ne doit jamais être appelé",
+      "Un pointeur de fonction stocké uniquement dans une struct"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les rappels thread-safe peuvent être entrés depuis des threads non-JS (avec les contraintes documentées).",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "À quoi un type FFI 'bool' correspond-il côté JS ?",
+    "options": [
+      "Uniquement des nombres 0/1",
+      "JavaScript true/false depuis un octet booléen C",
+      "Des chaînes 'true'/'false'",
+      "Un pointeur"
+    ],
+    "correctIndex": 1,
+    "explanation": "bool marshal entre les booléens JS et les valeurs C _Bool.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Pourquoi passer 'ptr' pour les handles opaques dans les API C ?",
+    "options": [
+      "Parce que ptr copie le pointé",
+      "Parce que les handles sont toujours des chaînes",
+      "Parce que le côté JS stocke/transmet uniquement l'adresse et ne la déréférence jamais",
+      "ptr est nécessaire pour chaque argument"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les pointeurs opaques sont transportés intacts entre les appels.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "À quoi toArrayBuffer(ptr, offset, byteLength) aide-t-il ?",
+    "options": [
+      "Libérer la mémoire C",
+      "Convertir des chaînes JS en chaînes C",
+      "Ouvrir des bibliothèques partagées",
+      "Voir la mémoire native comme une fenêtre ArrayBuffer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Il enveloppe une plage d'adresses natives afin que JS puisse la lire/écrire comme des octets.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Que devient un rappel JS passé à C après le retour de l'appel FFI qui l'a reçu ?",
+    "options": [
+      "Sauf maintien en vie (par ex. un rappel persistant/thread-safe), il peut être collecté — la durée de vie est le problème de l'appelant",
+      "Bun garde tous les rappels pour toujours",
+      "C le désenregistre automatiquement",
+      "Il devient un pointeur zombie suivi par Bun"
+    ],
+    "correctIndex": 0,
+    "explanation": "La gestion de la durée de vie des rappels est manuelle ; l'analyse d'échappement n'est pas magique.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Quand dlopen('./lib.so', symbols) échoue-t-il si le fichier manque ?",
+    "options": [
+      "Uniquement au premier appel de symbole",
+      "Immédiatement, au moment de l'appel dlopen()",
+      "Jamais : les symboles se résolvent paresseusement",
+      "À la sortie du processus"
+    ],
+    "correctIndex": 1,
+    "explanation": "dlopen charge avidement et lève lorsque la bibliothèque ne peut pas être ouverte.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Quelles garanties l'import avec le préfixe `node:` donne-t-il sous Bun ?",
+    "options": [
+      "Il se résout vers l'implémentation intégrée compatible Node de Bun pour ce module",
+      "Il télécharge le paquet depuis npm",
+      "Il ne fonctionne que dans CommonJS",
+      "Il émule un processus Node distant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les spécifieur node: atteignent toujours les builtins, en évitant les paquets userland du même nom.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Pourquoi process.version dans Bun rapporte-t-il une version d'apparence Node comme v24.x ?",
+    "options": [
+      "Parce que Bun est un fork de Node",
+      "Pour la compatibilité avec les outils qui reniflent un numéro de version Node",
+      "Bun.version est déprécié",
+      "C'est la version de JSC"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bun fausse la chaîne de version Node afin que les contrôles de version dans les bibliothèques passent ; Bun.version est la vraie.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Quelle classe d'API Node est le plus souvent partielle dans Bun ?",
+    "options": [
+      "fs.readFile et path.join",
+      "fetch et URL",
+      "Les internes profonds de process/clustering/inspector plutôt que les utilitaires quotidiens fs/path/http",
+      "Les bases de Buffer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les utilitaires de base sont complets ; l'introspection exotique du runtime reste en retard.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Comment Bun charge-t-il `require()` d'un module ES dans des codebases mixtes ?",
+    "options": [
+      "Il lève toujours ERR_REQUIRE_ESM",
+      "Il le transpile d'abord en CJS",
+      "require est entièrement retiré",
+      "Il peut require de l'ESM et renvoie son namespace/exports"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le chargeur de Bun fait le pont entre require CJS et les modules ESM.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Sur quoi la prise en charge de worker_threads dans Bun se mappe-t-elle ?",
+    "options": [
+      "Une couche de compatibilité sur les Workers de Bun pour les API de messages courantes",
+      "Des processus système d'exploitation séparés par thread",
+      "Uniquement le thread principal",
+      "Un stub no-op qui lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les API worker_threads sont implémentées au-dessus des Workers là où c'est pratique.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Pourquoi les addons natifs Node-API fonctionnent-ils souvent dans Bun sans recompilation ?",
+    "options": [
+      "Les addons tournent sous de vrais sous-processus Node",
+      "Bun implémente la surface N-API contre laquelle les auteurs d'addons compilent",
+      "Les addons sont transpilés depuis les sources",
+      "Bun livre V8 pour les addons"
+    ],
+    "correctIndex": 1,
+    "explanation": "La compatibilité N-API laisse les binaires .node préconstruits se charger sous JSC via le shim de Bun.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Que signifie le renvoi de valeurs par `process.cpuUsage()` sous Bun ?",
+    "options": [
+      "Une parité exacte de comptabilité du noyau",
+      "L'usage CPU est toujours zéro",
+      "Les API d'introspection de forme Node sont présentes même si la comptabilité diffère en dessous",
+      "Il lève une erreur dans Bun"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun remplit les API de statistiques de processus de forme Node avec ses propres mesures.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Quelle est l'hypothèse sûre à propos d'une excentricité obscure de node:http sous Bun ?",
+    "options": [
+      "Node et Bun sont identiques octet pour octet partout",
+      "node:http n'est pas implémenté",
+      "Seul Bun.serve peut être utilisé",
+      "Testez-la : les API quotidiennes correspondent, les coins rares peuvent différer"
+    ],
+    "correctIndex": 3,
+    "explanation": "La compatibilité est large mais pas universellement parfaite dans la longue traîne.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Que fait l'import de 'fs' sans le préfixe node: dans Bun ?",
+    "options": [
+      "Il se résout vers l'implémentation intégrée comme node:fs",
+      "Il charge un paquet npm nommé fs",
+      "Il échoue : le préfixe est obligatoire",
+      "Il préfère ./fs.js dans le cwd"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de builtins nus se résolvent vers les builtins dans Bun.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Pourquoi une bibliothèque pourrait-elle vérifier `process.versions.bun` sous Bun ?",
+    "options": [
+      "Pour lire la version Node",
+      "Pour détecter spécifiquement le runtime Bun",
+      "Pour activer le mode strict",
+      "Ce champ n'existe que dans les navigateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "process.versions porte une entrée bun identifiant le runtime.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Quel est le changement minimal pour exécuter un serveur TypeScript Node sous Bun ?",
+    "options": [
+      "Remplacer le lanceur : `bun server.ts` plutôt qu'un wrapper ts-node/tsx",
+      "Réécrire tous les imports vers des spécifieur bun:",
+      "Convertir le projet en handlers Bun.serve",
+      "Ajouter une étape de bundling avant le démarrage"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'interop signifie que la plupart du code Node tourne inchangé ; l'échange de lanceur suffit généralement.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Que devient un shebang `#!/usr/bin/env node` lors de la migration d'une CLI TS vers Bun ?",
+    "options": [
+      "Les shebangs sont ignorés par les deux runtimes",
+      "Changez-le en `#!/usr/bin/env bun` afin que le fichier s'exécute directement sous Bun",
+      "Gardez node : Bun délègue aux binaires Node",
+      "Ajoutez une deuxième ligne de shebang"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fichiers TS exécutables ont besoin de Bun dans le shebang pour tourner sans chargeur.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Quels drapeaux Node deviennent inutiles lorsque vous exécutez du TS avec Bun ?",
+    "options": [
+      "--watch (Bun a son propre équivalent)",
+      "Tous les drapeaux CLI sans exception",
+      "--experimental-strip-types / les drapeaux d'enregistrement ts-node",
+      "Les assignations NODE_ENV"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun transpile le TS nativement, donc les drapeaux de type strip-types sont redondants.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Que faites-vous d'un script de développement `node --watch` lors de la migration ?",
+    "options": [
+      "Gardez nodemon et ignorez le watch de Bun",
+      "Ajoutez --experimental-watch",
+      "Le watch de Bun ne fonctionne que dans les tests",
+      "Utilisez `bun --watch run <file>`"
+    ],
+    "correctIndex": 3,
+    "explanation": "bun --watch redémarre nativement sur les changements.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Que deviennent les transformations ts-jest dans une configuration Jest après le passage à bun test ?",
+    "options": [
+      "Elles deviennent inutiles ; Bun transpile lui-même le TS",
+      "Elles doivent être gardées pour les types",
+      "Bun lit la configuration ts-jest littéralement",
+      "Les tests doivent être réécrits en JS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Retirez la transformation ; le chargeur bun:test gère les sources .ts.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui remplace une étape de build webpack/esbuild dans de nombreuses migrations Bun ?",
+    "options": [
+      "Une configuration Rollup obligatoire",
+      "`bun build` (Bun.build) pour le bundling",
+      "vite build toujours",
+      "Aucun build n'est jamais nécessaire pour le code navigateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le bundler de Bun couvre l'étape de build courante ; les applications navigateur peuvent toujours utiliser d'autres outils.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Quel est le chemin de migration pour le point d'entrée d'une application Express ?",
+    "options": [
+      "Express ne peut pas se charger sous Bun",
+      "Réécrire les routes vers Bun.serve obligatoire",
+      "Il continue généralement à tourner tel quel sous bun ; migrez éventuellement les handlers vers Bun.serve",
+      "Ajouter un paquet adaptateur Express-vers-Bun"
+    ],
+    "correctIndex": 2,
+    "explanation": "La compatibilité http de Node transporte les frameworks inchangés.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Que fait l'exécution de `bun` nu sans arguments dans un terminal ?",
+    "options": [
+      "Elle ouvre uniquement une page d'aide",
+      "Elle ouvre l'interface du gestionnaire de paquets",
+      "Elle renvoie une erreur exigeant un fichier",
+      "Elle ouvre le REPL de Bun, analogue au REPL de node"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun nu tombe dans un REPL comme node nu.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Que se passe-t-il généralement aux devDependencies ts-node, nodemon et tsx après la migration des scripts vers Bun ?",
+    "options": [
+      "Elles peuvent être retirées des devDependencies",
+      "Elles doivent rester pour la vérification de types",
+      "Bun les installe automatiquement",
+      "Elles entrent en conflit et doivent être épinglées"
+    ],
+    "correctIndex": 0,
+    "explanation": "Retirer les outils wrapper est le but de la migration ; tsc reste pour les contrôles de types.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Pourquoi garder `tsc --noEmit` en CI même après la migration du runtime vers Bun ?",
+    "options": [
+      "Les types de Bun sont plus stricts que ceux de tsc",
+      "Bun transpile sans vérification de types, donc les erreurs de type exigent un contrôle séparé",
+      "La CI exige tsc pour que Bun installe",
+      "La vérification de types est au runtime dans Bun"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sécurité des types vient toujours de tsc ; Bun ne fait que retirer les types.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Quel algorithme de hachage sous-tend `Bun.hash(value)` ordinaire par défaut ?",
+    "options": [
+      "Un hachage rapide non cryptographique de 32 bits (famille wyhash), et non un condensé cryptographique",
+      "SHA-256 tronqué à 32 bits",
+      "MD5 comme nombre",
+      "CRC32 (mêmes garanties que crypto)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.hash sert aux empreintes rapides/clés de cache ; les besoins cryptographiques utilisent Bun.CryptoHasher.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Que fait le deuxième argument (graine) de Bun.hash(value, seed) ?",
+    "options": [
+      "Il rend un hachage faible cryptographique",
+      "Il change le domaine de sortie de hachage afin que des entrées identiques hachent différemment selon la graine",
+      "Il ajoute le texte de la graine au résultat",
+      "Il chiffre d'abord la valeur"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'ensemencement sépare les espaces de hachage, par ex. des graines de hachage par table.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Dans les motifs Bun.Glob, en quoi `**` diffère-t-il de `*` comme segment de chemin complet ?",
+    "options": [
+      "`**` correspond à exactement deux segments",
+      "Les deux sont identiques",
+      "`**` correspond à zéro ou plusieurs segments de chemin ; `*` reste à l'intérieur d'un seul segment",
+      "`*` traverse les séparateurs, `**` non"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le globstar enjambe les répertoires ; une seule étoile ne traverse jamais '/'.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "Que correspondent les classes de caractères comme `[a-z].ts` dans Bun.Glob ?",
+    "options": [
+      "Tout nom de fichier se terminant par .ts",
+      "Les fichiers commençant par une lettre",
+      "Uniquement le littéral '[a-z].ts'",
+      "Un caractère du jeu/plage, puis .ts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les classes contraignent une seule position de caractère.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Comment correspondre à un caractère étoile littéral de nom de fichier avec Bun.Glob ?",
+    "options": [
+      "L'échapper, par ex. `\\*`",
+      "Mettre tout le motif entre guillemets",
+      "Utiliser `[*]`... en fait l'échappement est nécessaire",
+      "C'est impossible"
+    ],
+    "correctIndex": 0,
+    "explanation": "La barre oblique inverse échappe les caractères magiques afin qu'ils soient traités littéralement.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Que change `scan({ absolute: true })` aux chemins produits ?",
+    "options": [
+      "Uniquement les fichiers sous la racine",
+      "Ce sont des chemins absolus plutôt que relatifs au cwd",
+      "Des résultats triés",
+      "Des liens symboliques suivis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le balayage absolu résout chaque résultat contre la racine de balayage.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Que renvoie `new Bun.Glob('*.ts').match('sub/app.ts')` et pourquoi ?",
+    "options": [
+      "true — `*` enjambe les répertoires",
+      "Il lève sur les séparateurs",
+      "false — `*` ne traverse pas le séparateur '/'",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les motifs à une seule étoile sont locaux au segment par conception.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Pourquoi les mots de passe ne doivent-ils jamais être vérifiés avec Bun.hash ordinaire ?",
+    "options": [
+      "Bun.hash est déjà salé",
+      "Il renvoie de l'hexadécimal par défaut",
+      "Il n'est déterministe que par processus",
+      "C'est une empreinte rapide de 32 bits ; le hachage de mot de passe exige un KDF salé lent (argon2id/bcrypt)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les hachages rapides sont instantanément forcés s'ils fuient ; utilisez Bun.password.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Qu'apporte CryptoHasher.update() acceptant plusieurs morceaux ?",
+    "options": [
+      "Un hachage incrémental de données en flux sans tout tamponner",
+      "Le chiffrement des morceaux",
+      "Une compression automatique",
+      "Une génération de sel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nourrissez les morceaux au fur et à mesure ; digest() termine le hachage.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Que renvoie `digest('base64')` sur un CryptoHasher contre 'hex' ?",
+    "options": [
+      "Un hachage différent (plus faible)",
+      "Les mêmes octets de condensé encodés en texte base64 plutôt qu'en hexadécimal",
+      "Les octets plus le nom de l'algorithme",
+      "Uniquement pour sha256"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options d'encodage réemballent des octets de condensé identiques.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Que fait Bun pour un spécifieur nu comme `import x from 'lodash'` ?",
+    "options": [
+      "Il remonte les répertoires node_modules depuis le fichier important",
+      "Il cherche uniquement dans le node_modules du cwd",
+      "Il le télécharge à la demande",
+      "Il échoue sauf alias dans tsconfig"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les spécifieur nus se résolvent à travers les dossiers node_modules ancestraux.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Que fait un champ `exports` de package.json avec une condition `bun` sous Bun ?",
+    "options": [
+      "Il est ignoré par tous les runtimes",
+      "Bun choisit l'entrée ciblée bun lors de la résolution de ce paquet",
+      "Il force CommonJS",
+      "Il n'affecte que le bundling, jamais bun run"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les conditions permettent aux paquets de livrer des entrées spécifiques au runtime ; Bun sélectionne la sienne.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Qu'affecte la condition `types` dans exports ?",
+    "options": [
+      "Quel fichier JS Bun charge",
+      "La cible de transpilation",
+      "Uniquement la recherche de déclarations de TypeScript, pas la résolution au runtime",
+      "Le chargement CJS de Node"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les conditions types servent le vérificateur de types, invisibles au runtime.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Comment Bun résout-il un spécifieur `.js` lorsque seul le fichier `.ts` existe (style ESM TypeScript) ?",
+    "options": [
+      "Il lève module-not-found",
+      "Il télécharge un build .js",
+      "Il charge l'index du répertoire",
+      "Il retombe sur le frère .ts (et des substitutions similaires)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun reflète les conventions TS afin que './util.js' puisse atterrir sur util.ts.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Que renvoie `import.meta.resolve(specifier)` ?",
+    "options": [
+      "Une chaîne d'URL résolue pour ce spécifieur par rapport au module actuel",
+      "Le contenu du fichier",
+      "Une Promise du module",
+      "Uniquement pour les noms de paquets nus"
+    ],
+    "correctIndex": 0,
+    "explanation": "import.meta.resolve effectue la résolution sans charger/évaluer le module.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lors d'un import auto-référent utilisant le propre nom du paquet ?",
+    "options": [
+      "Il atteint toujours des copies de node_modules",
+      "Il se résout via les propres exports du paquet vers son entrée",
+      "Il lève des erreurs d'import circulaire",
+      "Il est traité comme un chemin relatif"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les paquets peuvent s'importer par nom lorsque des exports sont définis.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Qu'active `imports` (préfixé par #) dans package.json ?",
+    "options": [
+      "Des imports profonds publics pour les consommateurs",
+      "Des variables globales",
+      "Des alias de sous-chemins privés internes au paquet, par ex. import from '#util'",
+      "Une conversion ESM automatique"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les spécifieur # sont des mappages privés au paquet résolus par le runtime.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Bun exige-t-il des extensions de fichier sur les imports ESM relatifs comme './util' ?",
+    "options": [
+      "Oui, uniquement des chemins exacts de style Node",
+      "Seul .js est sondé",
+      "Uniquement dans bun:test",
+      "Non ; il sonde les extensions et les fichiers index"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les imports relatifs sans extension se résolvent par sondage comme les chargeurs de style CJS.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Vers quoi un import de répertoire './lib' retombe-t-il après l'échec du fichier exact ?",
+    "options": [
+      "Les fichiers <dir>/index.* et les main/module de package.json dans ce dossier",
+      "Le listage du répertoire parent",
+      "Le package.json le plus proche à la racine",
+      "Un module vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "La résolution de répertoire essaie les fichiers index et les entrées de manifeste.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "À quoi tsconfig `paths` sans `baseUrl` se résout-il relativement dans Bun ?",
+    "options": [
+      "Au cwd",
+      "Au répertoire du fichier tsconfig",
+      "À node_modules",
+      "Au dossier du fichier d'entrée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les mappages paths sont ancrés à l'emplacement de tsconfig.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "```js\nconsole.log(typeof Bun.nanoseconds());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"bigint\"",
+      "\"string\"",
+      "\"number\"",
+      "\"undefined\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.nanoseconds() renvoie un nombre ordinaire, un compte de nanosecondes depuis une horloge monotone.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "```js\nconsole.log(Bun.deepEquals({ a: [1, 2] }, { a: [1, 2] }));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "undefined",
+      "Il lève une erreur parce que les objets diffèrent par identité",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "deepEquals compare la structure, donc deux objets construits séparément avec les mêmes valeurs imbriquées sont égaux.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```js\nconst v = await Bun.peek(Promise.resolve(42));\nconsole.log(v);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "42",
+      "42 (comme chaîne)",
+      "Promise { 42 }",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "peek renvoie la valeur de réalisation déjà disponible, et l'attendre donne toujours 42.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "```js\nconsole.log(Bun.resolveSync('./util.ts', '/app/src/main.ts'));\n```\nAvec /app/src/util.ts présent, qu'est-ce qui s'affiche ?",
+    "options": [
+      "\"./util.ts\"",
+      "\"/app/src/util.ts\" (un chemin absolu)",
+      "\"util\"",
+      "Il lève une erreur parce que resolveSync est uniquement asynchrone"
+    ],
+    "correctIndex": 1,
+    "explanation": "La résolution est relative au fichier parent et renvoie un chemin absolu.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```js\nconsole.log(Bun.version.split('.').length >= 2);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Il lève une TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.version est une chaîne de version pointée telle que 1.2.3, donc la coupure sur '.' donne au moins deux parties.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "```js\nconsole.log(Object.hasOwn(globalThis, 'Bun'));\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "\"true\"",
+      "Il lève une ReferenceError",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le runtime Bun installe Bun comme propriété propre de l'objet global.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```js\nconsole.log(import.meta.url.startsWith('file://'));\n```\nDans un fichier exécuté avec bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Le chemin de fichier complet lui-même"
+    ],
+    "correctIndex": 0,
+    "explanation": "import.meta.url est une URL de fichier pour le module actuel, donc le contrôle de préfixe est vrai.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "```js\nconst u = new TextEncoder().encode('héllo');\nconsole.log(u.byteLength);\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "Il lève une erreur sur une entrée non ASCII"
+    ],
+    "correctIndex": 1,
+    "explanation": "UTF-8 encode é en deux octets, donc la chaîne de 5 caractères occupe 6 octets.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "```js\nconsole.log(typeof queueMicrotask);\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "\"undefined\"",
+      "\"object\"",
+      "\"function\"",
+      "Il lève une erreur parce que Bun n'a pas de file de microtâches"
+    ],
+    "correctIndex": 2,
+    "explanation": "queueMicrotask est un global standard que Bun implémente.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```js\nconsole.log(Bun.deepEquals(NaN, NaN));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève une TypeError",
+      "undefined",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "deepEquals utilise une égalité de valeurs où NaN égale NaN, contrairement à === qui les rapporte inégaux.",
+    "docUrl": "https://bun.sh/docs/runtime/globals",
+    "topics": [
+      "runtime-apis"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```ts\ninterface User { name: string }\nconst u: User = { name: 'Ada' };\nconsole.log(u.name);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "undefined",
+      "{ name: 'Ada' }",
+      "Ada",
+      "Il lève une erreur de type"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'annotation d'interface est effacée et le littéral d'objet s'exécute normalement.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "```ts\nclass Box<T> { constructor(private v: T) {} get() { return this.v; } }\nconsole.log(new Box<number>(7).get());\n```\nSous bun run, cela affiche :",
+    "options": [
+      "undefined",
+      "Il lève une erreur parce que les génériques exigent une instanciation",
+      "NaN",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les génériques et private sont uniquement typés ; le constructeur stocke 7 comme propriété ordinaire.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```ts\nenum Animal { Dog, Cat }\nconsole.log(Animal[0]);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "\"Dog\"",
+      "undefined",
+      "0",
+      "Il lève une erreur parce que les enums sont effaçables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les enums numériques existent au runtime comme des objets avec des mappages inverses, donc Animal[0] vaut 'Dog'.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "```ts\nenum Animal { Dog = 'dog' }\nconsole.log(Animal.Dog);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "\"Dog\"",
+      "\"dog\"",
+      "undefined",
+      "Animal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les enums de chaînes conservent leurs valeurs de chaîne assignées comme propriétés ordinaires.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "```ts\nfunction greet(): string;\nfunction greet(): string { return 'hi'; }\nconsole.log(greet());\n```\nSous bun run, cela affiche :",
+    "options": [
+      "Il lève : les surcharges exigent un répartiteur",
+      "undefined",
+      "\"hi\"",
+      "\"function greet\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Seule la signature d'implémentation subsiste après la transpilation, donc greet() renvoie 'hi'.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "```ts\nclass Counter { private secret = 41; }\nconst c = new Counter() as unknown as { secret: number };\nconsole.log(c.secret + 1);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "undefined (private le cache)",
+      "Il lève une TypeError de confidentialité au runtime",
+      "NaN",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "private est effacé, donc secret est une propriété lisible contenant 41.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "```ts\nlet n!: number;\nn = 3;\nconsole.log(n * 2);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "6",
+      "undefined",
+      "Il lève une erreur parce que n n'a jamais été déclaré",
+      "NaN"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'assertion d'assignation définie est effacée ; l'assignation ultérieure fonctionne normalement.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```ts\nconst v = 'x' as unknown as string;\nconsole.log(typeof v);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "\"undefined\"",
+      "\"string\"",
+      "\"unknown\"",
+      "Il lève une erreur de conversion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les assertions `as` sont effacées, donc typeof voit la vraie valeur de chaîne.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "```ts\nconst xs: readonly number[] = [1, 2];\n(xs as number[]).push(3);\nconsole.log(xs.length);\n```\nSous bun run, cela affiche :",
+    "options": [
+      "2, parce que readonly gèle les tableaux",
+      "Il lève une TypeError sur push",
+      "3",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly est effacé, donc le push réussit et length devient 3.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```ts\nimport type { Id } from './ids.ts';\nconst id: Id = 'u1';\nconsole.log(id);\n```\nSachant que ids.ts n'exporte que des types, sous bun run cela affiche :",
+    "options": [
+      "Il lève une erreur parce que Id n'est pas une valeur",
+      "undefined, parce que les imports de types effacent la variable",
+      "{}",
+      "\"u1\""
+    ],
+    "correctIndex": 3,
+    "explanation": "L'import uniquement typé et l'annotation disparaissent ; l'assignation de chaîne s'exécute correctement.",
+    "docUrl": "https://bun.sh/docs/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('len', () => { expect([1, 2, 3]).toHaveLength(3); });\n```\nRésultat :",
+    "options": [
+      "Il échoue parce que toHaveLength vérifie les octets",
+      "Il lève : les tableaux n'ont pas de matcher de length",
+      "Le test passe",
+      "Il est ignoré"
+    ],
+    "correctIndex": 2,
+    "explanation": "toHaveLength affirme que la propriété length vaut 3, ce qui est le cas.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('contains', () => { expect([1, 2, 3]).toContain(2); });\n```\nRésultat :",
+    "options": [
+      "Il échoue : toContain ne fonctionne que pour les chaînes",
+      "Il lève parce que 2 n'est pas un objet",
+      "Il est rapporté comme todo",
+      "Le test passe"
+    ],
+    "correctIndex": 3,
+    "explanation": "toContain trouve l'élément 2 dans le tableau, donc l'assertion passe.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('partial', () => { expect({ a: 1, b: 2 }).toMatchObject({ a: 1 }); });\n```\nRésultat :",
+    "options": [
+      "Le test passe",
+      "Il échoue parce que b est en trop",
+      "Il lève : toMatchObject exige deux objets",
+      "Il est ignoré"
+    ],
+    "correctIndex": 0,
+    "explanation": "toMatchObject ne vérifie que le sous-ensemble de propriétés spécifié.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('nullish', () => { expect(null).toBeNull(); });\n```\nRésultat :",
+    "options": [
+      "Il échoue : null n'est pas undefined",
+      "Le test passe",
+      "Il lève parce que toBeNull est propre à Jest",
+      "Il ne passe qu'au réessai"
+    ],
+    "correctIndex": 1,
+    "explanation": "toBeNull affirme un null strict, ce qui correspond.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('regex', () => { expect('hello bun').toMatch(/bun/); });\n```\nRésultat :",
+    "options": [
+      "Il échoue parce que toMatch exige des chaînes égales",
+      "Il lève : les chaînes ne peuvent pas être appariées",
+      "Le test passe",
+      "Il est rapporté comme ignoré"
+    ],
+    "correctIndex": 2,
+    "explanation": "toMatch teste la sous-chaîne/regex contre la chaîne et trouve 'bun'.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('gt', () => { expect(5).toBeGreaterThan(3); });\n```\nRésultat :",
+    "options": [
+      "Il échoue parce que 5 n'est pas supérieur à 3",
+      "Il lève : le matcher est pour les chaînes uniquement",
+      "Il est rapporté comme todo",
+      "Le test passe"
+    ],
+    "correctIndex": 3,
+    "explanation": "5 est supérieur à 3, donc l'assertion passe.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('async-ok', async () => { await expect(Promise.resolve(2)).resolves.toBe(2); });\n```\nRésultat :",
+    "options": [
+      "Le test passe",
+      "Il échoue : resolves exige un rejet",
+      "Il lève parce que le test n'est pas asynchrone",
+      "Il pend jusqu'au délai"
+    ],
+    "correctIndex": 0,
+    "explanation": "resolves déplie la promesse réalisée à 2 et toBe(2) passe.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```ts\nimport { expect, mock, test } from 'bun:test';\ntest('ret', () => { const f = mock(() => 1); f.mockReturnValue(9); expect(f()).toBe(9); });\n```\nRésultat :",
+    "options": [
+      "Il échoue parce que l'implémentation d'origine renvoie 1",
+      "Le test passe",
+      "Il affiche 1 et échoue",
+      "Il lève : mockReturnValue n'est pas une fonction"
+    ],
+    "correctIndex": 1,
+    "explanation": "mockReturnValue remplace le résultat de l'implémentation, donc f() vaut 9.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest('not', () => { expect(1).not.toBe(2); });\n```\nRésultat :",
+    "options": [
+      "Il échoue parce que .not inverse vers l'égalité",
+      "Il lève : .not ne fonctionne que sur les mocks",
+      "Le test passe",
+      "Il est ignoré"
+    ],
+    "correctIndex": 2,
+    "explanation": "not.toBe(2) tient parce que 1 n'est pas 2.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "```ts\nimport { expect, test } from 'bun:test';\ntest.each([1, 2])('n=%i', (n) => { expect(n).toBeGreaterThan(0); });\n```\nRésultat :",
+    "options": [
+      "Un test s'exécute deux fois",
+      "Il lève : test.each exige des objets",
+      "Les deux tests échouent au deuxième cas",
+      "Deux tests sont créés, les deux passent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque ligne devient son propre test ; 1 et 2 sont tous les deux supérieurs à 0.",
+    "docUrl": "https://bun.sh/docs/test/writing-tests",
+    "topics": [
+      "bun-test"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "```\n# comment\nGREETING=hello\nPORT=3000\n```\nAvec .env tel qu'indiqué et un shell propre, que `console.log(process.env.GREETING, typeof process.env.PORT)` affiche-t-il sous bun run ?",
+    "options": [
+      "hello number",
+      "undefined string",
+      "hello string",
+      "hello undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs se chargent comme des chaînes, donc PORT se relit avec typeof 'string'.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "```\nSPACED    =    trimmed value\n```\nAvec .env tel qu'indiqué, que vaut process.env.SPACED ?",
+    "options": [
+      "\"   trimmed value\"",
+      "undefined",
+      "\"SPACED    =    trimmed value\"",
+      "\"trimmed value\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Les espaces autour de la clé et du signe égal sont rognés par l'analyseur.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "```ts\nprocess.env.COUNT = 42 as any;\nconsole.log(typeof process.env.COUNT, process.env.COUNT);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "string 42",
+      "number 42",
+      "undefined 42",
+      "boolean true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les assignations dans process.env sont converties en chaînes.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "```ts\nprocess.env.TMP_X = '1';\ndelete process.env.TMP_X;\nconsole.log(process.env.TMP_X);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"null\"",
+      "undefined",
+      "\"\" (chaîne vide)",
+      "Il lève une ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "delete retire la variable, donc la lecture vaut undefined.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```\nA=first\nA=second\n```\nAvec .env tel qu'indiqué, que vaut process.env.A ?",
+    "options": [
+      "\"first\"",
+      "\"firstsecond\"",
+      "\"second\"",
+      "Il lève une erreur sur les clés dupliquées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dans un même fichier, la dernière assignation dupliquée gagne.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "```\nEMPTYQ=\"\"\n```\nAvec .env tel qu'indiqué, que vaut process.env.EMPTYQ ?",
+    "options": [
+      "undefined",
+      "\"\" (deux caractères guillemets)",
+      "Il lève une erreur d'analyse",
+      "\"\" (chaîne vide)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les guillemets doubles sont retirés, laissant une valeur de chaîne vide.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "```\nBASE=one\nDERIVED=$BASE-two\n```\nAvec .env tel qu'indiqué, que vaut process.env.DERIVED ?",
+    "options": [
+      "\"one-two\"",
+      "\"$BASE-two\" (non développé)",
+      "undefined",
+      "\"one\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun développe les références $BASE vers des variables antérieures du fichier.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "```ts\n// run from /app/sub with: bun run ../app.ts\n// /app/.env has MARKER=root ; /app/sub has no .env\nconsole.log(process.env.MARKER);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"root\"",
+      "undefined",
+      "Il lève une erreur parce que .env n'a pas été trouvé",
+      "\"sub\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fichiers d'environnement se chargent par rapport au répertoire de travail (/app/sub), et non au répertoire du fichier d'entrée.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "```\nexport MODE=fast # trailing comment\n```\nAvec .env tel qu'indiqué, que vaut process.env.MODE ?",
+    "options": [
+      "\"fast # trailing comment\"",
+      "undefined",
+      "\"fast\"",
+      "\"export MODE\""
+    ],
+    "correctIndex": 2,
+    "explanation": "L'analyseur accepte le préfixe export et abandonne le commentaire final non entre guillemets.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```\nMULTILINE=\"a\\nb\"\n```\nAvec .env tel qu'indiqué (backslash-n dans des guillemets doubles), que vaut process.env.MULTILINE ?",
+    "options": [
+      "Le texte littéral a\\nb avec une barre oblique inverse",
+      "undefined",
+      "\"a\" (tronqué à l'échappement)",
+      "Une chaîne de deux lignes a\\nb (vrai saut de ligne)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs dotenv entre guillemets doubles développent \\n en un vrai saut de ligne.",
+    "docUrl": "https://bun.sh/docs/runtime/environment-variables",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('a.txt', 'héllo');\nconsole.log((await Bun.file('a.txt').arrayBuffer()).byteLength);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "5",
+      "7",
+      "6",
+      "Il lève une erreur parce que le texte ne peut pas être écrit"
+    ],
+    "correctIndex": 2,
+    "explanation": "é fait deux octets en UTF-8, donc 'héllo' occupe 6 octets.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('arr.json', '[1,2,3]');\nconsole.log(await Bun.file('arr.json').json());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"[1,2,3]\" (une chaîne)",
+      "1",
+      "Il lève une erreur parce que json() exige des objets",
+      "[ 1, 2, 3 ] (un tableau)"
+    ],
+    "correctIndex": 3,
+    "explanation": "json() analyse les tableaux JSON aussi bien que les objets.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('x.txt', 'abcdef');\nconsole.log(await Bun.file('x.txt').slice(2, 4).text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"cd\"",
+      "\"ab\"",
+      "\"cdef\"",
+      "\"\" (vide)"
+    ],
+    "correctIndex": 0,
+    "explanation": "slice(start, end) suit la sémantique Blob : les octets 2..3 de 'abcdef' sont 'cd'.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('empty.txt', '');\nconsole.log(Bun.file('empty.txt').size);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "0",
+      "-1",
+      "Il lève une erreur pour les fichiers vides"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un fichier vide rapporte une taille de 0.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```ts\nconst w = Bun.file('out.txt').writer();\nw.write('a');\nawait w.flush();\nw.write('b');\nw.end();\nconsole.log(await Bun.file('out.txt').text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"a\" (flush termine l'écrivain)",
+      "\"b\"",
+      "\"ab\"",
+      "Il lève une erreur parce que flush a fermé le fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "flush pousse 'a' sans terminer, puis 'b' s'ajoute pour faire 'ab'.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Bun.file('page.html', { type: 'text/html' }).type);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"text/html;charset=utf-8\" toujours",
+      "\"application/octet-stream\"",
+      "undefined",
+      "\"text/html\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Une option de type explicite est utilisée telle quelle pour le type du BunFile.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('n.bin', new Uint8Array([104, 105]));\nconsole.log(await Bun.file('n.bin').text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"hi\"",
+      "undefined",
+      "Il lève : le binaire ne peut pas être du texte",
+      "\"104,105\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Les octets 104 et 105 se décodent comme le ASCII 'h' et 'i'.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "```ts\nawait Bun.write('bad.json', 'not json');\ntry { await Bun.file('bad.json').json(); console.log('ok'); }\ncatch { console.log('threw'); }\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "ok",
+      "threw",
+      "not json",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un JSON invalide fait rejeter json(), ce que le catch rapporte.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```ts\nconst n = await Bun.write('five.txt', 'hello');\nconsole.log(n);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "\"hello\"",
+      "5",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun.write se résout au nombre d'octets écrits.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Bun.file('pic.png').type);\n```\nPour un chemin .png, qu'est-ce qui s'affiche ?",
+    "options": [
+      "\"application/octet-stream\"",
+      "\"text/png\"",
+      "undefined",
+      "\"image/png\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun devine le type MIME depuis l'extension .png.",
+    "docUrl": "https://bun.sh/docs/runtime/file-io",
+    "topics": [
+      "filesystem"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "```ts\nconst r = Bun.spawnSync(['echo', 'hi']);\nconsole.log(r.stdout.toString().trim(), r.exitCode);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined 0",
+      "hi undefined",
+      "hi 0",
+      "Il lève : spawnSync n'a pas de stdout"
+    ],
+    "correctIndex": 2,
+    "explanation": "spawnSync renvoie stdout comme un Buffer aux côtés de exitCode 0.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```ts\nconst out = await $`pwd`.cwd(import.meta.dir).text();\nconsole.log(out.trim() === import.meta.dir);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "undefined",
+      "Il lève : cwd est propre à spawn",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le .cwd() enchaîné exécute pwd dans le répertoire du module.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "```js\nconst p = Bun.spawn(['echo', 'hi']);\nconsole.log(typeof p.pid);\n```\nQu'est-ce qui s'affiche pour un processus lancé avec succès ?",
+    "options": [
+      "\"number\"",
+      "\"string\"",
+      "\"undefined\"",
+      "\"bigint\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Les processus lancés exposent un pid numérique immédiatement.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "```ts\nconst out = await $`echo ${4 + 2}`.text();\nconsole.log(out.trim());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"4 + 2\"",
+      "6",
+      "undefined",
+      "Il lève sur l'interpolation de nombres"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les nombres interpolés sont convertis en chaînes et échappés dans la commande.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "```ts\nconst out = await $`echo ${['a', 'b']}`.text();\nconsole.log(out.trim());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "[a,b]",
+      "\"a\"",
+      "a b",
+      "Il lève : les tableaux ne peuvent pas s'interpoler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les tableaux s'interpolent comme des arguments échappés joints par des espaces.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "```ts\nconst out = await $`echo ${\"$HOME\"}`.text();\nconsole.log(out.trim());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "Le répertoire personnel de l'utilisateur",
+      "undefined",
+      "(une ligne vide)",
+      "$HOME"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'interpolation est échappée/mise entre guillemets, donc le texte littéral $HOME est écho.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```ts\nconst p = Bun.spawn(['cat'], { stdin: 'pipe', stdout: 'pipe' });\np.stdin.write('hi');\np.stdin.end();\nconsole.log(await new Response(p.stdout).text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "hi",
+      "\"\" (rien, cat n'a reçu aucun stdin)",
+      "Il lève : stdin n'est pas inscriptible",
+      "hi\\n uniquement si écho"
+    ],
+    "correctIndex": 0,
+    "explanation": "Écrire dans le tube stdin de l'enfant et le terminer fait afficher 'hi' à cat.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "```ts\nconst r = await $`printf x`.bytes();\nconsole.log(r.length);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "2",
+      "1",
+      "undefined",
+      "Il lève : bytes() est propre à Response"
+    ],
+    "correctIndex": 1,
+    "explanation": "ShellPromise.bytes() se résout aux octets de stdout ; 'x' fait un octet.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "```ts\nconst r = await $`false`.quiet().nothrow();\nconsole.log(r.exitCode);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "0",
+      "undefined",
+      "1",
+      "Il lève malgré .nothrow()"
+    ],
+    "correctIndex": 2,
+    "explanation": "false sort avec 1, et nothrow renvoie le résultat plutôt que de lever.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "```ts\ntry { await $`exit 3`; console.log('ok'); } catch (e: any) { console.log(e.exitCode); }\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "ok",
+      "undefined",
+      "1",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sans nothrow, une sortie non nulle lève une ShellError portant exitCode 3.",
+    "docUrl": "https://bun.sh/docs/runtime/shell",
+    "topics": [
+      "process-and-shell"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "```ts\n// w.ts\nself.onmessage = (e) => { const d = e.data as Date; self.postMessage(d.getTime()); };\n// main\nconst w = new Worker('./w.ts', { type: 'module' });\nw.onmessage = (e) => console.log(e.data);\nw.postMessage(new Date(0));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "Un objet Date",
+      "0",
+      "Thu Jan 01 1970..."
+    ],
+    "correctIndex": 2,
+    "explanation": "Le clonage structuré préserve Date du côté worker ; getTime() répond 0.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "```ts\nconst rs = new ReadableStream({\n  start(c) { c.enqueue(new TextEncoder().encode('a')); c.enqueue(new TextEncoder().encode('b')); c.close(); }\n});\nconsole.log(await new Response(rs).text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"a\" uniquement",
+      "Il lève : Response exige une chaîne",
+      "undefined",
+      "\"ab\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Response consomme les morceaux du flux dans l'ordre, donnant 'ab'.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "```ts\nconst chunks: string[] = [];\nconst ws = new WritableStream({ write(chunk) { chunks.push(chunk); } });\nconst writer = ws.getWriter();\nawait writer.write('x');\nawait writer.close();\nconsole.log(chunks.join(''));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"x\"",
+      "\"\" (close abandonne les écritures)",
+      "undefined",
+      "Il lève : WritableStream est propre au navigateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'écrivain livre 'x' au sink avant la fermeture.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```ts\nconst ts = new TransformStream({ transform(chunk, c) { c.enqueue(String(chunk).toUpperCase()); } });\nconst out = new Response(new Blob(['ab']).stream().pipeThrough(ts));\nconsole.log(await out.text());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"ab\" inchangé",
+      "\"AB\"",
+      "Il lève : pipeThrough exige un lecteur",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "La transformation met chaque morceau en majuscules avant qu'il n'atteigne la réponse.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "```ts\nconst reader = new Blob(['hé']).stream().getReader();\nlet total = 0;\nfor (;;) { const { done, value } = await reader.read(); if (done) break; total += value.byteLength; }\nconsole.log(total);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "2",
+      "5",
+      "3",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "é fait deux octets UTF-8, donc le flux du blob porte 3 octets au total.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "```ts\nconst rs = new ReadableStream({ start(c) { c.enqueue(1); } });\nconst reader = rs.getReader();\nawait reader.cancel();\nconsole.log((await reader.read()).done);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève : impossible de lire après cancel",
+      "undefined",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Après cancel(), les lectures ultérieures se résolvent avec done: true.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```ts\n// module worker\nimport { helper } from './helper.ts';\nself.onmessage = () => self.postMessage(helper());\nconsole.log('worker with type module loaded');\n```\nCréé avec { type: 'module' }, le worker :",
+    "options": [
+      "S'exécute — les imports dans le worker module se résolvent",
+      "Échoue : les workers ne peuvent pas importer",
+      "Ne s'exécute que dans les navigateurs",
+      "Lève parce que type:'module' est invalide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les workers modules prennent en charge les imports ESM comme le graphe de modules principal.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "```ts\nconst w = new Worker('./w.ts');\nw.terminate();\nw.terminate();\nconsole.log('ok');\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève au deuxième terminate",
+      "ok",
+      "undefined",
+      "Il pend en attendant le worker"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() est idempotent ; l'appeler deux fois est sans danger.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "```ts\nlet total = 0;\nfor await (const chunk of new Blob(['ab', 'cde']).stream()) total += chunk.byteLength;\nconsole.log(total);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "Il lève : les flux Blob exigent un lecteur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Itérer le flux du blob somme 2 + 3 = 5 octets.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "```ts\nconst s = new Blob(['hi']).stream();\nconst r1 = s.getReader();\nr1.releaseLock();\nconst r2 = s.getReader();\nconsole.log(typeof r2.read);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève : un flux ne peut être verrouillé qu'une seule fois pour toujours",
+      "\"undefined\"",
+      "\"object\"",
+      "\"function\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Après releaseLock, le flux peut être verrouillé à nouveau par un nouveau lecteur.",
+    "docUrl": "https://bun.sh/docs/runtime/workers",
+    "topics": [
+      "workers-and-streams"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```\n$ bun install --dry-run\n```\nDans un clone frais avec un fichier de verrouillage, ensuite :",
+    "options": [
+      "node_modules est entièrement installé",
+      "Le fichier de verrouillage a été supprimé",
+      "node_modules est toujours absent ; seul un plan a été affiché",
+      "Les scripts de cycle de vie se sont exécutés"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'exécution à blanc ne change rien sur le disque.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "```json\n{ \"dependencies\": { \"left-pad\": \"1.3.0\" } }\n```\nAprès `bun add left-pad@1.3.0`, package.json enregistre left-pad comme :",
+    "options": [
+      "Exactement \"1.3.0\" sauf si --exact est passé",
+      "\"latest\"",
+      "Une URL de tarball",
+      "Une plage résolue depuis 1.3.0 (plage caret par défaut)"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'ajout ordinaire enregistre une plage caret ; --exact est nécessaire pour épingler la version nue.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```\n$ bun add ./vendor.tgz\n```\nEnsuite, importer le paquet vendu depuis node_modules :",
+    "options": [
+      "Fonctionne comme toute dépendance installée",
+      "Échoue : les tarballs exigent une extraction manuelle",
+      "Ne fonctionne que dans bun:test",
+      "Exige un redémarrage du shell"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les installations de tarball atterrissent dans node_modules avec une résolution normale.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "```\n$ bun pm cache rm\n$ bun install\n```\nL'installation ensuite :",
+    "options": [
+      "Échoue parce que le cache est requis",
+      "Re-télécharge les paquets dans un cache frais",
+      "Réutilise node_modules et saute les téléchargements",
+      "Supprime package.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vider le cache force un re-téléchargement mais les installations réussissent toujours.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "```toml\n[install]\nstrategy = \"isolated\"\n```\nAvec ce bunfig.toml, `bun install` produit :",
+    "options": [
+      "Un arbre plat unique à la racine",
+      "Aucun node_modules du tout",
+      "Des node_modules isolés par paquet plutôt qu'un arbre plat élevé unique",
+      "Uniquement un répertoire de fichier de verrouillage isolé"
+    ],
+    "correctIndex": 2,
+    "explanation": "La stratégie isolée reflète la disposition par dépendant de pnpm.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```\n$ bun install --ignore-scripts\n```\nPour une dépendance avec un script postinstall, ce script :",
+    "options": [
+      "S'exécute mais sa sortie est cachée",
+      "S'exécute deux fois pour la sécurité",
+      "Bloque l'installation avec une erreur",
+      "N'est pas exécuté pendant cette installation"
+    ],
+    "correctIndex": 3,
+    "explanation": "ignore-scripts saute les scripts de cycle de vie, utile lorsqu'ils sont non fiables ou inutiles.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "```\n$ NODE_ENV=production bun install\n```\nLes devDependencies telles que vitest sont :",
+    "options": [
+      "Omis, comme avec --production",
+      "Installés quand même",
+      "Installés mais non liés",
+      "Promus en dépendances"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les installations de production sautent les devDependencies même sans le drapeau explicite.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```\n# in packages/a of a monorepo\n$ bun install\n```\nQu'est-ce qui est installé ?",
+    "options": [
+      "Uniquement les deps de packages/a, verrouillées séparément",
+      "L'ensemble complet des dépendances de l'espace de travail racine selon le fichier de verrouillage racine",
+      "Rien : il échoue hors de la racine",
+      "Uniquement les deps de production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les installations depuis un sous-répertoire délèguent à la racine de l'espace de travail.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "```\n$ bun add --exact lodash\n```\npackage.json enregistre lodash comme :",
+    "options": [
+      "Une plage \"^4.x\"",
+      "\"latest\"",
+      "La version exacte résolue sans caret",
+      "\"*\""
+    ],
+    "correctIndex": 2,
+    "explanation": "--exact épingle la chaîne de version nue plutôt qu'une plage caret.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```\n$ bun link ../shared-lib\n```\nDans un autre projet, `bun link shared-lib` fait ensuite que les imports de shared-lib :",
+    "options": [
+      "Copient le code dans node_modules",
+      "Se téléchargent depuis le registre",
+      "Échouent sauf publication",
+      "Se résolvent vers les fichiers du répertoire lié"
+    ],
+    "correctIndex": 3,
+    "explanation": "La liaison branche le répertoire local dans la résolution par nom de paquet.",
+    "docUrl": "https://bun.sh/docs/pm/cli/install",
+    "topics": [
+      "package-manager"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```ts\nconst r = await Bun.build({ entrypoints: ['./a.ts'], outdir: './out' });\nconsole.log(r.success, r.outputs[0].path.endsWith('.js'));\n```\nAvec un a.ts valide, qu'est-ce qui s'affiche ?",
+    "options": [
+      "false true",
+      "true undefined",
+      "true true",
+      "Il lève : outputs n'a pas de path"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un build réussi rapporte success et un chemin de sortie .js.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```ts\nconst r = await Bun.build({ entrypoints: ['./i.ts'], outdir: './out', entryNaming: '[name].bundle.js' });\n```\nL'entrée i.ts émet vers :",
+    "options": [
+      "out/i.js (entryNaming ignoré)",
+      "out/[name].bundle.js littéralement",
+      "Il échoue : les crochets exigent un échappement",
+      "out/i.bundle.js"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le jeton [name] se développe en le nom de base de l'entrée sans extension.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```html\n<script type=\"module\" src=\"./app.ts\"></script>\n```\nAvec Bun.build({ entrypoints: ['./index.html'], outdir: './out' }), la sortie :",
+    "options": [
+      "Contient du JS bundlé avec la balise script réécrite",
+      "Est le HTML copié tel quel, app.ts ignoré",
+      "Échoue parce que les entrées HTML ne sont pas prises en charge",
+      "Est uniquement un manifeste JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les points d'entrée HTML bundlent les actifs référencés et émettent du HTML réécrit.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "```ts\nawait Bun.build({ entrypoints: ['./a.ts', './b.ts'], outdir: './out', splitting: false });\n```\na.ts et b.ts importent tous deux shared.ts ; la sortie :",
+    "options": [
+      "Émet un chunk partagé que les deux importent",
+      "Duplique le code de shared.ts dans a.js et b.js",
+      "Abandonne shared.ts du deuxième bundle",
+      "Échoue : splitting est requis pour deux entrées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les builds sans splitting rendent chaque entrée autonome.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "```ts\nconst r = await Bun.build({ entrypoints: ['./i.ts'], outdir: './out', packages: 'external' });\n```\ni.ts importe 'lodash' ; le bundle :",
+    "options": [
+      "Inline tout lodash dans le bundle",
+      "Échoue parce que lodash n'était pas listé",
+      "Laisse `import ... from 'lodash'` comme import au runtime",
+      "Télécharge lodash au moment du build"
+    ],
+    "correctIndex": 2,
+    "explanation": "packages:'external' garde chaque import de paquet externe.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "```ts\nawait Bun.build({ entrypoints: ['./i.ts'], outdir: './out', define: { 'process.env.DEBUG': 'false' }, minify: true });\n```\nLe code `if (process.env.DEBUG) { expensive() }` dans le bundle :",
+    "options": [
+      "Exécute expensive() parce que define est uniquement au runtime",
+      "Lève ReferenceError pour DEBUG",
+      "Garde la branche mais affiche un avertissement",
+      "A sa branche morte retirée par le minifieur"
+    ],
+    "correctIndex": 3,
+    "explanation": "define substitue false et minify plie la branche morte.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```ts\nimport cfg from './cfg.json';\nconsole.log(cfg.n);\n```\nBundlé avec le chargeur json par défaut, cfg.json = {\"n\": 5}, cela affiche :",
+    "options": [
+      "5",
+      "\"{\\\"n\\\": 5}\" (texte brut)",
+      "undefined",
+      "Il lève : le JSON exige un plugin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le chargeur json par défaut analyse le fichier en un objet.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "```ts\nawait Bun.build({ entrypoints: ['./i.ts'], outdir: './out', target: 'browser' });\n```\ni.ts importe un paquet avec des conditions d'exports browser et node ; le bundle utilise :",
+    "options": [
+      "La condition bun",
+      "La condition browser",
+      "La condition node toujours",
+      "Les deux, dupliquées"
+    ],
+    "correctIndex": 1,
+    "explanation": "La cible navigateur résout la condition d'exports browser.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```ts\nconst r = await Bun.build({ entrypoints: ['./i.ts'], root: './src', outdir: './out', naming: '[dir]/[name]-[hash].[ext]' });\n```\nPour src/pages/home.ts, le chemin de sortie contient :",
+    "options": [
+      "home.js sans répertoire",
+      "src/pages/home.js littéralement",
+      "pages/home-<hash>.js (jeton dir préservé)",
+      "Il échoue : [dir] exige splitting"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le jeton [dir] reflète le chemin par rapport à root.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "```ts\nawait Bun.build({ entrypoints: ['./i.ts'], outdir: './out', loader: { '.md': 'text' } });\n```\ni.ts : `import md from './note.md'` avec note.md = '# Hi' — md est :",
+    "options": [
+      "Un objet analysé depuis le markdown",
+      "La chaîne du chemin de fichier",
+      "undefined",
+      "La chaîne \"# Hi\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Le chargeur text transforme le contenu du fichier en une liaison de chaîne.",
+    "docUrl": "https://bun.sh/docs/bundler",
+    "topics": [
+      "bundler"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'ts' });\nconsole.log(tr.transformSync('export interface U { a: number } const x = 1;').code.includes('interface'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "Il lève sur les interfaces",
+      "false",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les interfaces sont effacées du code transformé.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'jsx' });\nconst { code } = tr.transformSync('const el = <>hi</>;');\nconsole.log(code.includes('Fragment'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève : les fragments exigent React 18",
+      "undefined",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fragments se compilent en appels jsx Fragment sous le runtime automatique.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'ts' });\nconsole.log(tr.scanImports(\"import a from './a'; import b from 'react';\"));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "[ './a', 'react' ]",
+      "[ 'a', 'b' ]",
+      "[] (vide)",
+      "Il lève : scanImports exige un chemin de fichier"
+    ],
+    "correctIndex": 0,
+    "explanation": "scanImports liste les spécifieur de modules dans l'ordre source.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'ts' });\nconsole.log(tr.transformSync('enum E { A }').code.includes('E'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "true",
+      "Il lève sur les enums",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les enums génèrent du code au runtime mentionnant E.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'tsx', jsx: { runtime: 'automatic', importSource: 'react' } });\nconsole.log(tr.transformSync('<span>x</span>').code.includes('jsx'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "React.createElement",
+      "true",
+      "Il lève : automatic exige classic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le runtime automatique émet des appels jsx().",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'js' });\nconsole.log(tr.transformSync('const n = 1_000;').code.includes('1_000'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève : les séparateurs ne sont pas pris en charge",
+      "1000 comme nombre",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le séparateur est préservé pour les cibles modernes.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```ts\n// build-info.ts: export function answer() { return 42; }\nimport { answer } from './build-info.ts' with { type: 'macro' };\nconsole.log(answer);\n```\nEn exécutant main.ts avec bun run, answer dans le code de sortie est :",
+    "options": [
+      "Le littéral 42 inline",
+      "Une valeur de fonction au runtime",
+      "Une erreur de macro levée",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les appels de macro s'évaluent au moment de la transpilation et inline leur résultat.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'tsx' });\nconst { code } = tr.transformSync('const el = <p>hi</p>;');\nconsole.log(code.includes('<p>'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "false",
+      "Il lève : le chargeur tsx exige des fichiers",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le JSX est transformé, donc aucune balise brute ne subsiste.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'ts' });\nconsole.log(tr.transformSync('type ID = string;').code.trim());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"type ID = string;\"",
+      "undefined",
+      "\"\" (vide, code uniquement typé effacé)",
+      "Il lève sur les alias de type"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un alias de type solitaire se transpile en rien.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "```ts\nconst tr = new Bun.Transpiler({ loader: 'ts', target: 'browser' });\nconsole.log(tr.transformSync('const y = a?.b;').code.includes('?.'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true (jamais abaissé)",
+      "Il lève : la cible browser n'est pas prise en charge",
+      "undefined",
+      "false (abaissé pour les navigateurs plus anciens)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La cible navigateur transpile le chaînage optionnel en une expression conditionnelle.",
+    "docUrl": "https://bun.sh/docs/runtime/transpiler",
+    "topics": [
+      "transpiler"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```dockerfile\nFROM oven/bun:1-slim\nWORKDIR /app\nCOPY app ./app\nENTRYPOINT [\"./app\"]\n```\nOù ./app vient de `bun build --compile` sur l'hôte, cette image :",
+    "options": [
+      "Échoue : pas de binaire bun dans l'image slim",
+      "Exige aussi la copie de node_modules",
+      "S'exécute sans installer Bun à l'intérieur",
+      "Exige aussi la copie de l'arbre des sources"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le binaire compilé porte son runtime, donc la base slim suffit.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "```dockerfile\nCOPY package.json bun.lock ./\nRUN bun install --production\nCOPY . .\n```\nCopier ensuite uniquement les sources (sans changement de manifeste) signifie que la couche d'installation :",
+    "options": [
+      "Se réexécute parce que COPY . . l'a touchée",
+      "Échoue parce que bun.lock manque",
+      "Re-télécharge tout",
+      "Est réutilisée depuis le cache à la reconstruction"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'empilement manifeste-d'abord met les installations en cache entre les changements de code.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "```bash\nbun build --compile --target=bun-windows-x64 ./main.ts --outfile app\n```\nSur la machine de build Linux, le fichier produit est :",
+    "options": [
+      "Un exécutable Windows (PE), malgré l'absence de .exe dans le nom",
+      "Un binaire ELF Linux",
+      "Un script shell",
+      "Une erreur : les cibles croisées exigent --compile --outfile .exe"
+    ],
+    "correctIndex": 0,
+    "explanation": "La compilation croisée cible le format Windows quel que soit le nom de sortie.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "```ts\nconst txt = await Bun.file('./data.txt').text();\nconsole.log(txt);\n```\nAprès `bun build --compile ./main.ts --outfile app` et la copie de seulement app sur une machine propre, exécuter ./app :",
+    "options": [
+      "Affiche le contenu du fichier embarqué au moment du build",
+      "Échoue/ne lit rien pour data.txt : il n'a pas été embarqué",
+      "Embarque data.txt automatiquement",
+      "Lit data.txt depuis le chemin de la machine de build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les lectures relatives sur disque ne sont pas embarquées par --compile.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "```ts\nimport txt from './data.txt' with { type: 'text' };\nconsole.log(txt);\n```\nCompilé avec `bun build --compile`, copié seul sur une machine propre, ./app :",
+    "options": [
+      "Échoue exactement comme une lecture relative",
+      "Affiche le chemin du fichier",
+      "Affiche toujours le contenu de data.txt (embarqué comme texte)",
+      "Affiche undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les imports de texte sont bundlés dans la charge utile de l'exécutable.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "```bash\nbun build --compile --minify ./app.ts --outfile app\n./app\n```\nSur une machine sans Bun, ./app :",
+    "options": [
+      "Échoue : minify exige Bun au runtime",
+      "Affiche le code source",
+      "Exige node_modules à côté",
+      "Exécute le programme (minifié) normalement"
+    ],
+    "correctIndex": 3,
+    "explanation": "La minification est au moment du build uniquement ; le binaire est autonome.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```dockerfile\nFROM scratch\nCOPY app /app\nENTRYPOINT [\"/app\"]\n```\nAvec app issue de `bun build --compile`, le conteneur :",
+    "options": [
+      "S'exécute correctement sur une image de base vide",
+      "Échoue : scratch n'a pas de libc pour Bun",
+      "Exige oven/bun comme base quand même",
+      "Exige un shell pour démarrer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un exécutable compilé est assez autonome statiquement pour une base scratch.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "```bash\nls -la app\n```\nAprès `bun build --compile ./tiny.ts --outfile app` pour un script de 3 lignes, la taille de app est typiquement :",
+    "options": [
+      "Environ 200 octets, comme le script",
+      "Des dizaines de mégaoctets (runtime embarqué)",
+      "Exactement la taille du script plus 1 KB",
+      "0 octet jusqu'à la première exécution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Porter le runtime domine la taille.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "```dockerfile\nFROM oven/bun:1\nUSER bun\nWORKDIR /app\n```\nLa ligne USER :",
+    "options": [
+      "Crée l'utilisateur bun s'il manque (elle échoue sinon)",
+      "Désactive l'analyse de FROM",
+      "Exécute les commandes/processus ultérieurs comme l'utilisateur bun non privilégié",
+      "Est requise pour que COPY fonctionne"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'image officielle livre un utilisateur bun ; USER le sélectionne pour un privilège réduit.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "```bash\nbun build --compile --target=bun-linux-x64-baseline ./main.ts --outfile app && ./app\n```\nL'avantage du binaire baseline :",
+    "options": [
+      "Il tourne plus vite sur les machines AVX2",
+      "Il tourne sur les machines ARM",
+      "Il est plus petit que la cible moderne",
+      "Il tourne sur les anciens CPU x64 sans AVX2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Baseline évite les jeux d'instructions plus récents pour une compatibilité CPU plus large.",
+    "docUrl": "https://bun.sh/docs/bundler/executables",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```ts\nconst server = Bun.serve({ port: 3000, fetch: () => new Response('x') });\nconsole.log(server.port);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "\"3000\" (chaîne)",
+      "3000",
+      "Il lève : port est en écriture seule"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.port reflète le port d'écoute configuré/réel comme un nombre.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "```ts\nBun.serve({\n  fetch(req, server) {\n    server.timeout(req, 0);\n    return new Response('slow');\n  }\n});\n```\nL'effet de server.timeout(req, 0) est :",
+    "options": [
+      "Tout le serveur perd son délai",
+      "La requête est annulée instantanément",
+      "Il définit une échéance de handler à 0 seconde",
+      "Cette requête est exemptée du délai d'inactivité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le 0 par requête désactive le délai d'inactivité pour les handlers en flux.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "```ts\nconst server = Bun.serve({ fetch: () => new Response('x') });\nserver.unref();\nconsole.log('main done');\n```\nSi rien d'autre ne garde la boucle en vie, le processus :",
+    "options": [
+      "Sort après l'affichage, malgré le serveur à l'écoute",
+      "Pend indéfiniment à servir",
+      "Plante avec une erreur unref",
+      "Redémarre le serveur automatiquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "unref retire la prise de maintien en vie du serveur sur la boucle d'événements.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "```ts\nconst server = Bun.serve({ unix: '/tmp/app.sock', fetch: () => new Response('x') });\n```\nLes clients atteignent ce serveur en :",
+    "options": [
+      "http://localhost:3000",
+      "Se connectant au socket Unix /tmp/app.sock",
+      "http://localhost:80",
+      "Le chemin de fichier comme hôte d'URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option unix lie un fichier socket plutôt qu'un port TCP.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "```ts\nBun.serve({\n  error(e) { return new Response('boom', { status: 500 }); },\n  fetch() { throw new Error('kaput'); }\n});\n```\nUne requête reçoit :",
+    "options": [
+      "Une page de plantage non interceptée",
+      "200 vide",
+      "500 avec corps 'boom'",
+      "Elle pend jusqu'au délai d'inactivité"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le handler d'erreur convertit l'exception en la réponse 500.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "```ts\nconst n = server.closeIdleConnections();\nconsole.log(n >= 0);\n```\nAprès la fermeture des keep-alives inactifs, cela affiche :",
+    "options": [
+      "false",
+      "undefined",
+      "Il lève : la méthode exige un rappel",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "closeIdleConnections renvoie un compte, qui est >= 0.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "```ts\nBun.serve({ fetch(req) { return new Response(req.headers.get('x-test') ?? 'none'); } });\n```\nUne requête avec l'en-tête `x-test: 42` reçoit comme corps :",
+    "options": [
+      "42",
+      "none",
+      "Il lève : les en-têtes exigent req.headers()",
+      "42 comme JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les en-têtes sont lisibles sans tenir compte de la casse via req.headers.get.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "```ts\nreturn Response.redirect('/login');\n```\nLe statut de cette réponse est :",
+    "options": [
+      "301 toujours",
+      "302 par défaut",
+      "307 avec corps préservé",
+      "200"
+    ],
+    "correctIndex": 1,
+    "explanation": "Response.redirect vaut par défaut 302 Found.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "```ts\nreturn Response.json(null);\n```\nLe corps envoyé est :",
+    "options": [
+      "\"\" (vide)",
+      "undefined",
+      "null",
+      "Il lève sur null"
+    ],
+    "correctIndex": 2,
+    "explanation": "json(null) sérialise vers le texte JSON null.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "```ts\nconst server = Bun.serve({ fetch: () => new Response('x') });\nawait server.stop();\nawait fetch(`http://localhost:${server.port}/`);\n```\nLe fetch après stop() :",
+    "options": [
+      "Renvoie 'x' depuis un socket en cache",
+      "Pend indéfiniment",
+      "Renvoie 404",
+      "Rejette (connexion refusée)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un serveur arrêté n'accepte aucune nouvelle connexion.",
+    "docUrl": "https://bun.sh/docs/runtime/http/server",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```ts\nBun.serve({ routes: { '/users/:id': req => new Response(req.params.id) },\n  fetch: () => new Response('fallback', { status: 404 }) });\n```\nGET /USERS/42 renvoie :",
+    "options": [
+      "42",
+      "Il lève sur les chemins en majuscules",
+      "404 'fallback' (manqué pour sensibilité à la casse)",
+      "301 vers /users/42"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins sont sensibles à la casse, donc la route ne correspond pas.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/search': req => new Response(new URL(req.url).searchParams.get('q') ?? 'none') }\n```\nGET /search?q=bun+test renvoie comme corps :",
+    "options": [
+      "bun+test littéralement",
+      "none",
+      "Il renvoie 404 à cause de la requête",
+      "bun test"
+    ],
+    "correctIndex": 3,
+    "explanation": "La route correspond sur le chemin ; '+' dans le décodage de requête devient un espace.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/items/:id.json': req => new Response(req.params.id) }\n```\nGET /items/42.json renvoie :",
+    "options": [
+      "42",
+      "42.json",
+      "items",
+      "Il renvoie 404 : les paramètres ne peuvent pas précéder des suffixes"
+    ],
+    "correctIndex": 0,
+    "explanation": "La capture :id s'arrête avant le suffixe littéral .json.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/greet/:name': req => new Response(req.params.name) }\n```\nGET /greet/Jane%20Doe renvoie :",
+    "options": [
+      "Jane%20Doe",
+      "Jane Doe",
+      "Jane+Doe",
+      "Il lève sur une entrée encodée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les paramètres sont décodés en pourcentage pour le handler.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/files/:name': req => new Response(req.params.name) }\n```\nGET /files/a%2Fb renvoie comme paramètre name :",
+    "options": [
+      "a%2Fb",
+      "a",
+      "a/b",
+      "Il renvoie 404 sur les barres obliques encodées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le décodage de %2F donne une barre oblique dans la valeur du paramètre.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/a': new Response('A'), '/a/b': new Response('AB') }\n```\nGET /a?x=1 renvoie :",
+    "options": [
+      "404 fallback",
+      "A?x=1",
+      "Il lève sur les chaînes de requête",
+      "A (requête ignorée pour l'appariement)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La route statique correspond au seul pathname.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/static/*': req => new Response(req.path) }\n```\nGET /static/css/app.css renvoie comme corps :",
+    "options": [
+      "/static/css/app.css",
+      "css/app.css",
+      "static",
+      "Il renvoie 404 : le générique est à un seul segment"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.path est le pathname complet de la requête.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/static/*': { dir: './public' } }\n```\nGET /static/../secret.txt renvoie :",
+    "options": [
+      "Le contenu de ../secret.txt",
+      "404 (les segments .. non canoniques sont rejetés)",
+      "301 vers /secret.txt",
+      "Il sert ./public/secret.txt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les routes répertoire décodent le pourcentage une fois et rejettent avec 404 les chemins contenant des segments . ou .., afin que la traversée ne puisse pas échapper au répertoire servi.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "```ts\nroutes: { '/t': { GET: () => new Response('get') } }, fetch: () => new Response('fb')\n```\nPOST /t renvoie :",
+    "options": [
+      "get",
+      "405 de Bun automatiquement",
+      "fb (aucun handler POST, retombe)",
+      "Il lève une erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les cartes par méthode sans le verbe retombent sur fetch.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "```ts\nconst u = new URL(req.url);\nu.searchParams.get('tag');\n```\nPour GET /x?tag=a&tag=b, get('tag') renvoie :",
+    "options": [
+      "\"b\" (la dernière valeur)",
+      "\"a,b\"",
+      "[\"a\", \"b\"]",
+      "\"a\" (la première valeur)"
+    ],
+    "correctIndex": 3,
+    "explanation": "URLSearchParams.get renvoie la première valeur correspondante.",
+    "docUrl": "https://bun.sh/docs/runtime/http/routing",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "```ts\nconst n = ws.send('hello');\nconsole.log(n);\n```\nSur un socket ouvert sain, n vaut :",
+    "options": [
+      "-1",
+      "true",
+      "5",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "send renvoie le nombre d'octets pour un message 'hello' mis en file.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "```ts\nwebsocket: { open(ws) { ws.terminate(); } }\n```\nLe client observe :",
+    "options": [
+      "Une fermeture normale 1000 'bye'",
+      "Rien : terminate est un no-op côté serveur",
+      "Une trame de fermeture 1011",
+      "La connexion tombe sans une fermeture propre 1000 (anormale/1006)"
+    ],
+    "correctIndex": 3,
+    "explanation": "terminate() saute la poignée de main de fermeture, donc les navigateurs rapportent une fermeture anormale.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "```ts\nfetch(req, server) { server.upgrade(req, { headers: { 'X-Room': '42' } }); }\n```\nLa réponse de poignée de main du client inclut :",
+    "options": [
+      "L'en-tête x-room: 42",
+      "Aucun en-tête personnalisé possible sur upgrade",
+      "Une redirection 302 à la place",
+      "Il lève : upgrade ne prend que des données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les en-têtes d'upgrade sont attachés à la réponse 101 Switching Protocols.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```ts\nwebsocket: { message(ws, msg) { ws.pause(); console.log(ws.isPaused); ws.resume(); } }\n```\nLe journal affiche :",
+    "options": [
+      "false",
+      "true",
+      "Il lève : pause est propre au client",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Entre pause() et resume(), isPaused rapporte true.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "```ts\nconst socket = new WebSocket('ws://localhost:3000', { headers: { Authorization: 'Bearer t' } });\n```\nDans Bun, ce client :",
+    "options": [
+      "Lève : les navigateurs interdisent les en-têtes personnalisés partout",
+      "Ignore silencieusement les en-têtes",
+      "Envoie l'en-tête Authorization sur la requête d'upgrade",
+      "L'envoie comme premier message à la place"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le client de Bun accepte une option headers que les navigateurs n'ont pas.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```ts\nwebsocket: { close(ws, code, reason) { console.log(code, reason); } }\n// client: socket.close(4001, 'going away')\n```\nLe serveur journalise :",
+    "options": [
+      "1000 (vide)",
+      "1006 (codes personnalisés retirés)",
+      "Il ne se déclenche jamais pour les fermetures clientes",
+      "4001 going away"
+    ],
+    "correctIndex": 3,
+    "explanation": "close(code, reason) livre exactement ces valeurs au handler de fermeture.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "```ts\nws.cork(() => { ws.send('a'); ws.send('b'); });\n```\nLe client reçoit :",
+    "options": [
+      "Les deux messages 'a' et 'b', vidés après le rappel",
+      "Uniquement 'b' (la dernière écriture gagne)",
+      "Rien avant le prochain tick manuel",
+      "Un seul message texte fusionné 'ab'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le bouchage groupe les écritures sous-jacentes ; chaque send reste son propre message.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```ts\nwebsocket: { maxPayloadLength: 1024 }\n// client sends a 2048-byte message\n```\nLe serveur :",
+    "options": [
+      "Le tronque à 1024 octets",
+      "Ferme ce socket avec 1009",
+      "Le livre en deux messages",
+      "Lève uniquement dans le handler de message"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les messages dépassant maxPayloadLength (16 Mo par défaut) se ferment avec 1009.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "```ts\nconsole.log(ws.send(''));\n```\nEnvoyer une charge utile vide renvoie :",
+    "options": [
+      "-1",
+      "false",
+      "0",
+      "Il lève sur les envois vides"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les envois vides réussissent mais rapportent 0 octet.",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "```ts\n// client\nsocket.ping();\n// server websocket: { ping(ws, data) { console.log('ping', data.length); } }\n```\nLe serveur journalise :",
+    "options": [
+      "pong 0",
+      "Il lève : les clients ne peuvent pas pinger",
+      "Rien : ping est propre au serveur",
+      "ping 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clients Bun peuvent pinger, et le handler ping du serveur se déclenche avec la charge utile (vide).",
+    "docUrl": "https://bun.sh/docs/runtime/http/websockets",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```ts\nconst db = new Database(':memory:');\ndb.run('CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT)');\ndb.query('INSERT INTO t(name) VALUES (?)').run('Ada');\nconsole.log(db.query('SELECT name FROM t').get());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "[ 'Ada' ]",
+      "undefined",
+      "{ name: 'Ada' }",
+      "Il lève : get exige des paramètres"
+    ],
+    "correctIndex": 2,
+    "explanation": "get() renvoie la première ligne comme un objet.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "```ts\nconsole.log(db.query('SELECT COUNT(*) AS n FROM t').get());\n```\nAvec 3 lignes dans t, qu'est-ce qui s'affiche ?",
+    "options": [
+      "3",
+      "{ count: 3 }",
+      "undefined",
+      "{ n: 3 }"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'alias n façonne l'objet renvoyé.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```ts\nconst r = db.query('UPDATE t SET name=? WHERE id=?').run('x', 999);\nconsole.log(r.changes);\n```\nLorsqu'aucune ligne n'a l'id 999, changes vaut :",
+    "options": [
+      "0",
+      "1",
+      "undefined",
+      "Il lève sur les mises à jour à zéro ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "run() rapporte combien de lignes ont changé : zéro ici.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "```ts\nconsole.log(db.query('SELECT 1 AS one WHERE 0').get());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "null",
+      "{ one: 1 }",
+      "Il lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "get() renvoie null lorsque le résultat n'a aucune ligne.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "```ts\nconst a = new Database(':memory:');\na.exec('CREATE TABLE t(x)');\nconst b = new Database(':memory:');\nconsole.log(b.query('SELECT * FROM t').all());\n```\nQue se passe-t-il ?",
+    "options": [
+      "Il renvoie les lignes de a",
+      "Il renvoie []",
+      "Il lève : aucune table de ce nom dans b",
+      "Il renvoie undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque Database :memory: est une base de données vide séparée.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "```ts\nconst db = new Database('app.db');\ndb.exec('PRAGMA journal_mode=WAL');\nconsole.log(db.query('PRAGMA journal_mode').get());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "{ journal_mode: 'delete' }",
+      "undefined",
+      "Il lève : WAL exige un fichier (il fonctionne sur les fichiers)",
+      "{ journal_mode: 'wal' }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sur une base adossée à un fichier, le mode WAL prend effet et le pragma rapporte 'wal'.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "```ts\nconst ins = db.query('INSERT INTO b(data) VALUES (?)');\nins.run(new Uint8Array([1, 2, 3]));\nconsole.log(db.query('SELECT data FROM b').get().data);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "Uint8Array(3) [ 1, 2, 3 ]",
+      "\"\\x01\\x02\\x03\" chaîne",
+      "ArrayBuffer",
+      "Il lève : les blobs exigent Buffer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les blobs font un aller-retour comme Uint8Array.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "```ts\ndb.query('SELECT ? AS v').get(1.5);\nconsole.log(typeof db.query('SELECT 1.5 AS v').get().v);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"string\"",
+      "\"number\"",
+      "\"bigint\"",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les colonnes REAL reviennent comme des nombres JavaScript.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```ts\nfor (const row of db.query('SELECT n FROM t ORDER BY n').iterate()) console.log(row.n);\n```\nAvec n = 1, 2 insérés, cela affiche :",
+    "options": [
+      "{ n: 1 } puis { n: 2 } comme texte",
+      "Un seul tableau",
+      "1 puis 2",
+      "Il lève : iterate exige async"
+    ],
+    "correctIndex": 2,
+    "explanation": "iterate() produit les objets lignes un à un.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "```ts\ndb.close();\nconsole.log(db.query('SELECT 1').get());\n```\nQue se passe-t-il ?",
+    "options": [
+      "Affiche { '1': 1 }",
+      "Renvoie null",
+      "Se rouvre automatiquement",
+      "Il lève : la base de données est fermée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Utiliser une Database fermée lève une erreur.",
+    "docUrl": "https://bun.sh/docs/runtime/sqlite",
+    "topics": [
+      "sqlite"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen, toCString } from 'bun:ffi';\n// C: const char* greeting() returns pointer to \"hi\"\nconst lib = dlopen('./x.so', { greeting: { args: [], returns: 'ptr' } });\nconsole.log(toCString(lib.symbols.greeting()));\n```\nQu'est-ce qui s'affiche (pour cette fonction C) ?",
+    "options": [
+      "L'adresse numérique",
+      "undefined",
+      "hi",
+      "Il lève : les retours ptr ne peuvent pas être lus"
+    ],
+    "correctIndex": 2,
+    "explanation": "toCString copie la chaîne pointée 'hi'.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\nconst lib = dlopen('./m.so', { answer: { args: [], returns: 'u8' } });\nconsole.log(lib.symbols.answer());\n```\nPour une fonction C renvoyant (unsigned char)255, qu'est-ce qui s'affiche ?",
+    "options": [
+      "-1",
+      "\"255\"",
+      "Il boucle à 0",
+      "255"
+    ],
+    "correctIndex": 3,
+    "explanation": "u8 marshal toute la plage d'octets non signés 0–255.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\nconst lib = dlopen('./m.so', { neg: { args: ['i32'], returns: 'i32' } });\nconsole.log(lib.symbols.neg(5));\n```\nPour C int neg(int x){ return -x; }, qu'est-ce qui s'affiche ?",
+    "options": [
+      "-5",
+      "5",
+      "4294967291",
+      "Il lève sur les négatifs"
+    ],
+    "correctIndex": 0,
+    "explanation": "i32 est signé, donc le résultat est -5.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen, ptr } from 'bun:ffi';\nconst lib = dlopen('./s.so', { slen: { args: ['ptr'], returns: 'i32' } });\nconst buf = new TextEncoder().encode('hello\\0');\nconsole.log(lib.symbols.slen(ptr(buf)));\n```\nPour C int slen(const char*), qu'est-ce qui s'affiche ?",
+    "options": [
+      "6",
+      "5",
+      "undefined",
+      "Il lève : ptr exige uniquement ArrayBuffer"
+    ],
+    "correctIndex": 1,
+    "explanation": "ptr(buf) + le terminateur NUL laisse C strlen voir 'hello'.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\nconst lib = dlopen('./b.so', { yes: { args: [], returns: 'bool' } });\nconsole.log(lib.symbols.yes());\n```\nPour C bool yes(){ return true; }, qu'est-ce qui s'affiche ?",
+    "options": [
+      "1",
+      "\"true\"",
+      "true",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "bool renvoie un booléen JS.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\nconst lib = dlopen('./f.so', { half: { args: ['f32'], returns: 'f32' } });\nconsole.log(lib.symbols.half(5));\n```\nPour C float half(float x), qu'est-ce qui s'affiche (approximativement) ?",
+    "options": [
+      "2",
+      "\"2.5\"",
+      "Il lève : f32 exige des arguments f64",
+      "2.5"
+    ],
+    "correctIndex": 3,
+    "explanation": "f32 marshal des flottants simple précision ; 5/2 = 2.5.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen, FFIType } from 'bun:ffi';\nconst calls: number[] = [];\nconst lib = dlopen('./c.so', { run: { args: [FFIType.fun({ args: ['i32'], returns: 'void' })], returns: 'void' } });\nlib.symbols.run((n: number) => calls.push(n));\n// C calls cb(3) then cb(4)\nconsole.log(calls.join(','));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "3,4",
+      "undefined",
+      "Il lève : les rappels JS sont uniquement async",
+      "4 uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "La fonction C invoque le rappel JS de façon synchrone avec 3 puis 4.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen, CString } from 'bun:ffi';\nconst lib = dlopen('./x.so', { name: { args: [], returns: 'ptr' } });\nconsole.log(new CString(lib.symbols.name()).toString());\n```\nPour un C name() renvoyant \"bun\", qu'est-ce qui s'affiche ?",
+    "options": [
+      "L'adresse comme une chaîne",
+      "bun",
+      "undefined",
+      "Il lève : CString est en entrée uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "CString enveloppe le pointeur et toString() le lit comme une chaîne JS.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\nconst lib = dlopen('./b.so', { code: { args: ['bool'], returns: 'i32' } });\nconsole.log(lib.symbols.code(true));\n```\nPour C int code(bool flag) { return flag ? 7 : 9; }, qu'est-ce qui s'affiche ?",
+    "options": [
+      "9",
+      "true",
+      "7",
+      "Il lève : les arguments bool exigent FFIType.bool"
+    ],
+    "correctIndex": 2,
+    "explanation": "Déclarer l'argument 'bool' laisse Bun marshaler JS true en un booléen C, donc la branche C renvoie 7.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "```ts\nimport { dlopen } from 'bun:ffi';\ntry { dlopen('./does-not-exist.so', { f: { args: [], returns: 'void' } }); console.log('loaded'); }\ncatch { console.log('failed'); }\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "loaded",
+      "undefined",
+      "Il pend",
+      "failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "dlopen lève de façon synchrone pour une bibliothèque manquante.",
+    "docUrl": "https://bun.sh/docs/runtime/ffi",
+    "topics": [
+      "ffi"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "```ts\nimport { basename, extname } from 'node:path';\nconsole.log(basename('/a/b/c.txt'), extname('app.test.ts'));\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "c.txt app.test.ts",
+      "a/b/c.txt .ts",
+      "c.txt .ts",
+      "Il lève : node:path est un stub"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les helpers de chemin fonctionnent comme dans Node.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "```ts\nimport { format } from 'node:util';\nconsole.log(format('%s-%d', 'a', 3));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "%s-%d a 3",
+      "a 3",
+      "Il lève : util.format manque",
+      "a-3"
+    ],
+    "correctIndex": 3,
+    "explanation": "util.format substitue les espaces réservés.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "```ts\nimport { createHash } from 'node:crypto';\nconsole.log(createHash('sha256').update('abc').digest('hex').slice(0, 8));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "ba7816bf",
+      "e3b0c442",
+      "5d41402a",
+      "Il lève : crypto exige la CLI OpenSSL"
+    ],
+    "correctIndex": 0,
+    "explanation": "SHA-256 de 'abc' commence par ba7816bf….",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Buffer.concat([Buffer.from('a'), Buffer.from('b')]).toString());\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "[object Object]",
+      "ab",
+      "a,b",
+      "Il lève : Buffer est propre à Node"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buffer fonctionne sous Bun, y compris concat.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "```ts\nimport { setTimeout as delay } from 'node:timers/promises';\nconsole.log(await delay(1, 'x'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "Il lève : timers/promises manque",
+      "x",
+      "1"
+    ],
+    "correctIndex": 2,
+    "explanation": "La promesse se résout avec la valeur fournie après le délai.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "```ts\nimport { promisify } from 'node:util';\nconst fn = (cb: any) => cb(null, 5);\nconsole.log(await promisify(fn)());\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "Il lève sur les rappels synchrones",
+      "null",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "promisify adapte le rappel à une promesse se résolvant à 5.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```ts\nimport { parse } from 'node:querystring';\nconsole.log(parse('a=1&b=2'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "{ a: '1', b: '2' }",
+      "{ a: 1, b: 2 }",
+      "\"a=1&b=2\"",
+      "Il lève : querystring retiré"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs restent des chaînes dans l'analyse querystring.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "```ts\nimport { strict as assert } from 'node:assert';\nassert.equal(1 + 1, 2);\nconsole.log('ok');\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "Sortie AssertionError",
+      "ok",
+      "Il lève : assert diffère dans Bun",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "assert passe pour une égalité vraie.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "```ts\nconst cjs = require('./cjs.js');\nconsole.log(cjs.x);\n```\nAvec cjs.js = `module.exports = { x: 1 }`, qu'est-ce qui s'affiche ?",
+    "options": [
+      "undefined",
+      "Il lève : require est uniquement ESM",
+      "1",
+      "\"{ x: 1 }\""
+    ],
+    "correctIndex": 2,
+    "explanation": "require de CJS renvoie son objet d'exports.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof process.pid);\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "\"string\"",
+      "\"undefined\"",
+      "Il lève : pid est interne à Node",
+      "\"number\""
+    ],
+    "correctIndex": 3,
+    "explanation": "process.pid est rempli par Bun.",
+    "docUrl": "https://bun.sh/docs/runtime/node-api",
+    "topics": [
+      "node-compatibility"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"dev\": \"ts-node src/index.ts\" } }\n```\nScript de développement migré au minimum :",
+    "options": [
+      "\"dev\": \"bun run dev\"",
+      "\"dev\": \"node src/index.ts\"",
+      "\"dev\": \"bun src/index.ts\"",
+      "Inchangé : ts-node transmet à Bun"
+    ],
+    "correctIndex": 2,
+    "explanation": "Échangez le lanceur ; le fichier d'entrée reste.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"dev\": \"nodemon --exec ts-node src/index.ts\" } }\n```\nMigré avec le watcher de Bun :",
+    "options": [
+      "\"dev\": \"bun run nodemon\"",
+      "\"dev\": \"node --watch src/index.ts\"",
+      "\"dev\": \"bunx nodemon\"",
+      "\"dev\": \"bun --watch src/index.ts\""
+    ],
+    "correctIndex": 3,
+    "explanation": "bun --watch remplace nodemon+ts-node en un seul.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof __dirname);\n```\nDans un fichier ESM .ts exécuté par Bun, cela affiche :",
+    "options": [
+      "\"string\"",
+      "\"undefined\"",
+      "Il lève : __dirname est propre à CJS",
+      "\"object\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun fournit __dirname pour les modules, contrairement à l'ESM Node pur.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "```bash\n#!/usr/bin/env node\n```\nPour une CLI .ts exécutable migrée vers Bun, le shebang devient :",
+    "options": [
+      "#!/usr/bin/env ts-node",
+      "#!/usr/bin/env bun",
+      "Supprimez la ligne de shebang",
+      "#!/usr/local/bin/node (inchangé)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le lanceur env doit nommer bun pour une exécution directe.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```ts\nimport express from 'express';\nconst app = express();\napp.listen(3000);\n```\nExécuter ce fichier avec `bun app.ts` (migration minimale) :",
+    "options": [
+      "Lève : express exige node:http de Node",
+      "Exige une réécriture Bun.serve",
+      "Sert exactement comme sous Node",
+      "Échoue sans drapeaux --experimental"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express continue de fonctionner grâce à la compatibilité Node.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"start\": \"node dist/index.js\" } }\n```\nSous Bun, le script start équivalent :",
+    "options": [
+      "\"start\": \"bun run start\"",
+      "\"start\": \"node dist/index.js\" (inchangé, requis)",
+      "\"start\": \"bunx dist/index.js\"",
+      "\"start\": \"bun dist/index.js\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Le JS ordinaire tourne sous bun avec le lanceur échangé.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "```ts\n// server.ts\nconsole.log('started v1');\n```\nLancé avec `bun --watch server.ts`, puis la ligne de journal éditée en v2 et sauvegardée :",
+    "options": [
+      "Le processus redémarre et affiche started v2",
+      "Rien ne se passe sans nodemon",
+      "Il échoue : watch exige un bundling",
+      "Il exige un redémarrage manuel"
+    ],
+    "correctIndex": 0,
+    "explanation": "bun --watch réexécute sur les changements de fichiers.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "```json\n{ \"jest\": { \"transform\": { \"^.+\\\\.ts$\": \"ts-jest\" } } }\n```\nAprès la migration des tests vers bun test, cette transformation :",
+    "options": [
+      "Doit être conservée telle quelle",
+      "Est retirée ; bun test transpile .ts nativement",
+      "Force bun test à exécuter Jest",
+      "Est convertie automatiquement en plugin bunfig"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aucune configuration de transformation n'est nécessaire.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "```dockerfile\nFROM node:22\n```\nImage de base équivalente Bun migrée :",
+    "options": [
+      "FROM bun:1 (aucune image officielle)",
+      "FROM node:22 avec bun installé via apt",
+      "FROM oven/bun:1",
+      "FROM scratch"
+    ],
+    "correctIndex": 2,
+    "explanation": "oven/bun est la famille d'images Bun officielle.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"typecheck\": \"tsc --noEmit\" } }\n```\nAprès la migration du runtime vers Bun, ce script :",
+    "options": [
+      "Est supprimé : bun run vérifie les types",
+      "Devient bun build --noEmit",
+      "Est remplacé par bun test uniquement",
+      "Reste — Bun ne vérifie pas les types"
+    ],
+    "correctIndex": 3,
+    "explanation": "La vérification de types reste une étape tsc.",
+    "docUrl": "https://bun.sh/docs/installation",
+    "topics": [
+      "migration-from-node"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "```ts\nconst g = new Bun.Glob('[a-c].ts');\nconsole.log(g.match('b.ts'), g.match('d.ts'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "true undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "b est dans [a-c] ; d n'y est pas.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new Bun.Glob('*.ts').match('sub/app.ts'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "Il lève sur '/'",
+      "undefined",
+      "false"
+    ],
+    "correctIndex": 3,
+    "explanation": "`*` ne traverse pas les séparateurs de chemin.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new Bun.Glob('**/*.ts').match('app.ts'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Il lève : ** exige un sous-répertoire"
+    ],
+    "correctIndex": 0,
+    "explanation": "`**/` correspond à zéro répertoire, donc un fichier racine correspond.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new Bun.Glob('\\\\*.ts').match('*.ts'));\n```\nAvec le motif échappant l'étoile, qu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "true",
+      "Il lève sur les échappements",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "\\* échappé correspond à un astérisque littéral dans le nom.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "```ts\nconst h1 = new Bun.CryptoHasher('sha256');\nh1.update('hel'); h1.update('lo');\nconst h2 = new Bun.CryptoHasher('sha256');\nh2.update('hello');\nconsole.log(h1.digest('hex') === h2.digest('hex'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève : update deux fois est illégal",
+      "true",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les mises à jour par morceaux égalent les mises à jour en une fois.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new Bun.Glob('+(a|b).ts').match('ab.ts'));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "false",
+      "Il lève sur extglob +",
+      "undefined",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "`+(...)` signifie une ou plusieurs des alternatives.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Bun.hash('data', 1) === Bun.hash('data', 2));\n```\nQu'est-ce qui s'affiche (hors collision improbable) ?",
+    "options": [
+      "false",
+      "true",
+      "Il lève : la graine doit être une chaîne",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des graines différentes placent la même entrée dans des domaines de hachage différents.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "```ts\nfor await (const p of new Bun.Glob('**/*.md').scan({ cwd: '.', absolute: true })) console.log(p.startsWith('/'));\n```\nAvec des chemins macOS/Linux, chaque ligne affiche :",
+    "options": [
+      "false",
+      "true",
+      "Il lève : scan est uniquement synchrone",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "absolute:true produit des chemins absolus commençant par '/'.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "```ts\nconst h = new Bun.CryptoHasher('sha256');\nh.update('hello');\nconsole.log(h.digest('hex').length);\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "32",
+      "40",
+      "64",
+      "Il lève : digest exige des octets"
+    ],
+    "correctIndex": 2,
+    "explanation": "SHA-256 en hexadécimal fait 64 caractères.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof Bun.hash(''));\n```\nQu'est-ce qui s'affiche ?",
+    "options": [
+      "\"string\"",
+      "\"bigint\"",
+      "undefined",
+      "\"number\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Bun.hash renvoie un nombre de 32 bits.",
+    "docUrl": "https://bun.sh/docs/runtime/glob",
+    "topics": [
+      "glob-and-hashing"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```ts\n// util.ts: export const x = 7;\nimport { x } from './util.js';\nconsole.log(x);\n```\nExécuté avec bun run (seul util.ts existe), qu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève : util.js n'existe pas",
+      "undefined",
+      "7",
+      "{}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bun mappe le spécifieur .js sur util.ts.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "```ts\nimport { readFileSync } from 'fs';\nconsole.log(readFileSync('./cfg.json', 'utf8'));\n```\nAvec cfg.json présent, exécuté avec bun run :",
+    "options": [
+      "Lève : 'fs' exige le préfixe node:",
+      "Affiche undefined",
+      "Exige --preload",
+      "Affiche le contenu du fichier"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les noms de builtins nus se résolvent vers des builtins compatibles Node.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```ts\nconsole.log(import.meta.resolve('./util.ts').endsWith('util.ts'));\n```\nExécuté depuis le dossier contenant util.ts, qu'est-ce qui s'affiche ?",
+    "options": [
+      "true",
+      "false",
+      "Il lève : resolve renvoie un chemin, pas une URL",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "import.meta.resolve renvoie une URL de fichier se terminant par util.ts.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "```ts\n// src/deep/entry.ts imports 'pkg'; root node_modules/pkg exists\nimport 'pkg';\nconsole.log('loaded');\n```\nAvec pkg uniquement dans le node_modules racine du projet, bun run :",
+    "options": [
+      "Lève module-not-found",
+      "Charge pkg en remontant les ancêtres",
+      "Charge un paquet depuis le cwd uniquement si cwd=racine",
+      "Télécharge pkg depuis le registre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les node_modules ancestraux sont cherchés en remontant.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "```ts\n// package.json: { \"imports\": { \"#util\": \"./src/util.ts\" } }\n// src/util.ts: export const x = 1;\nimport { x } from '#util';\nconsole.log(x);\n```\nSous bun run, qu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève : les imports # sont propres au bundler",
+      "undefined",
+      "1",
+      "Il cherche node_modules/#util"
+    ],
+    "correctIndex": 2,
+    "explanation": "La carte imports résout #util en interne.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "```ts\nimport cfg from './cfg.json';\nconsole.log(cfg.n);\n```\nAvec cfg.json = {\"n\": 5} et un bun run ordinaire, qu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève : le JSON exige assert {type:'json'}",
+      "\"{\\\"n\\\":5}\" texte brut",
+      "undefined",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les imports JSON au runtime de Bun fonctionnent simplement.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```ts\n// lib/index.ts: export const y = 9;\nimport { y } from './lib';\nconsole.log(y);\n```\nSachant que seul lib/index.ts existe, qu'est-ce qui s'affiche ?",
+    "options": [
+      "9",
+      "Il lève : les imports de répertoire exigent un fichier",
+      "undefined",
+      "{}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les imports de répertoire retombent sur les fichiers index.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "```ts\n// package.json name \"mypkg\", exports { \".\": \"./main.ts\" }\nimport { z } from 'mypkg';\nconsole.log(typeof z);\n```\nÀ l'intérieur de mypkg lui-même, exécuté avec bun run :",
+    "options": [
+      "Lève : les auto-imports sont interdits",
+      "Se résout vers ./main.ts (auto-référence) ; affiche typeof z",
+      "Charge node_modules/mypkg",
+      "Affiche \"undefined\""
+    ],
+    "correctIndex": 1,
+    "explanation": "L'auto-référence se résout à travers ses propres exports.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```ts\n// tsconfig in /app: { \"compilerOptions\": { \"paths\": { \"@lib/*\": [\"./src/lib/*\"] } } }\nimport { x } from '@lib/util';\nconsole.log(x);\n```\nAvec /app/src/lib/util.ts exportant x=3, qu'est-ce qui s'affiche ?",
+    "options": [
+      "Il lève : paths exige un bundling",
+      "undefined",
+      "3",
+      "Il cherche dans node_modules/@lib"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les alias paths de tsconfig se résolvent au runtime sous Bun.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "```ts\n// src/util.ts exists; entry in src/deep imports '../util.ts'\nimport { x } from '../util.ts';\nconsole.log(x);\n```\nLes imports relatifs parents se résolvent :",
+    "options": [
+      "Toujours contre le cwd",
+      "Uniquement depuis la racine du projet",
+      "Jamais avec des extensions .ts",
+      "Contre l'emplacement du fichier important"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les spécifieur relatifs s'ancrent au fichier important.",
+    "docUrl": "https://bun.sh/docs/runtime/module-resolution",
+    "topics": [
+      "module-resolution"
+    ]
   }
 ];
